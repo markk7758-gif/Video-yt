@@ -12,7 +12,7 @@ export const INK = "#111";
 export type Lid = "none" | "flat" | "angry" | "sad" | "sleepy";
 
 /** one eye with optional eyelid cut, in its own clip */
-const Eye: React.FC<{ cx: number; cy: number; r: number; look: [number, number]; lid: Lid; side: -1 | 1; skin: string; lw: number; id: string }> = ({ cx, cy, r, look, lid, side, skin, lw, id }) => {
+const Eye: React.FC<{ cx: number; cy: number; r: number; look: [number, number]; lid: Lid; side: -1 | 1; skin: string; lw: number; id: string; shine: boolean; pr: number }> = ({ cx, cy, r, look, lid, side, skin, lw, id, shine, pr }) => {
   // lid line from the inner edge (towards the other eye) to the outer edge, y relative to the eye centre
   const [yi, yo] = { none: [-2, -2], flat: [-0.15, -0.15], sleepy: [0.2, 0.2], angry: [0.05, -0.6], sad: [-0.6, 0.05] }[lid].map((v) => cy + v * r);
   const xi = cx - side * r * 1.2, xo = cx + side * r * 1.2;
@@ -22,8 +22,8 @@ const Eye: React.FC<{ cx: number; cy: number; r: number; look: [number, number];
     <g>
       <clipPath id={id}><circle cx={cx} cy={cy} r={r} /></clipPath>
       <circle cx={cx} cy={cy} r={r} fill="#fff" />
-      <circle cx={cx + look[0] * r * 0.5} cy={cy + look[1] * r * 0.5} r={r * 0.3} fill={INK} />
-      <circle cx={cx + look[0] * r * 0.5 + r * 0.1} cy={cy + look[1] * r * 0.5 - r * 0.1} r={r * 0.09} fill="#fff" />
+      <circle cx={cx + look[0] * r * (0.78 - pr)} cy={cy + look[1] * r * (0.78 - pr)} r={r * pr} fill={INK} />
+      {shine && <circle cx={cx + look[0] * r * (0.78 - pr) + r * 0.1} cy={cy + look[1] * r * (0.78 - pr) - r * 0.1} r={r * 0.09} fill="#fff" />}
       {lid !== "none" && <g clipPath={`url(#${id})`}><path d={lidPath} fill={skin} /><path d={lidLine} stroke={INK} strokeWidth={lw} strokeLinecap="round" /></g>}
       <circle cx={cx} cy={cy} r={r} fill="none" stroke={INK} strokeWidth={lw} />
     </g>
@@ -31,15 +31,15 @@ const Eye: React.FC<{ cx: number; cy: number; r: number; look: [number, number];
 };
 
 /** the overlapping pair; `look` per eye lets them wander apart; back eye drawn first */
-export const Eyes: React.FC<{ r: number; look?: [number, number]; look2?: [number, number]; lid?: Lid; skin?: string; lw?: number; id: string; blink?: boolean }> =
-  ({ r, look = [0, 0], look2, lid = "none", skin = "#fff", lw, id, blink }) => {
+export const Eyes: React.FC<{ r: number; look?: [number, number]; look2?: [number, number]; lid?: Lid; skin?: string; lw?: number; id: string; blink?: boolean; shine?: boolean; pr?: number; gap?: number }> =
+  ({ r, look = [0, 0], look2, lid = "none", skin = "#fff", lw, id, blink, shine = true, pr = 0.3, gap = 0.85 }) => {
     const w = lw ?? Math.max(2.5, r * 0.11);
-    const d = r * 0.85; // centre offset -> the eyes overlap
+    const d = r * gap; // centre offset -> the eyes overlap
     if (blink) return <g stroke={INK} strokeWidth={w} fill="none" strokeLinecap="round"><path d={`M${-d - r * 0.8} 0 Q${-d} ${r * 0.35} ${-d + r * 0.8} 0`} /><path d={`M${d - r * 0.8} 0 Q${d} ${r * 0.35} ${d + r * 0.8} 0`} /></g>;
     return (
       <g>
-        <Eye cx={-d} cy={0} r={r} look={look} lid={lid} side={-1} skin={skin} lw={w} id={`${id}L`} />
-        <Eye cx={d} cy={-r * 0.04} r={r} look={look2 ?? look} lid={lid} side={1} skin={skin} lw={w} id={`${id}R`} />
+        <Eye cx={-d} cy={0} r={r} look={look} lid={lid} side={-1} skin={skin} lw={w} id={`${id}L`} shine={shine} pr={pr} />
+        <Eye cx={d} cy={-r * 0.04} r={r} look={look2 ?? look} lid={lid} side={1} skin={skin} lw={w} id={`${id}R`} shine={shine} pr={pr} />
       </g>
     );
   };
@@ -102,40 +102,47 @@ export const Mito: React.FC<{ s?: number; armL?: number; armR?: number; mood?: M
 };
 
 // ---------------------------------------------------------------- generic person
-/** reference construction: big round head with no neck, huge overlapping eyes at the front-top poking past the head
- *  outline, tiny dash mouth, short rounded body tucked under the head, arms = thick black lines drawn down the front
- *  of the body (or reaching out), legs = thick black lines. pose: "sides" | "point" | "wave" | "think". breathe 0..1 puffs the chest. */
-export const Person: React.FC<{ s?: number; skin?: string; mood?: Mood; id: string; face?: -1 | 1; pose?: "sides" | "point" | "wave" | "think"; breathe?: number; t?: number; walk?: number }> =
-  ({ s = 1, skin = "#BFEDEA", mood = {}, id, face = 1, pose = "sides", breathe = 0, t = 0, walk }) => {
-    const f = face, lw = 7, limb = 12;
-    const bw = 64 * (1 + breathe * 0.12), bh = 78; // body half-width / half-height
-    const step = walk === undefined ? 0 : Math.sin(walk) * 16;
-    const armBack = `M${-f * (bw - 18)} -10 Q${-f * (bw - 4)} 40 ${-f * (bw - 22)} 75`;
-    const armFront = {
-      sides: `M${f * (bw - 20)} -10 Q${f * (bw - 6)} 40 ${f * (bw - 24)} 78`,
-      point: `M${f * (bw - 20)} -5 Q${f * (bw + 40)} -10 ${f * (bw + 95)} -45`,
-      wave: `M${f * (bw - 20)} -5 Q${f * (bw + 30)} -40 ${f * (bw + 40)} ${-100 + Math.sin(t * 10) * 18}`,
-      think: `M${f * (bw - 20)} -5 Q${f * (bw + 10)} 30 ${f * 30} -60`,
-    }[pose];
+/** matched to the reference people (studied at full resolution):
+ *  - huge round head (~1.4x the body width) sitting straight on the body, no neck; small highlight stroke on top
+ *  - very big overlapping eyes near the middle of the face (nudged towards the facing side), plain black pupils
+ *  - tiny slightly wobbly line mouth centred under the eyes
+ *  - sack-shaped body: narrow under the head, wider and round at the bottom, same colour as the head
+ *  - arms = thick black strokes: the back arm hangs inside the body edge, the front arm bends (rest / hold / point /
+ *    chin / wave); legs = two short straight thick lines, no feet
+ *  origin = between the feet. */
+export type Pose = "sides" | "hold" | "point" | "chin" | "wave";
+export const Person: React.FC<{ s?: number; skin?: string; mood?: Mood; id: string; face?: -1 | 1; pose?: Pose; breathe?: number; t?: number; step?: number }> =
+  ({ s = 1, skin = "#BFEDEF", mood = {}, id, face = 1, pose = "sides", breathe = 0, t = 0, step = 0 }) => {
+    const f = face, lw = 6, limb = 17;
+    const bx = 1 + breathe * 0.1;
+    const body = `M-72 -262 C -80 -190 -116 -118 -112 -60 C -108 -14 -58 -6 0 -6 C 58 -6 108 -14 112 -60 C 116 -118 80 -190 72 -262 Z`;
+    const hx = f * 4, hy = -356, hr = 135;
+    const front: Record<Pose, string> = {
+      sides: `M${f * 66} -200 Q${f * 90} -145 ${f * 82} -92`,
+      hold: `M${f * 92} -165 Q${f * 165} -150 ${f * 140} -112 Q${f * 120} -92 ${f * 30} -100`,
+      point: `M${f * 85} -185 Q${f * 140} -195 ${f * 205} -245`,
+      chin: `M${f * 74} -170 Q${f * 100} -205 ${f * 60} -222 Q${f * 38} -232 ${f * 16} -226`,
+      wave: `M${f * 88} -185 Q${f * 140} -220 ${f * (150 + Math.sin(t * 10) * 14)} -300`,
+    };
     return (
       <g transform={`scale(${s})`}>
-        <Shadow y={232} w={78} />
-        {/* legs */}
         <g stroke={INK} strokeWidth={limb} strokeLinecap="round" fill="none">
-          <path d={`M-22 ${bh - 6} Q-26 150 ${-24 - step} 228`} /><path d={`M22 ${bh - 6} Q26 150 ${24 + step} 228`} />
+          <path d={`M-38 -14 L${-40 - step * 14} 85`} /><path d={`M38 -14 L${40 + step * 14} 85`} />
         </g>
-        {/* body (drawn first so the head overlaps it - no neck) */}
-        <rect x={-bw} y={-bh} width={bw * 2} height={bh * 2} rx={bw * 0.7} fill={skin} stroke={INK} strokeWidth={lw} />
-        <g stroke={INK} strokeWidth={limb - 2} strokeLinecap="round" fill="none"><path d={armBack} /><path d={armFront} /></g>
-        {/* head */}
-        <circle cx={f * 6} cy={-168} r={112} fill={skin} stroke={INK} strokeWidth={lw} />
-        <g transform={`translate(${f * 58} -205)`}><Eyes r={52} lw={6} id={`${id}e`} skin={skin} lid={mood.lid} look={mood.look ?? [f * 0.35, -0.55]} look2={mood.look2} blink={mood.blink} /></g>
-        <g transform={`translate(${f * 50} -118)`}>
+        <g transform={`scale(${bx} 1)`}><path d={body} fill={skin} stroke={INK} strokeWidth={lw} strokeLinejoin="round" /></g>
+        <g stroke={INK} strokeWidth={limb - 1} strokeLinecap="round" fill="none">
+          <path d={`M${-f * 62} -200 Q${-f * 84} -145 ${-f * 78} -92`} />
+        </g>
+        <circle cx={hx} cy={hy} r={hr} fill={skin} stroke={INK} strokeWidth={lw} />
+        <path d={`M${hx - 80} ${hy - 94} Q${hx - 46} ${hy - 124} ${hx - 2} ${hy - 128}`} stroke={INK} strokeWidth={3.5} fill="none" strokeLinecap="round" opacity={0.55} />
+        <g transform={`translate(${hx + f * 24} ${hy - 8})`}><Eyes r={64} lw={6} gap={0.9} id={`${id}e`} skin={skin} shine={false} pr={0.25} lid={mood.lid} look={mood.look ?? [f * 0.3, -0.5]} look2={mood.look2} blink={mood.blink} /></g>
+        <g transform={`translate(${hx + f * 22} ${hy + 84})`}>
           {mood.mouth === "talk" || mood.mouth === "shout" ? <Mouth w={30} kind={mood.mouth} open={mood.open ?? 0.6} />
-            : mood.mouth === "smile" ? <Mouth w={30} kind="smile" />
-            : mood.open ? <ellipse rx={10 + mood.open * 6} ry={8 + mood.open * 12} fill="#7B1730" stroke={INK} strokeWidth={5} />
-            : <path d="M-12 0 H12" stroke={INK} strokeWidth={6} strokeLinecap="round" />}
+            : mood.mouth === "smile" ? <path d="M-18 -2 Q0 12 18 -2" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
+            : mood.open ? <ellipse rx={9 + mood.open * 7} ry={7 + mood.open * 13} fill="#7B1730" stroke={INK} strokeWidth={4.5} />
+            : <path d="M-19 3 Q-8 -3 2 0 T19 -2" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />}
         </g>
+        <path d={front[pose]} stroke={INK} strokeWidth={limb - 1} strokeLinecap="round" fill="none" />
       </g>
     );
   };

@@ -83,6 +83,7 @@ const ShotTitle: React.FC<{ t: number }> = ({ t }) => {
       <rect width={W} height={H} fill="url(#gA)" />
       <defs>
         <filter id="bok"><feGaussianBlur stdDeviation="9" /></filter>
+        <filter id="chalk"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={3} result="n" /><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9" result="a" /><feComposite in="SourceGraphic" in2="a" operator="in" result="g" /><feDisplacementMap in="g" in2="n" scale={2.5} /></filter>
         <clipPath id="w1"><rect x={-640} y={-240} width={1280 * write(0.3, 0.9)} height={110} /></clipPath>
         <clipPath id="w2"><rect x={-640} y={-130} width={1280 * write(1.0, 0.7)} height={110} /></clipPath>
         <clipPath id="w3"><rect x={-640} y={150} width={1280 * write(1.9, 0.9)} height={110} /></clipPath>
@@ -95,10 +96,10 @@ const ShotTitle: React.FC<{ t: number }> = ({ t }) => {
         <rect x={380} y={286} width={70} height={16} rx={4} fill="#F4F4EE" stroke="#3E2A1E" strokeWidth={2} />
         <path d="M-560 240 q90 -30 180 0 M420 -250 q70 20 140 0 M-600 -60 q40 10 80 -6" stroke="#fff" strokeWidth={6} opacity={0.1} fill="none" />
         <Hand x={-600} y={-245} size={34} color="#DDE8D0" anchor="start" o={doodle(0.1)}>AP Bio · Unit 3: Cellular Energetics</Hand>
-        <g clipPath="url(#w1)"><Hand x={0} y={-180} size={100} color={CHALK}>Electron Transport Chain</Hand></g>
-        <g clipPath="url(#w2)"><Hand x={0} y={-72} size={100} color={CHALK}>&amp; Chemiosmosis</Hand></g>
+        <g clipPath="url(#w1)" filter="url(#chalk)"><Hand x={0} y={-180} size={100} color={CHALK}>Electron Transport Chain</Hand></g>
+        <g clipPath="url(#w2)" filter="url(#chalk)"><Hand x={0} y={-72} size={100} color={CHALK}>&amp; Chemiosmosis</Hand></g>
         {/* chalk chain: glucose -> mitochondrion -> lots of ATP */}
-        <g stroke={CHALK} strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <g stroke={CHALK} strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round" filter="url(#chalk)">
           <g transform={`translate(-430 65) scale(${doodle(1.5)})`}><path d="M0 -52 L45 -26 L45 26 L0 52 L-45 26 L-45 -26 Z" /><text y={4} fontFamily="Hand" fontSize={26} fill={CHALK} stroke="none" textAnchor="middle" dominantBaseline="middle">glucose</text></g>
           {t > 1.65 && <path d="M-360 65 h110 m-20 -14 l20 14 l-20 14" opacity={doodle(1.65)} />}
           <g transform={`translate(-95 65) scale(${doodle(1.8)})`}><ellipse rx={130} ry={62} /><path d="M-105 0 q15 -40 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" /></g>
@@ -109,7 +110,7 @@ const ShotTitle: React.FC<{ t: number }> = ({ t }) => {
           </g>
           <text x={485} y={140} fontFamily="Hand" fontSize={30} fill={CHALK} stroke="none" textAnchor="middle" opacity={doodle(2.3)}>~30-32 ATP!</text>
         </g>
-        <g clipPath="url(#w3)"><Hand x={0} y={205} size={52} color="#FFF4A8">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP</Hand></g>
+        <g clipPath="url(#w3)" filter="url(#chalk)"><Hand x={0} y={205} size={52} color="#FFF4A8">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP</Hand></g>
       </g>
       {/* lab bench */}
       <g transform="translate(960 0)">
@@ -137,8 +138,8 @@ const ShotTitle: React.FC<{ t: number }> = ({ t }) => {
           <rect x={-60} y={905} width={120} height={25} fill="#D9A066" stroke={INK} strokeWidth={4} />
         </g>
       </g>
-      <g transform={`translate(230 ${905 + bob(t)})`}><Mito s={0.78} id="tA" armR={0.75 + 0.25 * Math.sin(t * 9)} armL={0.1} mood={{ mouth: "talk", open: 0.35 + 0.35 * Math.abs(Math.sin(t * 7)), look: [0.5, -0.4], blink: blink(t) }} /></g>
-      <g transform={`translate(1745 ${860 + bob(t, 2) * 0.5})`}><Person s={0.8} id="pA" face={-1} t={t} pose="point" mood={{ look: [-0.5, -0.6], look2: [-0.3, -0.6], blink: blink(t, 1.3) }} /></g>
+      <g transform={`translate(230 ${905 + bob(t)})`}><Mito s={0.78} squash={0.025 * Math.sin(t * 6)} id="tA" armR={0.75 + 0.25 * Math.sin(t * 9)} armL={0.1} mood={{ mouth: "talk", open: 0.35 + 0.35 * Math.abs(Math.sin(t * 7)), look: [0.5, -0.4], blink: blink(t) }} /></g>
+      <g transform={`translate(1760 1000)`}><Person s={0.78} id="pA" face={-1} t={t} pose={t < 1.6 ? "chin" : "point"} mood={{ look: [-0.5, -0.6], look2: [-0.35, -0.6], blink: blink(t, 1.3), mouth: t > 2.2 ? "talk" : undefined, open: 0.3 + 0.3 * Math.abs(Math.sin(t * 9)) }} /></g>
     </g>
   );
 };
@@ -150,7 +151,7 @@ const Tree: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (
     <path d="M-10 -250 L -80 -330 M 10 -230 L 90 -320" stroke="#8A5A44" strokeWidth={22} strokeLinecap="round" />
     {[[-110, -360, 90], [0, -420, 110], [110, -360, 95], [-40, -300, 80], [60, -300, 80]].map(([cx, cy, r], i) => <circle key={i} cx={cx} cy={cy} r={r} fill="#2FA84F" stroke={INK} strokeWidth={5} />)}
     {[[-110, -360, 90], [0, -420, 110], [110, -360, 95], [-40, -300, 80], [60, -300, 80]].map(([cx, cy, r], i) => <circle key={`f${i}`} cx={cx} cy={cy} r={r - 3} fill="#2FA84F" />)}
-    <path d="M-60 -420 q30 -25 60 0 M40 -380 q25 -20 50 0" stroke="#5CCB6C" strokeWidth={8} fill="none" strokeLinecap="round" />
+    {[[-120, -390], [-20, -460], [80, -410], [130, -330], [-80, -320], [20, -350]].map(([x, y], i) => <path key={`h${i}`} d={`M${x - 26} ${y} q26 -24 52 0`} stroke="#59C96B" strokeWidth={9} fill="none" strokeLinecap="round" />)}
   </g>
 );
 
@@ -164,19 +165,19 @@ const ShotBreath: React.FC<{ t: number }> = ({ t }) => {
     <g>
       <defs><linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#A8E4EC" /><stop offset="1" stopColor="#E2FAF8" /></linearGradient></defs>
       <rect width={W} height={H} fill="url(#skyB)" />
-      <circle cx={1820} cy={80} r={70} fill="#FFE680" opacity={0.9} />
+      <defs><radialGradient id="sunB"><stop offset="0.3" stopColor="#FFF9D6" /><stop offset="0.45" stopColor="#FFE680" stopOpacity="0.9" /><stop offset="1" stopColor="#FFE680" stopOpacity="0" /></radialGradient></defs><circle cx={1830} cy={70} r={230} fill="url(#sunB)" />
       <path d="M-20 920 C 300 880 700 900 1000 930 S 1700 900 1940 910 V1100 H-20 Z" fill="#7CC95E" stroke={INK} strokeWidth={5} />
       {[...Array(14)].map((_, i) => <path key={i} d={`M${60 + i * 140} ${960 + (i % 3) * 30} l6 -18 l6 18`} stroke="#4E9A3A" strokeWidth={4} fill="none" />)}
       <Tree x={150} y={935} s={1.0} />
       <Hand x={60} y={70} size={66} anchor="start" o={pop(u, 0.05) > 0 ? 1 : 0}>TAKE A DEEP BREATH...</Hand>
       {/* O2 streaming into the person's mouth */}
       {loop(u, 0, 0.28, 1.5, (v, j) => {
-        const x = lerp(1000 + (j % 3) * 60, 640, v), y = lerp(250 + (j % 4) * 40, 560, v) - Math.sin(v * Math.PI) * 60;
-        return <g key={`o${j}`} transform={`translate(${x} ${y}) scale(${0.32 * (1 - v * 0.5)}) rotate(${j * 40 + v * 90})`} opacity={1 - smooth((v - 0.85) / 0.15)}><O2 r={40} face={false} id={`s${j}`} /></g>;
+        const x = lerp(1010 + (j % 3) * 60, 560, v), y = lerp(250 + (j % 4) * 40, 590, v) - Math.sin(v * Math.PI) * 60;
+        return <g key={`o${j}`} transform={`translate(${x} ${y}) scale(${0.5 * (1 - v * 0.6)}) rotate(${j * 40 + v * 90})`} opacity={1 - smooth((v - 0.85) / 0.15)}><O2 r={40} face={false} id={`s${j}`} /></g>;
       })}
       <Hand x={930} y={200} size={44} o={pop(u, 0.3) > 0 ? 1 : 0}>oxygen (O₂)</Hand>
       <Arr a={[930, 230]} b={[860, 330]} k={smooth((u - 0.4) / 0.3)} />
-      <g transform="translate(520 690)"><Person s={0.92} id="pB" face={1} breathe={inhale} t={t} pose="sides" mood={u < 2.0 ? { lid: "sleepy", open: inhale, look: [0.3, -0.2] } : { mouth: "talk", open: 0.6, look: [0.6, -0.3], look2: [0.4, -0.3] }} /></g>
+      <g transform="translate(520 840)"><Person s={0.92} id="pB" face={1} breathe={inhale} t={t} pose="sides" mood={u < 2.0 ? { lid: "sleepy", open: inhale, look: [0.3, -0.2] } : { mouth: "talk", open: 0.6, look: [0.6, -0.3], look2: [0.4, -0.3] }} /></g>
       {/* callout: inside your mitochondria */}
       {zoom > 0 && <>
         {C.tan.map(([x, y], i) => <path key={i} d={`M${P[0]} ${P[1]} L${x} ${y}`} stroke={INK} strokeWidth={4} strokeDasharray="12 10" />)}
@@ -196,7 +197,7 @@ const ShotBreath: React.FC<{ t: number }> = ({ t }) => {
         <circle cx={P[0]} cy={P[1]} r={12} fill="none" stroke={INK} strokeWidth={4} />
         <Hand x={1340} y={120} size={46} o={zoom > 0.9 ? 1 : 0}>...inside your mitochondria:</Hand>
       </>}
-      <InfoBox x={1340} y={985} w={700} lines={["O₂ + 4e⁻ + 4H⁺ → 2H₂O", "Oxygen = the FINAL electron acceptor"]} s={pop(u, 2.4)} size={28} />
+      <InfoBox x={1340} y={985} w={760} lines={["O₂ + 4e⁻ + 4H⁺ → 2H₂O", "Oxygen = the FINAL electron acceptor"]} s={pop(u, 2.4)} size={34} />
     </g>
   );
 };
@@ -222,7 +223,7 @@ const INNER = (() => {
   return `M${-rx} 0 ${side([-380, -190, 0, 190, 380], -1)} ${side([285, 95, -95, -285], 1)} Z`;
 })();
 
-const X = { I: -290, Q: -172, III: -60, c: 45, IV: 150, S: 295 };
+const X = { I: -305, Q: -192, III: -85, c: 18, IV: 118, S: 268 };
 const Membrane: React.FC<{ t: number; u: number }> = ({ t, u }) => {
   const heads = [];
   for (let x = -440; x <= 440; x += 22) heads.push(
@@ -231,7 +232,7 @@ const Membrane: React.FC<{ t: number; u: number }> = ({ t, u }) => {
       <circle cx={x} cy={-34} r={10} fill="#FFC94D" stroke={INK} strokeWidth={2.5} /><circle cx={x} cy={34} r={10} fill="#FFC94D" stroke={INK} strokeWidth={2.5} />
     </g>);
   // electron: NADH -> I -> Q -> III -> c -> IV -> O2
-  const pts: [number, number][] = [[X.I, 215], [X.I, 0], [X.Q, 0], [X.III, 0], [X.III, -55], [X.c, -82], [X.IV, -55], [X.IV, 60], [X.IV + 10, 205]];
+  const pts: [number, number][] = [[X.I + 10, 200], [X.I, 0], [X.Q, 0], [X.III, 0], [X.III, -55], [X.c, -82], [X.IV, -55], [X.IV, 60], [X.IV - 15, 205]];
   const k = smooth(clamp01((u - 0.9) / 1.9)) * (pts.length - 1);
   const i = Math.min(pts.length - 2, Math.floor(k)), f = k - i;
   const e = [lerp(pts[i][0], pts[i + 1][0], f), lerp(pts[i][1], pts[i + 1][1], f)];
@@ -270,15 +271,15 @@ const Membrane: React.FC<{ t: number; u: number }> = ({ t, u }) => {
       {[X.I, X.III, X.IV].flatMap((x, m) => loop(u, 1.2 + m * 0.25, 0.9, 1.0, (v, j) => <g key={`p${m}${j}`} transform={`translate(${x + 62} ${lerp(190, -170, smooth(v))})`} opacity={1 - smooth((v - 0.85) / 0.15)}><Hplus r={16} /></g>))}
       {/* H+ back down through ATP synthase, ATP out */}
       {loop(u, 1.0, 0.45, 1.0, (v, j) => <g key={`s${j}`} transform={`translate(${X.S - 20 + Math.sin(v * 9) * 6} ${lerp(-170, 120, smooth(v))})`} opacity={1 - smooth((v - 0.8) / 0.2)}><Hplus r={16} /></g>)}
-      {loop(u, 1.5, 0.7, 1.2, (v, j) => <g key={`a${j}`} transform={`translate(${X.S - 95 - v * 70} ${215 + v * 70}) scale(${pop(v * 1.2, 0, 0.25)})`} opacity={1 - smooth((v - 0.75) / 0.25)}><AtpCoin r={26} /></g>)}
+      {loop(u, 1.5, 0.7, 1.2, (v, j) => <g key={`a${j}`} transform={`translate(${X.S - 15 - v * 40} ${248 + v * 55}) scale(${pop(v * 1.2, 0, 0.25)})`} opacity={1 - smooth((v - 0.75) / 0.25)}><AtpCoin r={26} /></g>)}
       {/* NADH drop-off, O2 -> water */}
-      <Pop u={u} t0={0.6} x={X.I} y={232}><rect x={-62} y={-28} width={124} height={56} rx={14} fill="#F7A6C4" stroke={INK} strokeWidth={3.5} /><Hand x={0} y={2} size={36}>NADH</Hand></Pop>
-      {u > 1.2 && <Hand x={X.I - 115} y={300} size={28} o={pop(u, 1.2) > 0 ? 1 : 0}>→ NAD⁺</Hand>}
-      {!water && <Pop u={u} t0={0.9} x={X.IV + 15} y={235}><g transform="scale(0.36)"><O2 r={60} id="oC" mood={{ mouth: "talk", open: 0.6, look: [-0.3, -0.6], look2: [0, -0.6] }} /></g></Pop>}
-      {water && <g transform={`translate(${X.IV + 15} ${245}) scale(${0.42 * pop(u, 2.75, 0.3)})`}><H2O r={60} id="wC" mood={{ mouth: "talk", open: 0.7, look: [0.3, -0.3] }} /></g>}
+      <Pop u={u} t0={0.6} x={X.I + 30} y={222}><rect x={-62} y={-28} width={124} height={56} rx={14} fill="#F7A6C4" stroke={INK} strokeWidth={3.5} /><Hand x={0} y={2} size={36}>NADH</Hand></Pop>
+      {u > 1.2 && <Hand x={X.I + 30} y={278} size={28} o={pop(u, 1.2) > 0 ? 1 : 0}>→ NAD⁺</Hand>}
+      {!water && <Pop u={u} t0={0.9} x={X.IV - 15} y={235}><g transform="scale(0.36)"><O2 r={60} id="oC" mood={{ mouth: "talk", open: 0.6, look: [-0.3, -0.6], look2: [0, -0.6] }} /></g></Pop>}
+      {water && <g transform={`translate(${X.IV - 15} ${245}) scale(${0.42 * pop(u, 2.75, 0.3)})`}><H2O r={60} id="wC" mood={{ mouth: "talk", open: 0.7, look: [0.3, -0.3] }} /></g>}
       {u > 0.9 && u < 2.8 && <g transform={`translate(${e[0]} ${e[1]})`}><Electron r={24} /></g>}
       <Hand x={0} y={-345} size={36} color="#9A4F14">intermembrane space (high H⁺)</Hand>
-      <Hand x={-120} y={360} size={36} color="#1F7A4F">matrix (low H⁺)</Hand>
+      <Hand x={-30} y={355} size={36} color="#1F7A4F">matrix (low H⁺)</Hand>
     </g>
   );
 };
@@ -313,9 +314,9 @@ const ShotZoom: React.FC<{ t: number }> = ({ t }) => {
       <Hand x={1255} y={80} size={56} o={lab(0.6)}>Inner Membrane</Hand>
       <Hand x={1800} y={230} size={38} o={lab(1.6)}>H⁺ piles up!</Hand><Arr a={[1770, 255]} b={[1620, 340]} k={lab(1.65)} />
       <Hand x={1800} y={600} size={38} o={lab(1.9)}>ATP synthase</Hand><Arr a={[1780, 625]} b={[1640, 690]} k={lab(1.95)} bend={-0.2} />
-      <Hand x={1770} y={880} size={38} o={lab(2.9)}>O₂ → H₂O</Hand><Arr a={[1700, 880]} b={[1440, 795]} k={lab(2.95)} bend={0.2} />
-      <InfoBox x={360} y={985} w={640} lines={["ETC pumps H⁺ into the intermembrane space;", "H⁺ flow back through ATP synthase → ATP"]} s={pop(u, 2.2)} size={26} />
-      <g transform={`translate(1830 ${1065 + bob(t)})`}><Mito s={0.5} id="tC" armL={0.8} armR={0} mood={u > 2.0 ? { mouth: "shout", look: [-0.6, -0.6], look2: [-0.4, -0.6] } : { mouth: "smile", look: [-0.7, -0.5] }} /></g>
+      <Hand x={1770} y={880} size={38} o={lab(2.9)}>O₂ → H₂O</Hand><Arr a={[1690, 880]} b={[1410, 805]} k={lab(2.95)} bend={0.2} />
+      <InfoBox x={380} y={985} w={700} lines={["ETC pumps H⁺ into the intermembrane space;", "H⁺ flow back through ATP synthase → ATP"]} s={pop(u, 2.2)} size={30} />
+      <g transform={`translate(1830 ${1065 + bob(t)})`}><Mito s={0.5} squash={0.025 * Math.sin(t * 6)} id="tC" armL={0.8} armR={0} mood={u > 2.0 ? { mouth: "shout", look: [-0.6, -0.6], look2: [-0.4, -0.6] } : { mouth: "smile", look: [-0.7, -0.5] }} /></g>
     </g>
   );
 };
@@ -327,6 +328,8 @@ export const EtcTeaser: React.FC = () => {
       <FontFaces />
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} strokeLinejoin="round">
         {t < 3.2 ? <ShotTitle t={t} /> : t < 6.6 ? <ShotBreath t={t} /> : <ShotZoom t={t} />}
+        <defs><radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="0.6" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#001030" stopOpacity="0.22" /></radialGradient></defs>
+        <rect width={W} height={H} fill="url(#vig)" />
       </svg>
     </AbsoluteFill>
   );
