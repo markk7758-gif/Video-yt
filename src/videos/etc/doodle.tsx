@@ -15,12 +15,8 @@ export const C = {
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
 export const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
-/** overshooting pop 0 -> 1 over `dur` seconds */
-export const pop = (t: number, t0: number, dur = 0.35) => {
-  const u = clamp01((t - t0) / dur);
-  if (u <= 0) return 0;
-  return 1 + Math.sin(u * Math.PI) * 0.18 * (1 - u) - (1 - u) ** 3;
-};
+/** pop-in the way limited animation does it: one slightly-too-big drawing, then the real one (no tweened scale) */
+export const pop = (t: number, t0: number, dur = 0.14) => (t < t0 ? 0 : t < t0 + dur ? 1.08 : 1);
 /** point along a polyline at fraction k (by length) */
 export const along = (pts: [number, number][], k: number): [number, number] => {
   const seg = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
@@ -38,6 +34,7 @@ export const FontFaces: React.FC = () => (
   <style>{`
     @font-face { font-family: Hand; src: url(${staticFile("fonts/PatrickHand-Regular.ttf")}); }
     @font-face { font-family: Bubble; src: url(${staticFile("fonts/Sniglet-ExtraBold.ttf")}); }
+    @font-face { font-family: Title; src: url(${staticFile("fonts/GochiHand-Regular.woff2")}); }
   `}</style>
 );
 

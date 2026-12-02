@@ -17,6 +17,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="ChristmasTruce" component={TruceShort} durationInFrames={TRUCE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="GooseKing" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="EtcFull" component={EtcFull} durationInFrames={FULL_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="EtcFullDrawings" component={EtcFull} defaultProps={{ drawings: true }} durationInFrames={Math.ceil(FULL_FRAMES / 4)} fps={7.5} width={1920} height={1080} />
   <Composition id="DamIntro" component={Dam25} durationInFrames={DAM_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="PeopleSheet" component={PeopleSheet} durationInFrames={30} fps={30} width={1920} height={1080} />
   <Composition id="FaceSheet" component={FaceSheet} durationInFrames={30} fps={30} width={1920} height={1080} />

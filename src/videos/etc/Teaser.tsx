@@ -47,7 +47,8 @@ export const Arr: React.FC<{ a: [number, number]; b: [number, number]; k?: numbe
   const hd = (d: number) => `${ex - 18 * Math.cos(an + d)} ${ey - 18 * Math.sin(an + d)}`;
   return <g stroke={color} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={`M${a[0]} ${a[1]} Q${qx} ${qy} ${ex} ${ey}`} /><path d={`M${hd(0.55)} L${ex} ${ey} L${hd(-0.55)}`} /></g>;
 };
-export const bob = (t: number, k = 0) => Math.sin(t * 3.2 + k) * 5;
+// characters hold still between poses (limited animation), so no idle float
+export const bob = (..._args: number[]) => 0;
 export const blink = (t: number, k = 0) => ((t + k) % 2.9) < 0.1;
 export const Hplus: React.FC<{ r?: number }> = ({ r = 24 }) => (
   <g><circle r={r} fill="#7FD0FF" stroke={INK} strokeWidth={Math.max(2.5, r * 0.13)} /><ellipse cx={-r * 0.35} cy={-r * 0.42} rx={r * 0.32} ry={r * 0.18} fill="#fff" opacity={0.6} transform={`rotate(-30 ${-r * 0.35} ${-r * 0.42})`} /><path d={`M${-r * 0.45} 0 H${r * 0.45} M0 ${-r * 0.45} V${r * 0.45}`} stroke={INK} strokeWidth={r * 0.2} strokeLinecap="round" /></g>

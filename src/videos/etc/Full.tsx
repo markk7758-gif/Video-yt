@@ -3,7 +3,7 @@
 // that pumping"; every beat below is keyed to phrase starts force-aligned from that audio (full_cues.json), and the
 // on-screen hosts' mouths follow its loudness (full_talk.json).
 import React from "react";
-import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
 import { FPS, FontFaces, H, W, along, clamp01, lerp, pop, smooth } from "./doodle";
 import { Complex, Drop, Electron, Eyes, H2O, INK, Mito, Mouth, O2, Person } from "./faces";
 import { Arr, AtpCoin, Grad, Hand, Hplus, INNER, InfoBox, ShotBreath, ShotTitle, blink, bob, callout, loop } from "./Teaser";
@@ -14,9 +14,10 @@ import talk from "./full_talk.json";
 const C = cues as Record<string, number>;
 export const FULL_FRAMES = 613 * FPS;
 const TALK = talk as number[];
-const talkAt = (t: number) => TALK[Math.min(TALK.length - 1, Math.max(0, Math.round(t * FPS)))] ?? 0;
+// the host's mouth swaps drawings ~3x a second (held poses) instead of tracking the voice every frame
+const talkAt = (t: number) => { const f = Math.round(Math.floor(t / 0.33) * 0.33 * FPS); return (TALK[Math.min(TALK.length - 1, Math.max(0, f))] ?? 0) > 0.15 ? 0.6 : 0.1; };
 const mitoMood = (t: number, extra: object = {}) => ({ mouth: "talk" as const, open: talkAt(t), look: [0.3, -0.2] as [number, number], blink: blink(t), ...extra });
-const appear = (t: number, t0: number) => smooth((t - t0) / 0.3);
+const appear = (t: number, t0: number) => (t >= t0 ? 1 : 0); // cut-in, no fade
 
 // the dam shots, re-timed to this voiceover
 const TD: DamT = { excited: C.excited, head: C.head, waterfall: C.waterfall, itwas: C.itwas, notthat: C.notthat, mostly: C.mostly, wall: C.wall, asked: C.asked, power: C.power, she: C.she, quote: C.quote, end: C.piled - 0.2 };
@@ -29,7 +30,15 @@ const BG: React.FC<{ id: string; c0?: string; c1?: string }> = ({ id, c0 = "#C9E
   <><Grad id={id} c0={c0} c1={c1} /><rect width={W} height={H} fill={`url(#${id})`} />
     {BOKEH.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#fff" opacity={0.07 + (i % 3) * 0.03} />)}</>
 );
-const Cream: React.FC<{ id: string }> = ({ id }) => <BG id={id} c0="#FFFDF4" c1="#FFE3A8" />;
+/** green chalkboard with a brown frame (the reference's most common backdrop); faint chalk smudges */
+const Cream: React.FC<{ id: string }> = () => (
+  <g>
+    <rect width={W} height={H} fill="#617A57" />
+    {[[420, 300, 360, 90, -8], [1380, 760, 420, 110, 6], [1500, 230, 260, 70, -4], [520, 860, 300, 80, 10]].map(([x, y, rx, ry, r], i) =>
+      <ellipse key={i} cx={x} cy={y} rx={rx} ry={ry} fill="#fff" opacity={0.035} transform={`rotate(${r} ${x} ${y})`} />)}
+    <rect x={9} y={9} width={W - 18} height={H - 18} fill="none" stroke="#694C41" strokeWidth={18} />
+  </g>
+);
 /** box truck carrying electrons (the delivery-truck gag) */
 const Truck: React.FC<{ label: string; color: string; load: number; t: number; drive?: number; flip?: boolean }> = ({ label, color, load, t, drive = 0, flip }) => (
   <g transform={flip ? "scale(-1 1)" : undefined}>
@@ -52,15 +61,11 @@ const Banner: React.FC<{ x: number; y: number; s: number; text: string; color?: 
     <Hand x={0} y={3} size={size} color="#fff">{text}</Hand></g>;
 };
 /** big text that writes on left to right */
-const Write: React.FC<{ x: number; y: number; t: number; t0: number; dur?: number; size: number; children: string; color?: string; id: string }> = ({ x, y, t, t0, dur = 0.9, size, children, color = INK, id }) => {
-  const k = clamp01((t - t0) / dur);
-  if (k <= 0) return null;
-  const w = children.length * size * 0.55;
-  return <g><defs><clipPath id={id}><rect x={x - w / 2 - 20} y={y - size} width={(w + 40) * k} height={size * 2} /></clipPath></defs>
-    <g clipPath={`url(#${id})`}><Hand x={x} y={y} size={size} color={color}>{children}</Hand></g></g>;
-};
+/** scene title: cuts in whole, in the bolder comic hand (Gochi Hand) */
+const Write: React.FC<{ x: number; y: number; t: number; t0: number; dur?: number; size: number; children: string; color?: string; id: string }> = ({ x, y, t, t0, size, children, color = INK }) =>
+  t < t0 ? null : <text x={x} y={y} fontFamily="Title" fontSize={size * 1.05} fill={color} textAnchor="middle" dominantBaseline="middle">{children}</text>;
 const Host: React.FC<{ x: number; y: number; s: number; t: number; mood?: object; armR?: number; armL?: number; id: string }> = ({ x, y, s, t, mood, armR = 0.3, armL = 0, id }) => (
-  <g transform={`translate(${x} ${y + bob(t)})`}><Mito s={s} id={id} squash={0.02 * Math.sin(t * 6)} armR={armR} armL={armL} mood={mitoMood(t, mood)} /></g>
+  <g transform={`translate(${x} ${y + bob(t)})`}><Mito s={s} id={id} armR={armR} armL={armL} mood={mitoMood(t, mood)} /></g>
 );
 
 // ---------------------------------------------------------------- 27.6 - 39.3: the turbine
@@ -182,7 +187,7 @@ const ShotRecap: React.FC<{ t: number }> = ({ t }) => (
         </g>;
       })}
     </>}
-    <Host x={170} y={1020} s={0.5} t={t} id="hR" />
+    <Host x={150} y={1062} s={0.8} t={t} id="hR" armR={Math.floor(t / 3.1) % 2 ? 0.95 : 0.35} />
   </g>
 );
 const ShotEquation: React.FC<{ t: number }> = ({ t }) => {
@@ -244,7 +249,7 @@ const ShotSimplify: React.FC<{ t: number }> = ({ t }) => (
 // ---------------------------------------------------------------- 117.2 - 165.4: where it happens
 const ShotWhere: React.FC<{ t: number }> = ({ t }) => {
   const glow = t > C.specific && t < C.twomem + 1;
-  const z = 1 + 0.12 * smooth((t - C.where) / (C.bacteria - C.where));
+  const z = 1;
   return (
     <g transform={`translate(960 540) scale(${z}) translate(-960 -540)`}>
       <BG id="gW2" />
@@ -261,7 +266,7 @@ const ShotWhere: React.FC<{ t: number }> = ({ t }) => {
       <InfoBox x={960} y={980} w={640} lines={["more folds = more surface area", "= more room for ETCs"]} s={t < C.matrix ? pop(t, C.morefolds) : 0} size={34} />
       <Hand x={960} y={560} size={54} o={appear(t, C.matrix + 0.6)}>matrix</Hand>
       <Hand x={1580} y={880} size={44} o={appear(t, C.ims + 0.8)}>intermembrane space</Hand><Arr a={[1500, 850]} b={[1330, 760]} k={appear(t, C.ims + 1)} />
-      <Host x={1790} y={1075} s={0.42} t={t} id="hWh" />
+      <Host x={1810} y={1062} s={0.8} t={t} id="hWh" armR={Math.floor(t / 3.1) % 2 ? 0.95 : 0.35} />
       {t > C.inter && t < C.keep2 && <g transform={`translate(960 960) scale(${pop(t, C.inter)})`}>
         <rect x={-290} y={-66} width={580} height={132} rx={18} fill="#1E7A46" stroke={INK} strokeWidth={5} /><rect x={-280} y={-56} width={560} height={112} rx={12} fill="none" stroke="#fff" strokeWidth={4} />
         <Hand x={0} y={-16} size={46} color="#fff">"INTER" = BETWEEN</Hand>
@@ -321,7 +326,7 @@ const CAM: [number, number, number, number][] = [[C.chain, 1, 960, 540], [C.nadh
   [C.whowaits, 1.3, 1150, 560], [C.nooxy, 1, 960, 540], [C.cyanide, 1.3, 1150, 520], [C.dnp, 1, 960, 540]];
 const cam = (t: number) => {
   let cur = CAM[0].slice(1);
-  for (const [k, ...v] of CAM.slice(1)) { if (t < k) break; const u = smooth((t - k) / 1.1); cur = cur.map((c, i) => lerp(c, v[i], u)); }
+  for (const [k, ...v] of CAM.slice(1)) { if (t < k) break; cur = v; } // hard cuts between framings, no camera moves
   return cur as [number, number, number];
 };
 
@@ -382,7 +387,7 @@ const World: React.FC<{ t: number }> = ({ t }) => {
   const heads = [];
   const holeR = (h: number) => (dnpOn(t) ? 34 * pop(t, C.leaky + 0.8 + h * 0.4) : 0);
   for (let x = -300; x < 2240; x += 30) if (!HOLES.some((hx, h) => Math.abs(x - hx) < holeR(h))) heads.push(<g key={x}>
-    <path d={`M${x - 5} ${TOP + 24} v40 M${x + 5} ${TOP + 24} v40 M${x - 5} ${BOT - 24} v-40 M${x + 5} ${BOT - 24} v-40`} stroke="#D29A2B" strokeWidth={3} />
+    <path d={`M${x - 5} ${TOP + 24} q-5 10 0 20 t0 20 M${x + 5} ${TOP + 24} q5 10 0 20 t0 20 M${x - 5} ${BOT - 24} q-5 -10 0 -20 t0 -20 M${x + 5} ${BOT - 24} q5 -10 0 -20 t0 -20`} stroke="#D29A2B" strokeWidth={3} fill="none" strokeLinecap="round" />
     <circle cx={x} cy={TOP + 12} r={14} fill="#FFC94D" stroke={INK} strokeWidth={3} /><circle cx={x} cy={BOT - 12} r={14} fill="#FFC94D" stroke={INK} strokeWidth={3} />
     <circle cx={x - 4} cy={TOP + 7} r={4} fill="#fff" opacity={0.7} /><circle cx={x - 4} cy={BOT - 17} r={4} fill="#fff" opacity={0.7} /></g>);
   const cx: [number, number, string, string, string][] = [[X.I, 0, "#F7A6C4", "#C2507F", "I"], [X.III, 2, "#C9A7F5", "#7E52C4", "III"], [X.IV, 3, "#FFC27A", "#D9822B", "IV"]];
@@ -678,7 +683,7 @@ const ShotOxPhos: React.FC<{ t: number }> = ({ t }) => {
         <Note x={960} y={900} s={pop(t, C.est + 3)} w={900} lines={["TOTAL ≈ 30–32 ATP per glucose"]} size={52} />
         <HS x={1500} y={390} size={50} color="#E0434F" o={appear(t, C.most)}>← MOST of the ATP comes from here!</HS>
       </>}
-      <Host x={1810} y={1070} s={0.45} t={t} id="hOx" />
+      <Host x={1790} y={1062} s={0.8} t={t} id="hOx" armR={Math.floor(t / 3.1) % 2 ? 0.95 : 0.35} />
     </g>
   );
 };
@@ -834,7 +839,7 @@ const ShotQuiz: React.FC<{ t: number }> = ({ t }) => (
     {t > C.a1 && <g transform={`translate(960 460) scale(${pop(t, C.a1 + 0.6)})`}><Check x={-600} y={0} s={0.8} ok /><Hand x={30} y={2} size={50} color="#1E7A46">the INTERMEMBRANE SPACE (where H⁺ get pumped)</Hand></g>}
     {t > C.a2 && <g transform={`translate(960 770) scale(${pop(t, C.a2 + 0.6)})`}><Check x={-470} y={0} s={0.8} ok /><Hand x={30} y={2} size={50} color="#1E7A46">it gets BIGGER (H⁺ can't flow back)</Hand></g>}
     <HS x={960} y={880} size={46} o={appear(t, C.steeper)}>...then the chain slows down → no ATP either way</HS>
-    <Host x={1790} y={1075} s={0.45} t={t} id="hQz" mood={{ look: [-0.5, -0.5] }} />
+    <Host x={1790} y={1062} s={0.8} t={t} id="hQz" mood={{ look: [-0.5, -0.5] }} armR={Math.floor(t / 3.1) % 2 ? 0.95 : 0.35} />
   </g>
 );
 
@@ -851,7 +856,7 @@ const ShotLab: React.FC<{ t: number }> = ({ t }) => (
     </g>
     <g transform="translate(380 1010)"><Person id="labP" s={0.85} skin="#F3D2B8" face={1} t={t} pose="point" mood={{ mouth: "smile", look: [0.6, -0.3], blink: blink(t) }} /></g>
     <Banner x={1120} y={850} s={pop(t, C.maybe + 0.6)} text="Maybe someday... YOU!" color="#E8504F" size={64} />
-    <Host x={1800} y={1075} s={0.5} t={t} id="hLab" armR={t > C.maybe ? 0.9 : 0.3} />
+    <Host x={1790} y={1062} s={0.8} t={t} id="hLab" armR={t > C.maybe ? 0.95 : 0.35} />
   </g>
 );
 const CHALK_LOCAL = "#F4F4EE";
@@ -861,7 +866,7 @@ const ShotEnd: React.FC<{ t: number }> = ({ t }) => (
     <BG id="gEnd" c0="#C9EEFF" c1="#3D8FD9" />
     {[...Array(14)].map((_, i) => <circle key={i} cx={(i * 337) % 1920} cy={(i * 211) % 1080} r={20 + (i % 4) * 14} fill="#fff" opacity={0.15} />)}
     <Hand x={960} y={120} size={64} o={appear(t, C.byebye)}>That's all for today!</Hand>
-    <Host x={960} y={720} s={1.3} t={t} id="hEnd" armR={0.75 + 0.25 * Math.sin(t * 9)} armL={0.3} />
+    <Host x={960} y={720} s={1.3} t={t} id="hEnd" armR={Math.floor(t / 0.4) % 2 ? 1 : 0.6} armL={0.3} />
     <g transform="translate(330 1010)"><Person id="endP" s={0.7} t={t} pose="wave" mood={{ mouth: "smile", look: [0.4, -0.4] }} /></g>
     <g transform={`translate(1580 ${560 + bob(t)}) scale(0.9)`}><H2O r={70} id="endW" mood={{ mouth: "talk", open: 0.5, look: [-0.4, -0.3] }} /></g>
     <g transform={`translate(1650 ${880 + bob(t, 2)}) scale(0.7)`}><O2 r={60} id="endO" mood={{ mouth: "smile", look: [-0.5, -0.4] }} /></g>
@@ -898,15 +903,29 @@ const sceneAt = (t: number) =>
   : t < C.byebye ? <ShotBreath t={t - C.nexttime + 3.2} />
   : <ShotEnd t={t} />;
 
-export const EtcFull: React.FC = () => {
-  const f = useCurrentFrame(), t = f / FPS;
+// paper grain overlay. The line boil is added after rendering (scripts/etc_boil.sh): as an SVG filter it costs ~1.3 s per 4K frame
+const GRAIN = staticFile("etc_chemiosmosis/fx/grain.png");
+const useFx = () => {
+  const [h] = React.useState(() => delayRender("fx maps"));
+  React.useEffect(() => {
+    Promise.all([...[GRAIN].map((src) => new Promise((res) => { const im = new Image(); im.onload = im.onerror = res; im.src = src; })), document.fonts.load("40px Title"), document.fonts.load("40px Hand")])
+      .then(() => continueRender(h));
+  }, [h]);
+};
+/** drawings=true: one frame per held drawing (7.5 fps, no audio); scripts/etc_master.sh boils it, repeats each
+ *  drawing 4x back to 30 fps and adds the soundtrack - same picture as EtcFull at a quarter of the render work */
+export const EtcFull: React.FC<{ drawings?: boolean }> = ({ drawings }) => {
+  useFx();
+  // limited animation like the reference: every drawing is held 4 frames ("on fours"); line warp/boil in post (scripts/etc_boil.sh)
+  const f = useCurrentFrame() * (drawings ? 4 : 1), t = Math.floor(f / 4) * 4 / FPS;
   return (
     <AbsoluteFill style={{ background: "#fff" }}>
       <FontFaces />
       {/* mix_full.m4a = voice + music bed, mastered by audio/etc_sound.py (fades out under the end card) */}
-      <Audio src={staticFile("etc_chemiosmosis/mix_full.m4a")} />
+      {!drawings && <Audio src={staticFile("etc_chemiosmosis/mix_full.m4a")} />}
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} strokeLinejoin="round">
         {sceneAt(t)}
+        <image href={GRAIN} width={W} height={H} preserveAspectRatio="none" />
         <defs><radialGradient id="vigF" cx="50%" cy="50%" r="75%"><stop offset="0.6" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#001030" stopOpacity="0.22" /></radialGradient></defs>
         <rect width={W} height={H} fill="url(#vigF)" />
       </svg>
