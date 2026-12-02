@@ -24,7 +24,11 @@ const DamOpen: React.FC<{ t: number }> = ({ t }) =>
   t < TD.excited ? <ShotBus t={t} T={TD} /> : t < TD.itwas ? <ShotDream t={t} T={TD} /> : t < TD.asked ? <ShotLake t={t} T={TD} /> : t < TD.quote ? <ShotGuide t={t} T={TD} /> : <ShotWaiting t={t} T={TD} />;
 
 // ---------------------------------------------------------------- small props
-const BG: React.FC<{ id: string; c0?: string; c1?: string }> = ({ id, c0 = "#C9EEFF", c1 = "#3D8FD9" }) => <><Grad id={id} c0={c0} c1={c1} /><rect width={W} height={H} fill={`url(#${id})`} /></>;
+const BOKEH = [...Array(16)].map((_, i) => [(i * 379 + 90) % 1920, (i * 227 + 60) % 1080, 22 + (i % 5) * 16] as const);
+const BG: React.FC<{ id: string; c0?: string; c1?: string }> = ({ id, c0 = "#C9EEFF", c1 = "#3D8FD9" }) => (
+  <><Grad id={id} c0={c0} c1={c1} /><rect width={W} height={H} fill={`url(#${id})`} />
+    {BOKEH.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#fff" opacity={0.07 + (i % 3) * 0.03} />)}</>
+);
 const Cream: React.FC<{ id: string }> = ({ id }) => <BG id={id} c0="#FFFDF4" c1="#FFE3A8" />;
 /** box truck carrying electrons (the delivery-truck gag) */
 const Truck: React.FC<{ label: string; color: string; load: number; t: number; drive?: number; flip?: boolean }> = ({ label, color, load, t, drive = 0, flip }) => (
@@ -376,13 +380,18 @@ const World: React.FC<{ t: number }> = ({ t }) => {
   const holeR = (h: number) => (dnpOn(t) ? 34 * pop(t, C.leaky + 0.8 + h * 0.4) : 0);
   for (let x = -300; x < 2240; x += 30) if (!HOLES.some((hx, h) => Math.abs(x - hx) < holeR(h))) heads.push(<g key={x}>
     <path d={`M${x - 5} ${TOP + 24} v40 M${x + 5} ${TOP + 24} v40 M${x - 5} ${BOT - 24} v-40 M${x + 5} ${BOT - 24} v-40`} stroke="#D29A2B" strokeWidth={3} />
-    <circle cx={x} cy={TOP + 12} r={14} fill="#FFC94D" stroke={INK} strokeWidth={3} /><circle cx={x} cy={BOT - 12} r={14} fill="#FFC94D" stroke={INK} strokeWidth={3} /></g>);
+    <circle cx={x} cy={TOP + 12} r={14} fill="#FFC94D" stroke={INK} strokeWidth={3} /><circle cx={x} cy={BOT - 12} r={14} fill="#FFC94D" stroke={INK} strokeWidth={3} />
+    <circle cx={x - 4} cy={TOP + 7} r={4} fill="#fff" opacity={0.7} /><circle cx={x - 4} cy={BOT - 17} r={4} fill="#fff" opacity={0.7} /></g>);
   const cx: [number, number, string, string, string][] = [[X.I, 0, "#F7A6C4", "#C2507F", "I"], [X.III, 2, "#C9A7F5", "#7E52C4", "III"], [X.IV, 3, "#FFC27A", "#D9822B", "IV"]];
   const strain = (x: number) => (pumpOn && Math.sin(t * 7 + x) > 0.6 ? 1.03 : 1);
   return (
     <g transform={`translate(${shake} 0)`}>
-      <rect x={-400} y={-400} width={2800} height={TOP + 400} fill="#FFD9B0" />
-      <rect x={-400} y={BOT} width={2800} height={900} fill="#BFEFD6" />
+      <defs>
+        <linearGradient id="imsG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFE9D0" /><stop offset="1" stopColor="#FFCB98" /></linearGradient>
+        <linearGradient id="matG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#B4ECCF" /><stop offset="1" stopColor="#D9F8E8" /></linearGradient>
+      </defs>
+      <rect x={-400} y={-400} width={2800} height={TOP + 400} fill="url(#imsG)" />
+      <rect x={-400} y={BOT} width={2800} height={900} fill="url(#matG)" />
       {heads}
       {cx.map(([x, d, b, l, n2]) => (
         <g key={n2} transform={`translate(${x} 540) scale(${pop(t, C.complexes + 0.5 + d * 0.5) * strain(x)})`}>
@@ -650,6 +659,8 @@ const ShotOxPhos: React.FC<{ t: number }> = ({ t }) => {
       {bars && <>
         <Write x={960} y={120} t={t} t0={C.howmuch} size={76} id="wHm">So how much ATP?</Write>
         <Banner x={960} y={245} s={pop(t, C.range + 0.6)} text="a RANGE, not one exact number" color="#3385FF" size={52} />
+        {t < C.est + 0.3 && [...Array(9)].map((_, i) => <g key={i} transform={`translate(${760 + (i % 5) * 100 + (i > 4 ? 50 : 0)} ${640 - (i > 4 ? 80 : 0) - Math.abs(Math.sin(t * 5 + i)) * 24}) scale(${pop(t, C.howmuch + 0.6 + i * 0.08)})`}><AtpCoin r={46} /></g>)}
+        {t < C.est + 0.3 && <Hand x={960} y={420} size={120} color="#E8504F" o={appear(t, C.howmuch + 1)}>???</Hand>}
         {([["oxidative phosphorylation", 1, "#FFD23F", "≈ 26–28 ATP", C.est], ["glycolysis + Krebs", 0.15, "#DDD", "≈ 4 ATP", C.compare]] as const).map(([nm, v, col, lab, t0], i) => {
           const k = smooth((t - t0 - 0.3) / 0.8) * v;
           return <g key={nm} transform={`translate(240 ${450 + i * 170})`} opacity={appear(t, t0)}>
@@ -666,16 +677,67 @@ const ShotOxPhos: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-const Bear: React.FC<{ t: number }> = ({ t }) => (
-  <g>
-    <ellipse cx={0} cy={0} rx={240} ry={140} fill="#8A5A44" stroke={INK} strokeWidth={6} />
-    <circle cx={-220} cy={-50} r={95} fill="#8A5A44" stroke={INK} strokeWidth={6} />
-    <circle cx={-285} cy={-125} r={30} fill="#8A5A44" stroke={INK} strokeWidth={5} /><circle cx={-165} cy={-135} r={30} fill="#8A5A44" stroke={INK} strokeWidth={5} />
-    <ellipse cx={-280} cy={-15} rx={45} ry={32} fill="#C9A27E" stroke={INK} strokeWidth={4} /><circle cx={-305} cy={-25} r={10} fill={INK} />
-    <g transform="translate(-215 -65)"><Eyes r={20} id="bearE" skin="#8A5A44" blink /></g>
-    {[0, 1, 2].map((i) => { const v = (t * 0.5 + i / 3) % 1; return <Hand key={i} x={-150 + v * 120 + i * 10} y={-170 - v * 120} size={40 + i * 12} o={1 - v}>z</Hand>; })}
-  </g>
-);
+/** Barnaby: a hibernating bear curled up asleep, striped nightcap with a bobbing pom-pom; host construction
+ *  (union outline in a darker shade of the fur, soft radial shading, lighter muzzle/belly), slow sleep-breathing */
+const Bear: React.FC<{ t: number; glow: number }> = ({ t, glow }) => {
+  const fur = "#9A6342", line = "#5B3A26", light = "#D9B48F";
+  const br = 1 + 0.03 * Math.sin(t * 1.6); // sleep breathing
+  const parts = (p: object, k: string) => [
+    <ellipse key={k + "b"} cx={40} cy={20} rx={250 * br} ry={150 * br} {...p} />,
+    <circle key={k + "h"} cx={180} cy={-40} r={95 * br} {...p} />,
+    <circle key={k + "e1"} cx={-265} cy={-105} r={40} {...p} />, <circle key={k + "e2"} cx={-135} cy={-122} r={40} {...p} />,
+    <circle key={k + "hd"} cx={-200} cy={-15} r={118} {...p} />,
+    <ellipse key={k + "p1"} cx={-160} cy={118} rx={70} ry={40} {...p} />, <ellipse key={k + "p2"} cx={-40} cy={135} rx={70} ry={40} {...p} />,
+  ];
+  const bob = Math.sin(t * 1.6) * 6;
+  return (
+    <g>
+      <defs><radialGradient id="bearG" cx="40%" cy="35%" r="70%"><stop offset="0" stopColor="#B98260" /><stop offset="1" stopColor={fur} /></radialGradient></defs>
+      <ellipse cx={0} cy={175} rx={340} ry={34} fill="rgba(0,0,0,0.15)" />
+      {parts({ fill: line, stroke: line, strokeWidth: 14 }, "o")}
+      {parts({ fill: "url(#bearG)" }, "f")}
+      <circle cx={-265} cy={-105} r={20} fill="#F2A7A0" /><circle cx={-135} cy={-122} r={20} fill="#F2A7A0" />
+      {/* brown-fat furnace glowing through the back */}
+      <g opacity={glow}><defs><radialGradient id="bfG"><stop offset="0" stopColor="#FFD36B" stopOpacity="0.95" /><stop offset="1" stopColor="#FF8A3D" stopOpacity="0" /></radialGradient></defs>
+        <ellipse cx={90} cy={-30} rx={130 * (1 + 0.06 * Math.sin(t * 5))} ry={80} fill="url(#bfG)" /></g>
+      <ellipse cx={20} cy={70} rx={150} ry={60} fill={light} opacity={0.55} />
+      <ellipse cx={-250} cy={30} rx={62} ry={44} fill={light} stroke={line} strokeWidth={5} />
+      <path d="M-282 8 q16 -12 32 0 q-6 18 -16 18 q-10 0 -16 -18z" fill="#3A2418" />
+      <path d="M-262 52 q8 8 16 0 q8 8 16 0" stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />
+      <g transform="translate(-205 -38)"><Eyes r={26} id="bearE" skin={fur} blink lw={5} /></g>
+      <ellipse cx={-150} cy={10} rx={22} ry={12} fill="#FF8FB1" opacity={0.55} />
+      {[-180, -150, -70, -40].map((x) => <path key={x} d={`M${x} ${x > -100 ? 160 : 143} v-14`} stroke={line} strokeWidth={4} strokeLinecap="round" />)}
+      {/* striped nightcap flopping back, pom-pom bobbing */}
+      <g transform="translate(-210 -120) rotate(-8)">
+        <path d="M-95 20 Q-80 -60 0 -80 Q90 -95 170 -30 Q120 -40 60 -30 Q20 0 95 30 Z" fill="#E8504F" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+        {[[-50, -55, -40, 10], [10, -72, 30, 15], [70, -70, 75, 0], [120, -55, 125, -25]].map(([x1, y1, x2, y2], i) => <path key={i} d={`M${x1} ${y1} Q${(x1 + x2) / 2 + 12} ${(y1 + y2) / 2} ${x2} ${y2}`} stroke="#fff" strokeWidth={14} fill="none" />)}
+        <path d="M-100 22 Q0 0 100 30" stroke="#fff" strokeWidth={22} fill="none" strokeLinecap="round" />
+        <path d="M-100 22 Q0 0 100 30" stroke={INK} strokeWidth={3} fill="none" strokeDasharray="2 10" />
+        <circle cx={182} cy={-24 + bob} r={26} fill="#fff" stroke={INK} strokeWidth={5} />
+      </g>
+      {[0, 1, 2].map((i) => { const v = (t * 0.45 + i / 3) % 1; return <text key={i} x={-120 + v * 140 + i * 14} y={-230 - v * 150} fontFamily="Bubble" fontSize={44 + i * 16} fill="#5B6FA8" opacity={1 - v}>Z</text>; })}
+    </g>
+  );
+};
+/** swaddled newborn with a knit hat, asleep (people construction: pale head, black outline) */
+const Baby: React.FC<{ t: number }> = ({ t }) => {
+  const br = Math.sin(t * 2.2) * 3;
+  return (
+    <g>
+      <ellipse cx={0} cy={200} rx={170} ry={26} fill="rgba(0,0,0,0.14)" />
+      <path d={`M-120 ${40 + br} Q-150 140 -95 190 Q0 225 95 190 Q150 140 120 ${40 + br} Q0 ${10 + br} -120 ${40 + br} Z`} fill="#BFDDF8" stroke={INK} strokeWidth={6} />
+      <path d={`M-118 ${50 + br} Q0 120 118 ${60 + br}`} stroke="#fff" strokeWidth={10} fill="none" strokeLinecap="round" />
+      {[[-60, 140], [10, 165], [70, 130]].map(([x, y], i) => <path key={i} d={`M${x} ${y - 12} l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z`} fill="#FFE14D" stroke={INK} strokeWidth={2} />)}
+      <circle cx={0} cy={-40} r={100} fill="#F6D6BE" stroke={INK} strokeWidth={6} />
+      <path d="M-98 -60 Q-95 -160 0 -162 Q95 -160 98 -60 Q0 -84 -98 -60 Z" fill="#FF9CC0" stroke={INK} strokeWidth={6} />
+      {[-60, -30, 0, 30, 60].map((x) => <path key={x} d={`M${x} -70 V-150`} stroke="#E27AA3" strokeWidth={6} />)}
+      <circle cx={0} cy={-170} r={24} fill="#FF9CC0" stroke={INK} strokeWidth={5} />
+      <g transform="translate(2 -30)"><Eyes r={28} id="babyE" skin="#F6D6BE" blink lw={5} /></g>
+      <ellipse cx={-55} cy={0} rx={18} ry={10} fill="#FF8FB1" opacity={0.55} /><ellipse cx={58} cy={0} rx={18} ry={10} fill="#FF8FB1" opacity={0.55} />
+      <path d="M-10 18 Q0 26 10 18" stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />
+    </g>
+  );
+};
 const Glow: React.FC<{ t: number; r: number; k: number }> = ({ t, r, k }) => (
   <g opacity={k}>
     <defs><radialGradient id={`glow${r}`}><stop offset="0" stopColor="#FFB347" stopOpacity="0.55" /><stop offset="1" stopColor="#FFB347" stopOpacity="0" /></radialGradient></defs>
@@ -687,20 +749,24 @@ const ShotBrownFat: React.FC<{ t: number }> = ({ t }) => (
   <g>
     <BG id="gBF" c0="#FFF4E0" c1="#F2B98A" />
     <Write x={960} y={110} t={t} t0={C.brown + 0.3} size={70} id="wBF">Some animals do this ON PURPOSE!</Write>
-    <g transform="translate(480 640)">
-      <Glow t={t} r={330} k={appear(t, C.babies)} />
-      <g transform="translate(0 170)"><Person id="baby" s={0.62} skin="#F3D2B8" t={t} mood={{ mouth: "smile", lid: "sleepy", look: [0.2, 0.2] }} /></g>
-      <rect x={-130} y={-60} width={260} height={230} rx={110} fill="#B9D8F7" stroke={INK} strokeWidth={6} />
-      <path d="M-110 0 q110 40 220 0" stroke="#fff" strokeWidth={8} fill="none" />
-      <Hand x={0} y={300} size={50} o={appear(t, C.babies + 1.2)}>newborn babies</Hand>
+    <g transform="translate(480 660)">
+      <Glow t={t} r={300} k={appear(t, C.babies)} />
+      <g transform="translate(0 20)"><Baby t={t} /></g>
+      <Hand x={0} y={265} size={50} o={appear(t, C.babies + 1.2)}>newborn babies</Hand>
     </g>
-    <g transform="translate(1420 680)">
-      <Glow t={t} r={340} k={appear(t, C.babies + 0.8)} />
-      <Bear t={t} />
-      <Hand x={-60} y={250} size={50} o={appear(t, C.babies + 2)}>hibernating animals</Hand>
+    <g transform="translate(1400 690)">
+      <path d="M-420 190 Q-430 -250 0 -280 Q430 -250 420 190 Z" fill="#5E6B86" stroke={INK} strokeWidth={6} />
+      <path d="M-340 190 Q-345 -170 0 -195 Q345 -170 340 190 Z" fill="#3B4560" />
+      <path d="M-440 -150 Q-300 -330 0 -300 Q300 -330 440 -150 Q300 -250 0 -235 Q-300 -250 -440 -150 Z" fill="#F4FAFF" stroke={INK} strokeWidth={5} />
+      <rect x={-470} y={180} width={940} height={60} rx={30} fill="#F4FAFF" stroke={INK} strokeWidth={5} />
+      {[...Array(10)].map((_, i) => <circle key={i} cx={-460 + ((i * 113) % 920)} cy={-260 + ((t * 40 + i * 70) % 460)} r={6} fill="#fff" opacity={0.9} />)}
+      <Glow t={t} r={300} k={appear(t, C.babies + 0.8) * 0.8} />
+      <g transform="translate(30 30) scale(0.82)"><Bear t={t} glow={appear(t, C.thermo)} /></g>
+      <HS x={330} y={-110} size={42} color="#B5541B" o={appear(t, C.thermo + 1)}>← brown fat</HS>
+      <HS x={0} y={-335} size={50} o={appear(t, C.babies + 2)}>hibernating animals</HS>
     </g>
     <InfoBox x={960} y={260} w={980} lines={["BROWN FAT: thermogenin lets H⁺ leak back → HEAT"]} s={pop(t, C.thermo + 0.6)} size={38} />
-    <Banner x={960} y={1000} s={pop(t, C.decouple + 1)} text="decoupling → THERMOREGULATION" color="#E8504F" size={56} />
+    <Banner x={960} y={1028} s={pop(t, C.decouple + 1)} text="decoupling → THERMOREGULATION" color="#E8504F" size={56} />
   </g>
 );
 

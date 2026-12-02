@@ -50,10 +50,10 @@ export const Arr: React.FC<{ a: [number, number]; b: [number, number]; k?: numbe
 export const bob = (t: number, k = 0) => Math.sin(t * 3.2 + k) * 5;
 export const blink = (t: number, k = 0) => ((t + k) % 2.9) < 0.1;
 export const Hplus: React.FC<{ r?: number }> = ({ r = 24 }) => (
-  <g><circle r={r} fill="#7FD0FF" stroke={INK} strokeWidth={Math.max(2.5, r * 0.13)} /><path d={`M${-r * 0.45} 0 H${r * 0.45} M0 ${-r * 0.45} V${r * 0.45}`} stroke={INK} strokeWidth={r * 0.2} strokeLinecap="round" /></g>
+  <g><circle r={r} fill="#7FD0FF" stroke={INK} strokeWidth={Math.max(2.5, r * 0.13)} /><ellipse cx={-r * 0.35} cy={-r * 0.42} rx={r * 0.32} ry={r * 0.18} fill="#fff" opacity={0.6} transform={`rotate(-30 ${-r * 0.35} ${-r * 0.42})`} /><path d={`M${-r * 0.45} 0 H${r * 0.45} M0 ${-r * 0.45} V${r * 0.45}`} stroke={INK} strokeWidth={r * 0.2} strokeLinecap="round" /></g>
 );
 export const AtpCoin: React.FC<{ r?: number }> = ({ r = 30 }) => (
-  <g><circle r={r} fill="#FFD23F" stroke={INK} strokeWidth={3.5} /><text y={2} fontFamily="Hand" fontSize={r * 0.85} textAnchor="middle" dominantBaseline="middle" fill={INK}>ATP</text></g>
+  <g><circle r={r} fill="#FFD23F" stroke={INK} strokeWidth={3.5} /><circle r={r * 0.78} fill="none" stroke="#E9A800" strokeWidth={r * 0.08} /><ellipse cx={-r * 0.4} cy={-r * 0.45} rx={r * 0.25} ry={r * 0.14} fill="#fff" opacity={0.7} transform={`rotate(-35 ${-r * 0.4} ${-r * 0.45})`} /><text y={2} fontFamily="Hand" fontSize={r * 0.85} textAnchor="middle" dominantBaseline="middle" fill={INK}>ATP</text></g>
 );
 /** callout circle growing out of point P, with the two tangent lines (reference "zoom" device) */
 export const callout = (P: [number, number], C: [number, number], R: number, k: number) => {

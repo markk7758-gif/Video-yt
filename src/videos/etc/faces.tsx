@@ -211,6 +211,7 @@ export const Drop: React.FC<{ s?: number; mood?: Mood; id: string; t?: number }>
 export const Electron: React.FC<{ r?: number; face?: boolean; id?: string }> = ({ r = 26, face, id = "e" }) => (
   <g>
     <circle r={r} fill="#F7A238" stroke={INK} strokeWidth={3.5} />
+    <ellipse cx={-r * 0.38} cy={-r * 0.45} rx={r * 0.3} ry={r * 0.17} fill="#fff" opacity={0.55} transform={`rotate(-30 ${-r * 0.38} ${-r * 0.45})`} />
     {face ? <><g transform={`translate(0 ${-r * 0.15})`}><Eyes r={r * 0.36} id={id} skin="#F7A238" look={[0.3, 0]} /></g><path d={`M${-r * 0.2} ${r * 0.45} H${r * 0.2}`} stroke={INK} strokeWidth={3} strokeLinecap="round" /></>
       : <path d={`M${-r * 0.42} 0 H${r * 0.42}`} stroke={INK} strokeWidth={r * 0.2} strokeLinecap="round" />}
   </g>
