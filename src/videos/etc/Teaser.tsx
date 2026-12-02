@@ -49,20 +49,20 @@ export const Arr: React.FC<{ a: [number, number]; b: [number, number]; k?: numbe
 };
 export const bob = (t: number, k = 0) => Math.sin(t * 3.2 + k) * 5;
 export const blink = (t: number, k = 0) => ((t + k) % 2.9) < 0.1;
-const Hplus: React.FC<{ r?: number }> = ({ r = 24 }) => (
+export const Hplus: React.FC<{ r?: number }> = ({ r = 24 }) => (
   <g><circle r={r} fill="#7FD0FF" stroke={INK} strokeWidth={Math.max(2.5, r * 0.13)} /><path d={`M${-r * 0.45} 0 H${r * 0.45} M0 ${-r * 0.45} V${r * 0.45}`} stroke={INK} strokeWidth={r * 0.2} strokeLinecap="round" /></g>
 );
-const AtpCoin: React.FC<{ r?: number }> = ({ r = 30 }) => (
+export const AtpCoin: React.FC<{ r?: number }> = ({ r = 30 }) => (
   <g><circle r={r} fill="#FFD23F" stroke={INK} strokeWidth={3.5} /><text y={2} fontFamily="Hand" fontSize={r * 0.85} textAnchor="middle" dominantBaseline="middle" fill={INK}>ATP</text></g>
 );
 /** callout circle growing out of point P, with the two tangent lines (reference "zoom" device) */
-const callout = (P: [number, number], C: [number, number], R: number, k: number) => {
+export const callout = (P: [number, number], C: [number, number], R: number, k: number) => {
   const cx = lerp(P[0], C[0], k), cy = lerp(P[1], C[1], k), r = lerp(14, R, k);
   const d = Math.hypot(P[0] - cx, P[1] - cy), th = Math.atan2(P[1] - cy, P[0] - cx), al = Math.acos(Math.min(1, r / Math.max(d, r + 1)));
   return { cx, cy, r, tan: [th + al, th - al].map((a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)]) };
 };
 /** looping spawner: calls fn(local progress 0..1, index) for every live particle */
-const loop = (u: number, t0: number, every: number, dur: number, fn: (v: number, j: number) => React.ReactNode) => {
+export const loop = (u: number, t0: number, every: number, dur: number, fn: (v: number, j: number) => React.ReactNode) => {
   const out: React.ReactNode[] = [];
   if (u < t0) return out;
   for (let j = Math.max(0, Math.floor((u - t0 - dur) / every)); j <= Math.floor((u - t0) / every); j++) {
@@ -73,8 +73,8 @@ const loop = (u: number, t0: number, every: number, dur: number, fn: (v: number,
 };
 
 // ---------------- A: chalkboard title
-const CHALK = "#F4F4EE";
-const ShotTitle: React.FC<{ t: number }> = ({ t }) => {
+export const CHALK = "#F4F4EE";
+export const ShotTitle: React.FC<{ t: number }> = ({ t }) => {
   const write = (t0: number, dur: number) => clamp01((t - t0) / dur);
   const doodle = (t0: number) => pop(t, t0, 0.3);
   return (
@@ -155,7 +155,7 @@ export const Tree: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s })
   </g>
 );
 
-const ShotBreath: React.FC<{ t: number }> = ({ t }) => {
+export const ShotBreath: React.FC<{ t: number }> = ({ t }) => {
   const u = t - 3.2;
   const inhale = smooth(u / 1.3) - smooth((u - 2.6) / 0.6) * 0.6;
   const zoom = smooth((u - 0.55) / 0.5);
@@ -203,7 +203,7 @@ const ShotBreath: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // ---------------- C: labelled mitochondrion + inner-membrane callout
-const INNER = (() => {
+export const INNER = (() => {
   const rx = 580, ry = 270, fw = 32, depth = 190;
   const edge = (x: number) => ry * Math.sqrt(Math.max(0, 1 - (x / rx) ** 2));
   const side = (folds: number[], sgn: number) => {

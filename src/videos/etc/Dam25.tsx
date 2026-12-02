@@ -14,7 +14,8 @@ import { Drop, INK, Person } from "./faces";
 import { Arr, Grad, Hand, Tree, blink, bob } from "./Teaser";
 
 export const DAM_FRAMES = Math.round(28.6 * FPS);
-const T = { excited: 3.55, head: 5.52, waterfall: 9.87, itwas: 12.02, notthat: 13.33, mostly: 14.52, wall: 17.12, asked: 19.44, power: 20.91, she: 22.34, quote: 25.96, end: 28.0 };
+export const T28 = { excited: 3.55, head: 5.52, waterfall: 9.87, itwas: 12.02, notthat: 13.33, mostly: 14.52, wall: 17.12, asked: 19.44, power: 20.91, she: 22.34, quote: 25.96, end: 28.0 };
+export type DamT = typeof T28;
 const flap = (t: number, a: number, b: number) => (t > a && t < b ? 0.25 + 0.55 * Math.abs(Math.sin(t * 13)) : 0);
 const KID = { skin: "#BFEDEF", hat: "cap" as const, hatColor: "#E8504F" };
 const GUIDE = { skin: "#F3D2B8", hat: "ranger" as const, hatColor: "#7C9A4A" };
@@ -47,7 +48,7 @@ const Cloud: React.FC<{ cx: number; cy: number; rx: number; ry: number; k: numbe
 };
 
 // ---------------- 1. bus to the dam (0 - 3.26)
-const ShotBus: React.FC<{ t: number }> = ({ t }) => {
+export const ShotBus: React.FC<{ t: number; T?: DamT }> = ({ t, T = T28 }) => {
   const scroll = t * 520;
   return (
     <g>
@@ -116,7 +117,7 @@ const Waterfall: React.FC<{ t: number; cx: number; cy: number }> = ({ t, cx, cy 
   </g>
 );
 
-const ShotDream: React.FC<{ t: number }> = ({ t }) => {
+export const ShotDream: React.FC<{ t: number; T?: DamT }> = ({ t, T = T28 }) => {
   const cloud = smooth((t - T.head + 0.1) / 0.45);
   const jump = t < T.head ? Math.abs(Math.sin((t - T.excited) * 7)) * 50 : Math.abs(Math.sin(t * 3)) * 8;
   return (
@@ -151,7 +152,7 @@ const DamWall: React.FC = () => (
     <path d="M1172 262 H1348" stroke={INK} strokeWidth={6} />
   </g>
 );
-const ShotLake: React.FC<{ t: number }> = ({ t }) => {
+export const ShotLake: React.FC<{ t: number; T?: DamT }> = ({ t, T = T28 }) => {
   const u = t - T.itwas;
   return (
     <g>
@@ -187,7 +188,7 @@ const ShotLake: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // ---------------- 4. asking the guide (17.10 - 22.65)
-const ShotGuide: React.FC<{ t: number }> = ({ t }) => {
+export const ShotGuide: React.FC<{ t: number; T?: DamT }> = ({ t, T = T28 }) => {
   const knowing = t > T.she;
   return (
     <g>
@@ -228,7 +229,7 @@ const ShotGuide: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // ---------------- 5. the water that's waiting (22.65 - 25)
-const ShotWaiting: React.FC<{ t: number }> = ({ t }) => {
+export const ShotWaiting: React.FC<{ t: number; T?: DamT }> = ({ t, T = T28 }) => {
   const u = t - T.quote;
   const write = clamp01(u / 1.7);
   const drops: [number, number][] = [];
@@ -270,7 +271,7 @@ export const Dam25: React.FC = () => {
       <FontFaces />
       <Audio src={staticFile("etc_chemiosmosis/vo_dam.wav")} />
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} strokeLinejoin="round">
-        {t < T.excited ? <ShotBus t={t} /> : t < T.itwas ? <ShotDream t={t} /> : t < T.asked ? <ShotLake t={t} /> : t < T.quote ? <ShotGuide t={t} /> : <ShotWaiting t={t} />}
+        {t < T28.excited ? <ShotBus t={t} /> : t < T28.itwas ? <ShotDream t={t} /> : t < T28.asked ? <ShotLake t={t} /> : t < T28.quote ? <ShotGuide t={t} /> : <ShotWaiting t={t} />}
         <defs><radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="0.6" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#001030" stopOpacity="0.22" /></radialGradient></defs>
         <rect width={W} height={H} fill="url(#vig)" />
       </svg>
