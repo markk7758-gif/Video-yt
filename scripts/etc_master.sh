@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # ETC video master: render one frame per held drawing (EtcFullDrawings, 7.5 fps, 4K), give the lines a freehand
 # wobble in post (one static warp so straight lines aren't ruler-straight + a light boil that changes with each new
-# drawing), repeat each drawing 4x back to 30 fps, add the soundtrack, then make 1080p and 720p copies.
+# drawing), repeat each drawing 4x back to 30 fps and add the soundtrack (4K master only).
 # A displacement filter inside Chrome costs ~1.3 s per 4K frame; ffmpeg's displace does it in a fraction of that.
-# usage: scripts/etc_master.sh
+# usage: scripts/etc_master.sh        (SKIP_RENDER=1 reuses an existing out/etc/drawings4k.mp4)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 V=videos/etc_chemiosmosis; D=out/etc/fx; mkdir -p "$D"
-npx remotion render src/index.ts EtcFullDrawings out/etc/drawings4k.mp4 --gl=angle --concurrency=4 --scale=2 --crf=10 --x264-preset=fast
+[ -n "${SKIP_RENDER:-}" ] || npx remotion render src/index.ts EtcFullDrawings out/etc/drawings4k.mp4 --gl=angle --concurrency=4 --scale=2 --crf=10 --x264-preset=fast
 python3 - "$D" <<'PY'
 import sys, numpy as np
 from PIL import Image
@@ -30,7 +30,5 @@ ffmpeg -v error -stats -y -i out/etc/drawings4k.mp4 -stream_loop -1 -i "$D/x.mkv
   -i public/etc_chemiosmosis/mix_full.m4a \
   -filter_complex "[0:v]format=gbrp[m];[m][1:v][2:v]displace=edge=smear,fps=30,format=yuv420p[v]" \
   -map "[v]" -map 3:a -c:v libx264 -crf 18 -preset slow -tune animation -c:a copy -t 613 -movflags +faststart $V/etc_chemiosmosis_4k.mp4
-ffmpeg -v error -y -i $V/etc_chemiosmosis_4k.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -crf 17 -preset slow -tune animation -c:a copy -movflags +faststart $V/etc_chemiosmosis_1080p_hq.mp4
-ffmpeg -v error -y -i $V/etc_chemiosmosis_4k.mp4 -vf scale=1280:720:flags=lanczos -c:v libx264 -crf 24 -preset slow -tune animation -c:a copy -movflags +faststart $V/etc_chemiosmosis_full_720p.mp4
 rm -f out/etc/drawings4k.mp4
 echo ALL_DONE
