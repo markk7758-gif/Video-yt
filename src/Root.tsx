@@ -10,6 +10,7 @@ import { Dam25, DAM_FRAMES } from "./videos/etc/Dam25";
 import { EtcFull, FULL_FRAMES } from "./videos/etc/Full";
 import { ChannelIcon } from "./videos/etc/ChannelIcon";
 import { ChannelBanner } from "./videos/etc/ChannelBanner";
+import { Thumbnail } from "./videos/etc/Thumbnail";
 import { BridgeShort as TruceShort, BRIDGE_FRAMES as TRUCE_FRAMES } from "./videos/truce/Bridge";
 
 export const RemotionRoot: React.FC = () => (
@@ -19,6 +20,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="ChristmasTruce" component={TruceShort} durationInFrames={TRUCE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="GooseKing" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="EtcFull" component={EtcFull} durationInFrames={FULL_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="EtcThumbnail" component={Thumbnail} durationInFrames={1} fps={30} width={2560} height={1440} />
   <Composition id="ChannelBanner" component={ChannelBanner} durationInFrames={1} fps={30} width={2560} height={1440} />
   <Composition id="ChannelIcon" component={ChannelIcon} durationInFrames={1} fps={30} width={800} height={800} />
   <Composition id="EtcFullDrawings" component={EtcFull} defaultProps={{ drawings: true }} durationInFrames={Math.ceil(FULL_FRAMES / 4)} fps={7.5} width={1920} height={1080} />
