@@ -21,7 +21,7 @@ export const FaceSheet: React.FC = () => {
         <g transform="translate(750 350)"><Mito s={0.95} id="m3" t={t} armR={0} mood={{ lid: "flat", mouth: "flat", look: [0.7, 0.2] }} /></g>
         <g transform="translate(1040 350)"><Mito s={0.95} id="m4" t={t} armR={0.4} armL={0.4} mood={{ lid: "angry", mouth: "shout", tooth: true, look: [0.4, 0.4], look2: [-0.4, 0.4] }} /></g>
         <g transform="translate(1390 340)"><Person s={0.78} id="p1" mood={{ look: [0.5, -0.7] }} /></g>
-        <g transform="translate(1700 340)"><Person s={0.78} id="p2" face={-1} skin="#F3DCC8" armUp mood={{ mouth: "talk", open: 0.7, look: [-0.5, 0] }} /></g>
+        <g transform="translate(1700 340)"><Person s={0.78} id="p2" face={-1} skin="#F3DCC8" pose="wave" mood={{ mouth: "talk", open: 0.7, look: [-0.5, 0] }} /></g>
         <L x={170} y={570}>Mito: talking</L><L x={460} y={570}>surprised</L><L x={750} y={570}>unimpressed</L><L x={1040} y={570}>angry</L><L x={1545} y={640}>people</L>
         <g transform="translate(180 880)"><H2O r={64} id="w1" mood={{ mouth: "talk", open: 0.8, look: [0.3, -0.3] }} /></g>
         <g transform="translate(440 890)"><H2O r={52} rot={20} face="dots" id="w2" /></g>

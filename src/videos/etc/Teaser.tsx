@@ -1,233 +1,207 @@
-// 10 s style test in the clean-vector explainer look: flat saturated colour, uniform black outlines (no boil),
-// blob characters with big white eyes + eyebrows, ball-and-stick molecules, bubbly text with drop shadows,
-// hard cuts, and a magnifying-glass zoom into the membrane.
+// 10 s test in the reference explainer look, every shot filled with AP Bio content:
+//  A (0-3.2 s)  bokeh + chalkboard: title writes on, chalk "glucose -> mitochondrion -> ATP" and the respiration
+//               equation, lab bench with beaker/flask, Mito waving, a person looking at the board
+//  B (3.2-6.6)  outdoor sky + tree + grass: a person takes a deep breath, O2 streams in; dotted callout "inside your
+//               mitochondria": O2 + 4e- + 4H+ -> 2 H2O; info box "final electron acceptor"
+//  C (6.6-10)   labelled mitochondrion + big callout of the inner membrane: complexes I, III, IV, Q, cyt c, ATP synthase;
+//               electron hops to O2 (-> water), H+ pumped up and piling in the IMS, H+ through ATP synthase -> ATP
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { At, FPS, FontFaces, H, W, along, clamp01, lerp, pop, smooth } from "./doodle";
+import { FPS, FontFaces, H, W, clamp01, lerp, pop, smooth } from "./doodle";
+import { Complex, Electron, Eyes, H2O, INK, Mito, Mouth, O2, Person, RED } from "./faces";
 
 export const TEASER_FRAMES = 10 * FPS;
-const K = "#000", LW = 4;
-const P = {
-  sky: "#55B5FF", skyIn: "#E6F6FF", cream: "#FFF9E6", board: "#4A6B52", wood: "#A06A45", blue: "#3385FF",
-  mito: "#7ED957", mitoLine: "#4FA82E", O: "#D94141", Hy: "#FFFFFF", e: "#FFD93B", hion: "#5EC8F2",
-  ims: "#FFD6A8", matrix: "#B8F0D2", head: "#FFC94D", I: "#FF85B3", III: "#B380FF", IV: "#FF9F43", Q: "#FFE66D", c: "#FF6B6B",
-};
 
-// ---------------- shared bits
-const T: React.FC<{ x: number; y: number; size: number; color?: string; font?: string; shadow?: boolean; anchor?: "start" | "middle"; children: React.ReactNode }> =
-  ({ x, y, size, color = K, font = "Bubble", shadow, anchor = "middle", children }) => (
-    <>
-      {shadow && <text x={x + size * 0.06} y={y + size * 0.06} fontFamily={font} fontSize={size} fill="rgba(0,0,0,0.3)" textAnchor={anchor} dominantBaseline="middle">{children}</text>}
-      <text x={x} y={y} fontFamily={font} fontSize={size} fill={color} textAnchor={anchor} dominantBaseline="middle">{children}</text>
-    </>
-  );
-const BlueBox: React.FC<{ x: number; y: number; s: number; text: string; size?: number }> = ({ x, y, s, text, size = 46 }) => {
-  const w = text.length * size * 0.64 + 70;
+// ---------------- shared
+const Hand: React.FC<{ x: number; y: number; size: number; color?: string; anchor?: "start" | "middle" | "end"; o?: number; children: React.ReactNode }> = ({ x, y, size, color = INK, anchor = "middle", o = 1, children }) => (
+  <text x={x} y={y} fontFamily="Hand" fontSize={size} fill={color} textAnchor={anchor} dominantBaseline="middle" opacity={o}>{children}</text>
+);
+const Grad: React.FC<{ id: string; c0: string; c1: string; cy?: string }> = ({ id, c0, c1, cy = "48%" }) => (
+  <defs><radialGradient id={id} cx="50%" cy={cy} r="72%"><stop offset="0" stopColor={c0} /><stop offset="1" stopColor={c1} /></radialGradient></defs>
+);
+/** pops a group in at t0 (scale about its own origin) */
+const Pop: React.FC<{ u: number; t0: number; x: number; y: number; children: React.ReactNode; dur?: number }> = ({ u, t0, x, y, children, dur = 0.3 }) => {
+  const s = pop(u, t0, dur);
+  return s <= 0.01 ? null : <g transform={`translate(${x} ${y}) scale(${s})`}>{children}</g>;
+};
+/** glossy blue info box, plain sans text */
+const InfoBox: React.FC<{ x: number; y: number; w: number; lines: string[]; s: number; size?: number }> = ({ x, y, w, lines, s, size = 30 }) => {
+  if (s <= 0.01) return null;
+  const lh = size * 1.3, h = 26 + lines.length * lh;
   return (
-    <At x={x} y={y} s={s}>
-      <rect x={-w / 2 + 7} y={-size * 0.8 + 7} width={w} height={size * 1.6} rx={18} fill="rgba(0,0,0,0.25)" />
-      <rect x={-w / 2} y={-size * 0.8} width={w} height={size * 1.6} rx={18} fill={P.blue} stroke={K} strokeWidth={LW} />
-      <T x={0} y={3} size={size} color="#fff">{text}</T>
-    </At>
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <defs><linearGradient id="ib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4FA3FF" /><stop offset="1" stopColor="#1B5FD1" /></linearGradient></defs>
+      <rect x={-w / 2 + 5} y={-h / 2 + 6} width={w} height={h} rx={14} fill="rgba(0,0,40,0.25)" />
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={14} fill="url(#ib)" stroke="#BFDFFF" strokeWidth={2.5} />
+      <rect x={-w / 2 + 6} y={-h / 2 + 5} width={w - 12} height={h * 0.4} rx={10} fill="#fff" opacity={0.16} />
+      {lines.map((l, i) => <text key={i} x={0} y={-h / 2 + 13 + lh * (i + 0.5)} fontFamily="Arial, Helvetica, sans-serif" fontSize={size} fill="#fff" textAnchor="middle" dominantBaseline="middle">{l}</text>)}
+    </g>
   );
 };
-
-/** big white eyes with pupils + eyebrows; brow -1 (sad) .. 0 .. 1 (surprised) */
-const Eyes: React.FC<{ s?: number; look?: [number, number]; brow?: number; blink?: boolean; gap?: number }> = ({ s = 1, look = [0, 0], brow = 0, blink, gap = 30 }) => (
-  <g transform={`scale(${s})`}>
-    {[-1, 1].map((sd) => (
-      <g key={sd} transform={`translate(${sd * gap} 0)`}>
-        {blink ? <path d="M-20 0 q20 10 40 0" fill="none" stroke={K} strokeWidth={LW} strokeLinecap="round" /> : <>
-          <ellipse rx={22} ry={27} fill="#fff" stroke={K} strokeWidth={LW} />
-          <circle cx={look[0] * 8} cy={look[1] * 9 + 3} r={11} fill={K} />
-          <circle cx={look[0] * 8 + 4} cy={look[1] * 9 - 2} r={3.5} fill="#fff" />
-        </>}
-        <path d={`M-18 ${-40 - brow * 10} Q0 ${-50 - brow * 12 - (sd * brow < 0 ? 4 : 0)} 18 ${-40 - brow * 10 + sd * (brow < 0 ? 8 : 0)}`} fill="none" stroke={K} strokeWidth={LW + 1} strokeLinecap="round" />
-      </g>
-    ))}
-  </g>
+/** hand-drawn label arrow */
+const Arr: React.FC<{ a: [number, number]; b: [number, number]; k?: number; bend?: number; w?: number; color?: string }> = ({ a, b, k = 1, bend = 0.2, w = 4, color = INK }) => {
+  if (k <= 0.01) return null;
+  const mx = (a[0] + b[0]) / 2 - (b[1] - a[1]) * bend, my = (a[1] + b[1]) / 2 + (b[0] - a[0]) * bend;
+  const ex = lerp(lerp(a[0], mx, k), lerp(mx, b[0], k), k), ey = lerp(lerp(a[1], my, k), lerp(my, b[1], k), k);
+  const qx = lerp(a[0], mx, k), qy = lerp(a[1], my, k), an = Math.atan2(ey - qy, ex - qx);
+  const hd = (d: number) => `${ex - 18 * Math.cos(an + d)} ${ey - 18 * Math.sin(an + d)}`;
+  return <g stroke={color} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={`M${a[0]} ${a[1]} Q${qx} ${qy} ${ex} ${ey}`} /><path d={`M${hd(0.55)} L${ex} ${ey} L${hd(-0.55)}`} /></g>;
+};
+const bob = (t: number, k = 0) => Math.sin(t * 3.2 + k) * 5;
+const blink = (t: number, k = 0) => ((t + k) % 2.9) < 0.1;
+const Hplus: React.FC<{ r?: number }> = ({ r = 24 }) => (
+  <g><circle r={r} fill="#7FD0FF" stroke={INK} strokeWidth={Math.max(2.5, r * 0.13)} /><path d={`M${-r * 0.45} 0 H${r * 0.45} M0 ${-r * 0.45} V${r * 0.45}`} stroke={INK} strokeWidth={r * 0.2} strokeLinecap="round" /></g>
 );
-/** mouth: closed smile, or open oval with a tongue */
-const Mouth: React.FC<{ open: number; s?: number; o?: boolean }> = ({ open, s = 1, o }) => (
-  <g transform={`scale(${s})`}>
-    {o ? <ellipse rx={12} ry={16} fill="#7A1F2B" stroke={K} strokeWidth={LW} />
-      : open < 0.1 ? <path d="M-22 0 Q0 18 22 0" fill="none" stroke={K} strokeWidth={LW} strokeLinecap="round" />
-      : <>
-        <path d={`M-24 -2 Q0 ${6 + open * 38} 24 -2 Q0 4 -24 -2 Z`} fill="#7A1F2B" stroke={K} strokeWidth={LW} strokeLinejoin="round" />
-        <ellipse cx={0} cy={open * 22} rx={11} ry={6 * open} fill="#FF7A8A" />
-      </>}
-  </g>
+const AtpCoin: React.FC<{ r?: number }> = ({ r = 30 }) => (
+  <g><circle r={r} fill="#FFD23F" stroke={INK} strokeWidth={3.5} /><text y={2} fontFamily="Hand" fontSize={r * 0.85} textAnchor="middle" dominantBaseline="middle" fill={INK}>ATP</text></g>
 );
+/** callout circle growing out of point P, with the two tangent lines (reference "zoom" device) */
+const callout = (P: [number, number], C: [number, number], R: number, k: number) => {
+  const cx = lerp(P[0], C[0], k), cy = lerp(P[1], C[1], k), r = lerp(14, R, k);
+  const d = Math.hypot(P[0] - cx, P[1] - cy), th = Math.atan2(P[1] - cy, P[0] - cx), al = Math.acos(Math.min(1, r / Math.max(d, r + 1)));
+  return { cx, cy, r, tan: [th + al, th - al].map((a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)]) };
+};
+/** looping spawner: calls fn(local progress 0..1, index) for every live particle */
+const loop = (u: number, t0: number, every: number, dur: number, fn: (v: number, j: number) => React.ReactNode) => {
+  const out: React.ReactNode[] = [];
+  if (u < t0) return out;
+  for (let j = Math.max(0, Math.floor((u - t0 - dur) / every)); j <= Math.floor((u - t0) / every); j++) {
+    const v = (u - t0 - j * every) / dur;
+    if (v >= 0 && v <= 1) out.push(fn(v, j));
+  }
+  return out;
+};
 
-/** Mito: our original host, a green mitochondrion blob with goggles pushed up on its head */
-const Mito: React.FC<{ x: number; y: number; s?: number; t: number; talk?: boolean; brow?: number; look?: [number, number]; wave?: boolean; mouthO?: boolean }> =
-  ({ x, y, s = 1, t, talk, brow = 0, look = [0, 0], wave, mouthO }) => {
-    const sq = 1 + Math.sin(t * 5) * 0.025; // squash/stretch idle
-    const open = talk ? Math.abs(Math.sin(t * 13)) * (0.5 + 0.5 * Math.abs(Math.sin(t * 3.3))) : 0;
-    const arm = wave ? -50 + Math.sin(t * 12) * 28 : -10;
-    return (
-      <At x={x} y={y} s={s}>
-        <g transform={`scale(${1 / sq} ${sq})`}>
-          <ellipse cx={-55} cy={150} rx={34} ry={18} fill={P.mito} stroke={K} strokeWidth={LW} />
-          <ellipse cx={55} cy={150} rx={34} ry={18} fill={P.mito} stroke={K} strokeWidth={LW} />
-          <g transform={`translate(-150 40) rotate(${200 + Math.sin(t * 2) * 6})`}><ellipse cx={34} rx={38} ry={17} fill={P.mito} stroke={K} strokeWidth={LW} /></g>
-          <g transform={`translate(150 40) rotate(${arm})`}><ellipse cx={36} rx={40} ry={17} fill={P.mito} stroke={K} strokeWidth={LW} /></g>
-          <path d="M0 -125 C 110 -130 175 -60 168 20 C 160 105 95 150 0 148 C -95 150 -165 105 -170 20 C -175 -60 -110 -128 0 -125 Z" fill={P.mito} stroke={K} strokeWidth={LW} />
-          <path d="M-120 70 q18 -40 36 0 t36 0 t36 0 t36 0 t36 0 t36 0" fill="none" stroke={P.mitoLine} strokeWidth={5} strokeLinecap="round" />
-          {/* goggles on the forehead */}
-          <path d="M-128 -100 Q0 -140 128 -100" fill="none" stroke="#2D6CDF" strokeWidth={10} />
-          {[-48, 48].map((gx) => <g key={gx}><circle cx={gx} cy={-122} r={26} fill="#BFE6FF" stroke={K} strokeWidth={LW} /><path d={`M${gx - 10} ${-132} l9 -5`} stroke="#fff" strokeWidth={5} strokeLinecap="round" /></g>)}
-          <ellipse cx={-92} cy={32} rx={18} ry={10} fill="#FF8FB1" opacity={0.6} />
-          <ellipse cx={92} cy={32} rx={18} ry={10} fill="#FF8FB1" opacity={0.6} />
+// ---------------- A: chalkboard title
+const CHALK = "#F4F4EE";
+const ShotTitle: React.FC<{ t: number }> = ({ t }) => {
+  const write = (t0: number, dur: number) => clamp01((t - t0) / dur);
+  const doodle = (t0: number) => pop(t, t0, 0.3);
+  return (
+    <g>
+      <Grad id="gA" c0="#A9DDF7" c1="#2C7CC6" />
+      <rect width={W} height={H} fill="url(#gA)" />
+      <defs>
+        <filter id="bok"><feGaussianBlur stdDeviation="9" /></filter>
+        <clipPath id="w1"><rect x={-640} y={-240} width={1280 * write(0.3, 0.9)} height={110} /></clipPath>
+        <clipPath id="w2"><rect x={-640} y={-130} width={1280 * write(1.0, 0.7)} height={110} /></clipPath>
+        <clipPath id="w3"><rect x={-640} y={150} width={1280 * write(1.9, 0.9)} height={110} /></clipPath>
+      </defs>
+      <g filter="url(#bok)">{[...Array(18)].map((_, i) => <circle key={i} cx={(i * 337) % 1920} cy={40 + ((i * 211) % 1000)} r={26 + (i % 4) * 16} fill="#fff" opacity={0.14 + 0.08 * Math.sin(t + i)} />)}</g>
+      <g transform="translate(960 395)">
+        <rect x={-660} y={-305} width={1320} height={610} fill="#6B4A36" stroke="#3E2A1E" strokeWidth={4} />
+        <rect x={-635} y={-280} width={1270} height={560} fill="#7A9566" />
+        <rect x={-640} y={300} width={1280} height={22} fill="#5A3C2B" stroke="#3E2A1E" strokeWidth={3} />
+        <rect x={380} y={286} width={70} height={16} rx={4} fill="#F4F4EE" stroke="#3E2A1E" strokeWidth={2} />
+        <path d="M-560 240 q90 -30 180 0 M420 -250 q70 20 140 0 M-600 -60 q40 10 80 -6" stroke="#fff" strokeWidth={6} opacity={0.1} fill="none" />
+        <Hand x={-600} y={-245} size={34} color="#DDE8D0" anchor="start" o={doodle(0.1)}>AP Bio · Unit 3: Cellular Energetics</Hand>
+        <g clipPath="url(#w1)"><Hand x={0} y={-180} size={100} color={CHALK}>Electron Transport Chain</Hand></g>
+        <g clipPath="url(#w2)"><Hand x={0} y={-72} size={100} color={CHALK}>&amp; Chemiosmosis</Hand></g>
+        {/* chalk chain: glucose -> mitochondrion -> lots of ATP */}
+        <g stroke={CHALK} strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <g transform={`translate(-430 65) scale(${doodle(1.5)})`}><path d="M0 -52 L45 -26 L45 26 L0 52 L-45 26 L-45 -26 Z" /><text y={4} fontFamily="Hand" fontSize={26} fill={CHALK} stroke="none" textAnchor="middle" dominantBaseline="middle">glucose</text></g>
+          {t > 1.65 && <path d="M-360 65 h110 m-20 -14 l20 14 l-20 14" opacity={doodle(1.65)} />}
+          <g transform={`translate(-95 65) scale(${doodle(1.8)})`}><ellipse rx={130} ry={62} /><path d="M-105 0 q15 -40 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" /></g>
+          {t > 1.95 && <path d="M60 65 h110 m-20 -14 l20 14 l-20 14" opacity={doodle(1.95)} />}
+          <g transform={`translate(${330} 65) scale(${doodle(2.1)})`}>
+            {[0, 1, 2].map((i) => <g key={i} transform={`translate(${(i - 1) * 78} ${i === 1 ? -14 : 8})`}><circle r={34} /><text y={3} fontFamily="Hand" fontSize={28} fill={CHALK} stroke="none" textAnchor="middle" dominantBaseline="middle">ATP</text></g>)}
+            <path d="M140 -40 l22 -16 M150 0 h28 M140 40 l22 16" />
+          </g>
+          <text x={485} y={140} fontFamily="Hand" fontSize={30} fill={CHALK} stroke="none" textAnchor="middle" opacity={doodle(2.3)}>~30-32 ATP!</text>
         </g>
-        <g transform="translate(0 -12)"><Eyes s={1.25} brow={brow} look={look} blink={(t % 3.3) < 0.1} gap={34} /></g>
-        <g transform="translate(0 46)"><Mouth open={open} s={1.2} o={mouthO} /></g>
-      </At>
-    );
-  };
-
-/** ball-and-stick O2 with a face, morphing into H2O as k goes 0 -> 1 */
-const Oxygen: React.FC<{ x: number; y: number; s?: number; t: number; k: number }> = ({ x, y, s = 1, t, k }) => {
-  const o2 = 1 - smooth(k * 2), h2o = smooth(k * 2 - 1);
-  const bob = Math.sin(t * 4) * 6;
-  return (
-    <At x={x} y={y + bob} s={s}>
-      {o2 > 0.01 && <g opacity={o2}>
-        <path d="M-60 -12 H60 M-60 12 H60" stroke={K} strokeWidth={LW + 3} />
-        <circle cx={-88} r={64} fill={P.O} stroke={K} strokeWidth={LW} />
-        <circle cx={88} r={64} fill={P.O} stroke={K} strokeWidth={LW} />
-        <g transform="translate(-88 -5)"><Eyes s={0.75} brow={0.2} look={[0.6, 0]} gap={26} /></g>
-        <g transform="translate(88 -5)"><Eyes s={0.75} brow={0.2} look={[-0.6, 0]} gap={26} /></g>
-        <g transform="translate(-88 38)"><Mouth open={0} s={0.7} o /></g>
-        <g transform="translate(88 38)"><Mouth open={0} s={0.7} o /></g>
-      </g>}
-      {h2o > 0.01 && <At x={0} y={0} s={0.6 + 0.4 * pop(k * 3, 1.6, 1)} o={h2o}>
-        {[-1, 1].map((sd) => <g key={sd}><path d={`M0 0 L${sd * 105} -95`} stroke={K} strokeWidth={LW + 2} /><circle cx={sd * 105} cy={-95} r={50} fill={P.Hy} stroke={K} strokeWidth={LW} /></g>)}
-        <circle r={92} fill={P.O} stroke={K} strokeWidth={LW} />
-        <g transform="translate(0 -10)"><Eyes s={1} brow={0.6} gap={30} /></g>
-        <g transform="translate(0 42)"><Mouth open={0.8} s={1} /></g>
-      </At>}
-    </At>
+        <g clipPath="url(#w3)"><Hand x={0} y={205} size={52} color="#FFF4A8">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP</Hand></g>
+      </g>
+      {/* lab bench */}
+      <g transform="translate(960 0)">
+        <rect x={-430} y={930} width={860} height={34} rx={6} fill="#A06A45" stroke={INK} strokeWidth={5} />
+        <path d="M-390 964 v120 M390 964 v120" stroke={INK} strokeWidth={14} />
+        {/* beaker of water */}
+        <g transform="translate(-170 0)">
+          <path d="M-90 760 L-82 920 Q-80 930 -70 930 L70 930 Q80 930 82 920 L90 760" fill="#E6FBF6" stroke={INK} strokeWidth={5} />
+          <path d="M-86 820 L-82 920 Q-80 930 -70 930 L70 930 Q80 930 82 920 L86 820 Z" fill="#9FE3F2" opacity={0.8} />
+          <path d="M-100 752 Q-92 760 -90 760 M90 760 L98 752" stroke={INK} strokeWidth={5} fill="none" />
+          {[0, 1, 2].map((i) => <g key={i} transform={`translate(${-45 + i * 45} ${880 - (i % 2) * 30 + Math.sin(t * 3 + i) * 5}) scale(0.32)`}><H2O r={34} face="none" rot={i * 40} id={`bk${i}`} /></g>)}
+          <path d="M-60 790 v120 M-40 790 h20 M-40 830 h14 M-40 870 h20" stroke={INK} strokeWidth={3} opacity={0.4} />
+        </g>
+        {/* flask */}
+        <g transform="translate(150 0)">
+          <path d="M-28 760 v70 L-95 920 Q-100 932 -86 932 H86 Q100 932 95 920 L28 830 v-70" fill="#F3E6FF" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+          <path d="M-62 880 L-95 920 Q-100 932 -86 932 H86 Q100 932 95 920 L62 880 Z" fill="#C9A7F5" />
+          <rect x={-36} y={748} width={72} height={16} rx={5} fill="#F3E6FF" stroke={INK} strokeWidth={5} />
+          {[0, 1, 2].map((i) => { const v = ((t * 0.8 + i * 0.33) % 1); return <circle key={i} cx={-6 + i * 8} cy={740 - v * 80} r={6 + v * 6} fill="none" stroke={INK} strokeWidth={3} opacity={1 - v} />; })}
+        </g>
+        {/* test tube rack */}
+        <g transform="translate(330 0)">
+          <rect x={-60} y={850} width={120} height={22} fill="#D9A066" stroke={INK} strokeWidth={4} />
+          {["#FF8FB1", "#FFD23F", "#7FD0FF"].map((c, i) => <g key={i} transform={`translate(${-35 + i * 35} 0)`}><path d="M-11 800 v110 a11 11 0 0 0 22 0 v-110" fill="#fff" stroke={INK} strokeWidth={4} /><path d="M-11 860 v50 a11 11 0 0 0 22 0 v-50 Z" fill={c} /></g>)}
+          <rect x={-60} y={905} width={120} height={25} fill="#D9A066" stroke={INK} strokeWidth={4} />
+        </g>
+      </g>
+      <g transform={`translate(230 ${905 + bob(t)})`}><Mito s={0.78} id="tA" armR={0.75 + 0.25 * Math.sin(t * 9)} armL={0.1} mood={{ mouth: "talk", open: 0.35 + 0.35 * Math.abs(Math.sin(t * 7)), look: [0.5, -0.4], blink: blink(t) }} /></g>
+      <g transform={`translate(1745 ${860 + bob(t, 2) * 0.5})`}><Person s={0.8} id="pA" face={-1} t={t} pose="point" mood={{ look: [-0.5, -0.6], look2: [-0.3, -0.6], blink: blink(t, 1.3) }} /></g>
+    </g>
   );
 };
 
-const Electron: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
-  <At x={x} y={y} s={s}>
-    <circle r={26} fill={P.e} stroke={K} strokeWidth={LW} />
-    <circle cx={-8} cy={-9} r={6} fill="#fff" opacity={0.8} />
-    <T x={1} y={3} size={30} font="Bubble">e⁻</T>
-  </At>
-);
-const Hplus: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
-  <At x={x} y={y} s={s}>
-    <circle r={24} fill={P.hion} stroke={K} strokeWidth={LW} />
-    <T x={0} y={3} size={28} font="Bubble" color="#fff">H⁺</T>
-  </At>
-);
-
-// ---------------- shot A: chalkboard title (0 - 3.4 s)
-const ShotTitle: React.FC<{ t: number }> = ({ t }) => (
-  <g>
-    <defs><radialGradient id="sky" cx="50%" cy="45%" r="70%"><stop offset="0%" stopColor={P.skyIn} /><stop offset="100%" stopColor={P.sky} /></radialGradient></defs>
-    <rect width={W} height={H} fill="url(#sky)" />
-    {[...Array(9)].map((_, i) => <circle key={i} cx={(i * 263) % 1920} cy={80 + ((i * 197) % 900)} r={10 + (i % 3) * 8} fill="#fff" opacity={0.25 + 0.15 * Math.sin(t * 2 + i)} />)}
-    <At x={960} y={430} s={pop(t, 0.05, 0.4)}>
-      <rect x={-640 + 10} y={-300 + 10} width={1280} height={600} rx={26} fill="rgba(0,0,0,0.25)" />
-      <rect x={-640} y={-300} width={1280} height={600} rx={26} fill={P.wood} stroke={K} strokeWidth={LW} />
-      <rect x={-605} y={-265} width={1210} height={530} rx={12} fill={P.board} stroke={K} strokeWidth={LW} />
-      <path d="M-540 -200 q60 -40 120 0" stroke="rgba(255,255,255,0.18)" strokeWidth={6} fill="none" />
-      <path d="M380 190 q70 20 140 -10" stroke="rgba(255,255,255,0.18)" strokeWidth={6} fill="none" />
-      <At x={0} y={-90} s={pop(t, 0.4)}><T x={0} y={0} size={80} color="#FFF3A0" shadow>Electron Transport Chain</T></At>
-      <At x={0} y={40} s={pop(t, 0.9)}><T x={0} y={0} size={76} color="#fff" shadow>&amp; Chemiosmosis</T></At>
-      <At x={0} y={160} s={pop(t, 1.4)}><T x={0} y={0} size={46} font="Hand" color="#BFE6FF">AP Biology</T></At>
-      {/* chalk electron doodle orbiting */}
-      <g transform={`translate(${Math.cos(t * 2.5) * 470} ${150 + Math.sin(t * 2.5) * 60})`} opacity={pop(t, 1.6)}>
-        <circle r={22} fill="none" stroke="#FFF3A0" strokeWidth={4} /><T x={0} y={3} size={26} font="Hand" color="#FFF3A0">e⁻</T>
-      </g>
-    </At>
-    <Mito x={250} y={850} s={0.95 * pop(t, 0.6)} t={t} wave brow={0.4} look={[0.6, -0.4]} />
-    <At x={1680} y={880} s={pop(t, 1.1)}><Oxygen x={0} y={0} s={0.85} t={t} k={0} /></At>
+// ---------------- B: deep breath -> O2 becomes water in the mitochondria
+const Tree: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M-40 0 C -30 -120 -40 -220 -20 -300 L 20 -300 C 40 -220 30 -120 45 0 Z" fill="#8A5A44" stroke={INK} strokeWidth={5} />
+    <path d="M-10 -250 L -80 -330 M 10 -230 L 90 -320" stroke="#8A5A44" strokeWidth={22} strokeLinecap="round" />
+    {[[-110, -360, 90], [0, -420, 110], [110, -360, 95], [-40, -300, 80], [60, -300, 80]].map(([cx, cy, r], i) => <circle key={i} cx={cx} cy={cy} r={r} fill="#2FA84F" stroke={INK} strokeWidth={5} />)}
+    {[[-110, -360, 90], [0, -420, 110], [110, -360, 95], [-40, -300, 80], [60, -300, 80]].map(([cx, cy, r], i) => <circle key={`f${i}`} cx={cx} cy={cy} r={r - 3} fill="#2FA84F" />)}
+    <path d="M-60 -420 q30 -25 60 0 M40 -380 q25 -20 50 0" stroke="#5CCB6C" strokeWidth={8} fill="none" strokeLinecap="round" />
   </g>
 );
 
-// ---------------- shot B: where does the oxygen go? (3.4 - 6.8 s)
-const ShotOxygen: React.FC<{ t: number }> = ({ t }) => {
-  const u = t - 3.4;
-  const fly = smooth((u - 1.5) / 0.6);
-  const morph = clamp01((u - 2.1) / 0.6);
+const ShotBreath: React.FC<{ t: number }> = ({ t }) => {
+  const u = t - 3.2;
+  const inhale = smooth(u / 1.3) - smooth((u - 2.6) / 0.6) * 0.6;
+  const zoom = smooth((u - 0.55) / 0.5);
+  const P: [number, number] = [580, 720], C = callout(P, [1340, 500], 335, zoom);
+  const fly = smooth((u - 1.0) / 0.8), poof = u > 1.85 && u < 2.3 ? (u - 1.85) / 0.45 : -1, split = smooth((u - 1.9) / 0.4);
   return (
     <g>
-      <defs><radialGradient id="cream" cx="50%" cy="50%" r="75%"><stop offset="0%" stopColor="#FFFDF5" /><stop offset="100%" stopColor="#FFE9B8" /></radialGradient></defs>
-      <rect width={W} height={H} fill="url(#cream)" />
-      <rect y={880} width={W} height={200} fill="#FFD98A" stroke={K} strokeWidth={LW} />
-      <Mito x={480} y={700} s={1.25} t={t} talk={u < 1.5} brow={morph > 0.5 ? 1 : 0.3} look={[0.8, -0.2]} mouthO={morph > 0.3 && morph < 0.95} />
-      <At x={560} y={250} s={pop(u, 0.15)}>
-        <rect x={-380 + 7} y={-85 + 7} width={760} height={170} rx={40} fill="rgba(0,0,0,0.2)" />
-        <path d="M-340 -85 H340 Q380 -85 380 -45 V45 Q380 85 340 85 H-120 L-170 150 L-180 85 H-340 Q-380 85 -380 45 V-45 Q-380 -85 -340 -85 Z" fill="#fff" stroke={K} strokeWidth={LW} strokeLinejoin="round" />
-        <T x={0} y={-22} size={52} font="Hand">Where does the oxygen</T>
-        <T x={0} y={36} size={52} font="Hand">you breathe actually go?</T>
-      </At>
-      <Oxygen x={1370} y={560} s={1.05 * pop(u, 0.4)} t={t} k={morph} />
-      {fly < 1 && u > 1.4 && [0, 1].map((i) => <Electron key={i} x={lerp(1950, 1300 + i * 140, fly)} y={lerp(200 + i * 120, 470, fly)} s={1} />)}
-      {fly < 1 && u > 1.4 && [0, 1].map((i) => <Hplus key={i} x={lerp(1950, 1280 + i * 180, fly)} y={lerp(900 - i * 60, 640, fly)} />)}
-      {morph > 0.4 && morph < 1 && [...Array(8)].map((_, i) => {
-        const a = (i / 8) * Math.PI * 2, r = 120 + morph * 160;
-        return <path key={i} d={`M${1370 + Math.cos(a) * r} ${560 + Math.sin(a) * r} l${Math.cos(a) * 40} ${Math.sin(a) * 40}`} stroke={K} strokeWidth={LW + 1} strokeLinecap="round" opacity={1 - morph} />;
+      <defs><linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#A8E4EC" /><stop offset="1" stopColor="#E2FAF8" /></linearGradient></defs>
+      <rect width={W} height={H} fill="url(#skyB)" />
+      <circle cx={1820} cy={80} r={70} fill="#FFE680" opacity={0.9} />
+      <path d="M-20 920 C 300 880 700 900 1000 930 S 1700 900 1940 910 V1100 H-20 Z" fill="#7CC95E" stroke={INK} strokeWidth={5} />
+      {[...Array(14)].map((_, i) => <path key={i} d={`M${60 + i * 140} ${960 + (i % 3) * 30} l6 -18 l6 18`} stroke="#4E9A3A" strokeWidth={4} fill="none" />)}
+      <Tree x={150} y={935} s={1.0} />
+      <Hand x={60} y={70} size={66} anchor="start" o={pop(u, 0.05) > 0 ? 1 : 0}>TAKE A DEEP BREATH...</Hand>
+      {/* O2 streaming into the person's mouth */}
+      {loop(u, 0, 0.28, 1.5, (v, j) => {
+        const x = lerp(1000 + (j % 3) * 60, 640, v), y = lerp(250 + (j % 4) * 40, 560, v) - Math.sin(v * Math.PI) * 60;
+        return <g key={`o${j}`} transform={`translate(${x} ${y}) scale(${0.32 * (1 - v * 0.5)}) rotate(${j * 40 + v * 90})`} opacity={1 - smooth((v - 0.85) / 0.15)}><O2 r={40} face={false} id={`s${j}`} /></g>;
       })}
-      <BlueBox x={1370} y={820} s={pop(u, 2.55)} text="it becomes WATER!" size={48} />
+      <Hand x={930} y={200} size={44} o={pop(u, 0.3) > 0 ? 1 : 0}>oxygen (O₂)</Hand>
+      <Arr a={[930, 230]} b={[860, 330]} k={smooth((u - 0.4) / 0.3)} />
+      <g transform="translate(520 690)"><Person s={0.92} id="pB" face={1} breathe={inhale} t={t} pose="sides" mood={u < 2.0 ? { lid: "sleepy", open: inhale, look: [0.3, -0.2] } : { mouth: "talk", open: 0.6, look: [0.6, -0.3], look2: [0.4, -0.3] }} /></g>
+      {/* callout: inside your mitochondria */}
+      {zoom > 0 && <>
+        {C.tan.map(([x, y], i) => <path key={i} d={`M${P[0]} ${P[1]} L${x} ${y}`} stroke={INK} strokeWidth={4} strokeDasharray="12 10" />)}
+        <defs><radialGradient id="cB" cx="50%" cy="45%" r="60%"><stop offset="0" stopColor="#EAF7FF" /><stop offset="1" stopColor="#8FC8F5" /></radialGradient><clipPath id="clB"><circle cx={C.cx} cy={C.cy} r={C.r} /></clipPath></defs>
+        <circle cx={C.cx} cy={C.cy} r={C.r} fill="url(#cB)" />
+        <g clipPath="url(#clB)"><g transform={`translate(${C.cx} ${C.cy}) scale(${C.r / 335})`}>
+          {u < 1.9 && <g transform={`translate(0 ${-10 + bob(t)})`}><O2 r={62} id="oB" mood={{ mouth: u > 1.0 ? "talk" : "smile", open: 0.9, look: [-0.7, 0], look2: [0.7, 0] }} /></g>}
+          {u > 0.9 && u < 1.9 && [0, 1, 2, 3].map((i) => <g key={`e${i}`} transform={`translate(${lerp(-330, -150 - (i % 2) * 40, fly)} ${lerp(-180 + i * 110, -60 + i * 40, fly)})`}><Electron r={24} /></g>)}
+          {u > 0.9 && u < 1.9 && [0, 1, 2, 3].map((i) => <g key={`h${i}`} transform={`translate(${lerp(330, 150 + (i % 2) * 40, fly)} ${lerp(-180 + i * 110, -60 + i * 40, fly)})`}><Hplus r={22} /></g>)}
+          {u > 1.0 && u < 1.9 && <><Hand x={-210} y={-170} size={40} color="#B5541B">4 e⁻</Hand><Hand x={210} y={-170} size={40} color="#1E6FB8">4 H⁺</Hand></>}
+          {poof > 0 && [...Array(10)].map((_, i) => { const a = (i / 10) * Math.PI * 2, r0 = 110 + poof * 140; return <path key={i} d={`M${Math.cos(a) * r0} ${Math.sin(a) * r0} l${Math.cos(a) * 36} ${Math.sin(a) * 36}`} stroke={INK} strokeWidth={6} strokeLinecap="round" opacity={1 - poof} />; })}
+          {u >= 1.9 && [-1, 1].map((sd) => <g key={sd} transform={`translate(${sd * lerp(20, 130, split)} ${40 + bob(t, sd)}) scale(${pop(u, 1.9, 0.35)})`}>
+            <H2O r={54} rot={sd * 12} id={`wB${sd}`} mood={{ mouth: "talk", open: 0.4 + 0.4 * Math.abs(Math.sin(t * 8 + sd)), look: [-sd * 0.5, -0.2] }} /></g>)}
+          {u > 2.3 && <Hand x={0} y={225} size={46} o={pop(u, 2.3) > 0 ? 1 : 0}>2 H₂O (water!)</Hand>}
+        </g></g>
+        <circle cx={C.cx} cy={C.cy} r={C.r} fill="none" stroke={INK} strokeWidth={5} />
+        <circle cx={P[0]} cy={P[1]} r={12} fill="none" stroke={INK} strokeWidth={4} />
+        <Hand x={1340} y={120} size={46} o={zoom > 0.9 ? 1 : 0}>...inside your mitochondria:</Hand>
+      </>}
+      <InfoBox x={1340} y={985} w={700} lines={["O₂ + 4e⁻ + 4H⁺ → 2H₂O", "Oxygen = the FINAL electron acceptor"]} s={pop(u, 2.4)} size={28} />
     </g>
   );
 };
 
-// ---------------- shot C: magnifying-glass zoom into the inner membrane (6.8 - 10 s)
-const TOP = 470, BOT = 600;
-const Membrane: React.FC<{ t: number }> = ({ t }) => {
-  const u = t - 8.0;
-  const path: [number, number][] = [[360, 760], [360, 560], [700, 540], [960, 545], [960, 470], [1130, 430], [1300, 470], [1300, 580]];
-  const k = smooth(u / 1.9);
-  const [ex, ey] = along(path, k);
-  const heads = [];
-  for (let x = -1400; x < 3300; x += 34) heads.push(
-    <g key={x}>
-      <path d={`M${x - 5} ${TOP + 16} v38 M${x + 5} ${TOP + 16} v38 M${x - 5} ${BOT - 16} v-38 M${x + 5} ${BOT - 16} v-38`} stroke="#C98F1E" strokeWidth={3} />
-      <circle cx={x} cy={TOP + 4} r={15} fill={P.head} stroke={K} strokeWidth={3} />
-      <circle cx={x} cy={BOT - 4} r={15} fill={P.head} stroke={K} strokeWidth={3} />
-    </g>);
-  const Prot: React.FC<{ x: number; w: number; fill: string; name: string; d: number }> = ({ x, w, fill, name, d }) => (
-    <At x={x} y={535} s={pop(u, d, 0.3) * (1 + (Math.abs(ex - x) < 60 ? 0.05 : 0))}>
-      <rect x={-w / 2} y={-165} width={w} height={330} rx={w * 0.45} fill={fill} stroke={K} strokeWidth={LW} />
-      <g transform="translate(0 -95)"><Eyes s={0.7} look={[(ex - x) / 400, 0]} brow={0.3} gap={24} /></g>
-      <g transform="translate(0 -45)"><Mouth open={Math.abs(ex - x) < 80 ? 0.6 : 0} s={0.6} /></g>
-      <T x={0} y={110} size={48}>{name}</T>
-    </At>
-  );
-  return (
-    <g>
-      <rect x={-3000} y={-3000} width={8000} height={3000 + TOP} fill={P.ims} />
-      <rect x={-3000} y={BOT} width={8000} height={3000} fill={P.matrix} />
-      {heads}
-      <Prot x={360} w={180} fill={P.I} name="I" d={0} />
-      <Prot x={960} w={170} fill={P.III} name="III" d={0.1} />
-      <Prot x={1300} w={170} fill={P.IV} name="IV" d={0.2} />
-      <At x={700} y={540} s={pop(u, 0.15)}><circle r={40} fill={P.Q} stroke={K} strokeWidth={LW} /><T x={0} y={3} size={40}>Q</T></At>
-      <At x={1130} y={410} s={pop(u, 0.25)}><circle r={38} fill={P.c} stroke={K} strokeWidth={LW} /><T x={0} y={3} size={40} color="#fff">c</T></At>
-      {[360, 960, 1300].map((px, i) => {
-        const v = clamp01((u - 0.6 - i * 0.35) / 1.2);
-        return v > 0 && v < 1 ? <Hplus key={px} x={px + 110} y={lerp(860, 300, smooth(v))} /> : null;
-      })}
-      {[...Array(6)].map((_, i) => <Hplus key={i} x={160 + i * 330} y={170 + (i % 2) * 120 + Math.sin(t * 2 + i) * 8} s={0.9} />)}
-      {u > 0 && <Electron x={ex} y={ey} s={1.1} />}
-      <At x={360} y={830} s={pop(u, 0.05)}>
-        <rect x={-110} y={-48} width={220} height={96} rx={22} fill={P.I} stroke={K} strokeWidth={LW} />
-        <T x={0} y={4} size={50}>NADH</T>
-      </At>
-      <T x={40} y={60} size={44} anchor="start" color="#B5541B" shadow>intermembrane space</T>
-      <T x={40} y={1030} size={44} anchor="start" color="#1F8A5B" shadow>matrix</T>
-    </g>
-  );
-};
-
-/** inner membrane outline with rounded finger-like cristae from the top and bottom */
+// ---------------- C: labelled mitochondrion + inner-membrane callout
 const INNER = (() => {
   const rx = 580, ry = 270, fw = 32, depth = 190;
   const edge = (x: number) => ry * Math.sqrt(Math.max(0, 1 - (x / rx) ** 2));
@@ -248,34 +222,100 @@ const INNER = (() => {
   return `M${-rx} 0 ${side([-380, -190, 0, 190, 380], -1)} ${side([285, 95, -95, -285], 1)} Z`;
 })();
 
-const ShotZoom: React.FC<{ t: number }> = ({ t }) => {
-  const u = t - 6.8;
-  const lens = smooth((u - 0.85) / 0.6); // lens grows to fill the frame
-  const R = lerp(150, 1250, lens), cx = lerp(1000, 960, lens), cy = lerp(430, 540, lens);
+const X = { I: -290, Q: -172, III: -60, c: 45, IV: 150, S: 295 };
+const Membrane: React.FC<{ t: number; u: number }> = ({ t, u }) => {
+  const heads = [];
+  for (let x = -440; x <= 440; x += 22) heads.push(
+    <g key={x}>
+      <path d={`M${x - 4} -24 v26 M${x + 4} -24 v26 M${x - 4} 24 v-26 M${x + 4} 24 v-26`} stroke="#D29A2B" strokeWidth={2.5} />
+      <circle cx={x} cy={-34} r={10} fill="#FFC94D" stroke={INK} strokeWidth={2.5} /><circle cx={x} cy={34} r={10} fill="#FFC94D" stroke={INK} strokeWidth={2.5} />
+    </g>);
+  // electron: NADH -> I -> Q -> III -> c -> IV -> O2
+  const pts: [number, number][] = [[X.I, 215], [X.I, 0], [X.Q, 0], [X.III, 0], [X.III, -55], [X.c, -82], [X.IV, -55], [X.IV, 60], [X.IV + 10, 205]];
+  const k = smooth(clamp01((u - 0.9) / 1.9)) * (pts.length - 1);
+  const i = Math.min(pts.length - 2, Math.floor(k)), f = k - i;
+  const e = [lerp(pts[i][0], pts[i + 1][0], f), lerp(pts[i][1], pts[i + 1][1], f)];
+  const near = (x: number) => Math.abs(e[0] - x) < 45 && u > 0.9 && u < 2.8;
+  const cx: [number, number, string, string, string][] = [[X.I, 0.1, "#F7A6C4", "#C2507F", "I"], [X.III, 0.2, "#C9A7F5", "#7E52C4", "III"], [X.IV, 0.3, "#FFC27A", "#D9822B", "IV"]];
+  const ang = u * 260;
+  const water = u > 2.75;
   return (
     <g>
-      <defs>
-        <radialGradient id="sky2" cx="50%" cy="50%" r="70%"><stop offset="0%" stopColor={P.skyIn} /><stop offset="100%" stopColor={P.sky} /></radialGradient>
-        <clipPath id="lensclip"><circle cx={cx} cy={cy} r={R} /></clipPath>
-      </defs>
-      <rect width={W} height={H} fill="url(#sky2)" />
-      {/* the whole mitochondrion */}
-      <At x={960} y={540} s={pop(u, 0, 0.35)}>
-        <ellipse rx={640} ry={330} fill={P.ims} stroke={K} strokeWidth={LW + 1} />
-        <path d={INNER} fill={P.matrix} stroke={K} strokeWidth={LW} strokeLinejoin="round" />
-      </At>
-      <BlueBox x={960} y={110} s={pop(u, 0.2) * (1 - lens)} text="mitochondrion" size={50} />
-      {u > 0.85 && <g clipPath="url(#lensclip)"><g transform={`translate(${cx} ${cy}) scale(${lerp(0.25, 1, lens)}) translate(-960 -540)`}><Membrane t={t} /></g></g>}
-      {/* magnifying glass: slides in, then its rim grows past the frame edges */}
-      <g opacity={1 - smooth((lens - 0.7) / 0.3)}>
-        <g transform={`translate(${lerp(1500, cx, smooth(u / 0.6))} ${lerp(900, cy, smooth(u / 0.6))})`}>
-          {u <= 0.85 && <circle r={150} fill="rgba(255,255,255,0.35)" />}
-          <path d={`M${R * 0.7} ${R * 0.7} L${R * 0.7 + 190} ${R * 0.7 + 190}`} stroke="#6B3E1F" strokeWidth={46} strokeLinecap="round" />
-          <circle r={R} fill="none" stroke="#333" strokeWidth={26} />
-          <circle r={R} fill="none" stroke={K} strokeWidth={LW} />
+      <rect x={-450} y={-450} width={900} height={450} fill="#FFD9B0" />
+      <rect x={-450} y={0} width={900} height={450} fill="#BFEFD6" />
+      {/* H+ crowd in the intermembrane space (grows as the pumps run) */}
+      {[...Array(16)].map((_, j) => j < 7 + Math.floor(clamp01((u - 1.2) / 1.8) * 9) && (
+        <g key={j} transform={`translate(${-300 + ((j * 137) % 600)} ${-140 - ((j * 71) % 150) + Math.sin(t * 2 + j) * 5})`}><Hplus r={16} /></g>))}
+      {heads}
+      {cx.map(([x, d, b, l, n]) => (
+        <g key={n} transform={`translate(${x} 0) scale(${0.68 * pop(u, 0.5 + d, 0.3) * (near(x) ? 1.06 : 1)})`}>
+          <Complex w={150} h={290} body={b} line={l} id={`cx${n}`} label={n} mood={near(x) ? { mouth: "talk", open: 0.7, look: [0, 0.3] } : { mouth: "smile", look: [(e[0] - x) / 300, 0], blink: blink(t, x) }} />
         </g>
+      ))}
+      <Pop u={u} t0={0.75} x={X.Q} y={0}><circle r={26} fill="#FFE66D" stroke={INK} strokeWidth={3.5} /><Hand x={0} y={2} size={34}>Q</Hand></Pop>
+      <Pop u={u} t0={0.8} x={X.c} y={-82}><circle r={24} fill="#FF7B7B" stroke={INK} strokeWidth={3.5} /><Hand x={0} y={2} size={32}>c</Hand></Pop>
+      {/* ATP synthase */}
+      <Pop u={u} t0={0.9} x={X.S} y={0}>
+        <rect x={52} y={-62} width={18} height={210} rx={8} fill="#5DB4CF" stroke={INK} strokeWidth={3.5} />
+        <rect x={-9} y={40} width={18} height={80} fill="#CFEFF7" stroke={INK} strokeWidth={3.5} />
+        <rect x={-55} y={-48} width={110} height={96} rx={20} fill="#8FD3E8" stroke={INK} strokeWidth={4} />
+        {[...Array(5)].map((_, j) => { const a = ((ang + j * 72) * Math.PI) / 180; return <rect key={j} x={Math.sin(a) * 40 - 7} y={-42} width={14} height={84} rx={6} fill="#4AA7C4" opacity={0.3 + 0.7 * clamp01(Math.cos(a))} />; })}
+        <g transform="translate(0 165)">
+          <ellipse rx={78} ry={60} fill="#8FD3E8" stroke={INK} strokeWidth={4} />
+          <g transform="translate(0 -12)"><Eyes r={18} id="syn" skin="#8FD3E8" look={[0.4, 0.3]} /></g>
+          <g transform="translate(0 22)"><Mouth w={18} kind="talk" open={0.4 + 0.3 * Math.abs(Math.sin(t * 9))} /></g>
+        </g>
+      </Pop>
+      {/* pumps: I, III, IV push H+ up into the IMS */}
+      {[X.I, X.III, X.IV].flatMap((x, m) => loop(u, 1.2 + m * 0.25, 0.9, 1.0, (v, j) => <g key={`p${m}${j}`} transform={`translate(${x + 62} ${lerp(190, -170, smooth(v))})`} opacity={1 - smooth((v - 0.85) / 0.15)}><Hplus r={16} /></g>))}
+      {/* H+ back down through ATP synthase, ATP out */}
+      {loop(u, 1.0, 0.45, 1.0, (v, j) => <g key={`s${j}`} transform={`translate(${X.S - 20 + Math.sin(v * 9) * 6} ${lerp(-170, 120, smooth(v))})`} opacity={1 - smooth((v - 0.8) / 0.2)}><Hplus r={16} /></g>)}
+      {loop(u, 1.5, 0.7, 1.2, (v, j) => <g key={`a${j}`} transform={`translate(${X.S - 95 - v * 70} ${215 + v * 70}) scale(${pop(v * 1.2, 0, 0.25)})`} opacity={1 - smooth((v - 0.75) / 0.25)}><AtpCoin r={26} /></g>)}
+      {/* NADH drop-off, O2 -> water */}
+      <Pop u={u} t0={0.6} x={X.I} y={232}><rect x={-62} y={-28} width={124} height={56} rx={14} fill="#F7A6C4" stroke={INK} strokeWidth={3.5} /><Hand x={0} y={2} size={36}>NADH</Hand></Pop>
+      {u > 1.2 && <Hand x={X.I - 115} y={300} size={28} o={pop(u, 1.2) > 0 ? 1 : 0}>→ NAD⁺</Hand>}
+      {!water && <Pop u={u} t0={0.9} x={X.IV + 15} y={235}><g transform="scale(0.36)"><O2 r={60} id="oC" mood={{ mouth: "talk", open: 0.6, look: [-0.3, -0.6], look2: [0, -0.6] }} /></g></Pop>}
+      {water && <g transform={`translate(${X.IV + 15} ${245}) scale(${0.42 * pop(u, 2.75, 0.3)})`}><H2O r={60} id="wC" mood={{ mouth: "talk", open: 0.7, look: [0.3, -0.3] }} /></g>}
+      {u > 0.9 && u < 2.8 && <g transform={`translate(${e[0]} ${e[1]})`}><Electron r={24} /></g>}
+      <Hand x={0} y={-345} size={36} color="#9A4F14">intermembrane space (high H⁺)</Hand>
+      <Hand x={-120} y={360} size={36} color="#1F7A4F">matrix (low H⁺)</Hand>
+    </g>
+  );
+};
+
+const ShotZoom: React.FC<{ t: number }> = ({ t }) => {
+  const u = t - 6.6;
+  const mx = 360, my = 600, ms = 0.44;
+  const P: [number, number] = [mx + 0, my - 270 * ms + 3];
+  const grow = smooth((u - 0.25) / 0.5);
+  const C = callout(P, [1255, 545], 420, grow);
+  const lab = (t0: number) => smooth((u - t0) / 0.3);
+  return (
+    <g>
+      <Grad id="gC" c0="#B5E2FA" c1="#2F7FCB" />
+      <rect width={W} height={H} fill="url(#gC)" />
+      <Hand x={mx} y={250} size={62}>Mitochondrion</Hand>
+      <g transform={`translate(${mx} ${my}) scale(${ms})`}>
+        <ellipse rx={640} ry={330} fill="#FFD9B0" stroke={INK} strokeWidth={9} />
+        <path d={INNER} fill="#BFEFD6" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
       </g>
-      <BlueBox x={960} y={110} s={pop(u, 1.35)} text="the inner membrane" size={50} />
+      <Hand x={mx} y={my + 4} size={34} o={lab(0.3)}>matrix</Hand>
+      <Hand x={150} y={350} size={36} o={lab(0.4)}>outer membrane</Hand><Arr a={[160, 372]} b={[150, 470]} k={lab(0.45)} bend={-0.2} />
+      <Hand x={180} y={850} size={36} o={lab(0.55)}>cristae</Hand><Arr a={[200, 825]} b={[275, 735]} k={lab(0.6)} />
+      <Hand x={500} y={870} size={36} o={lab(0.7)}>intermembrane space</Hand><Arr a={[540, 845]} b={[560, 738]} k={lab(0.75)} bend={0.15} />
+      {grow > 0 && <>
+        {C.tan.map(([x, y], i) => <path key={i} d={`M${P[0]} ${P[1]} L${x} ${y}`} stroke={INK} strokeWidth={4} />)}
+        <defs><clipPath id="lensC"><circle cx={C.cx} cy={C.cy} r={C.r} /></clipPath></defs>
+        <g clipPath="url(#lensC)"><g transform={`translate(${C.cx} ${C.cy}) scale(${C.r / 420})`}><Membrane t={t} u={u} /></g></g>
+        <circle cx={C.cx} cy={C.cy} r={C.r} fill="none" stroke={INK} strokeWidth={5} />
+        <circle cx={P[0]} cy={P[1]} r={12} fill="none" stroke={INK} strokeWidth={4} />
+      </>}
+      <Hand x={1255} y={80} size={56} o={lab(0.6)}>Inner Membrane</Hand>
+      <Hand x={1800} y={230} size={38} o={lab(1.6)}>H⁺ piles up!</Hand><Arr a={[1770, 255]} b={[1620, 340]} k={lab(1.65)} />
+      <Hand x={1800} y={600} size={38} o={lab(1.9)}>ATP synthase</Hand><Arr a={[1780, 625]} b={[1640, 690]} k={lab(1.95)} bend={-0.2} />
+      <Hand x={1770} y={880} size={38} o={lab(2.9)}>O₂ → H₂O</Hand><Arr a={[1700, 880]} b={[1440, 795]} k={lab(2.95)} bend={0.2} />
+      <InfoBox x={360} y={985} w={640} lines={["ETC pumps H⁺ into the intermembrane space;", "H⁺ flow back through ATP synthase → ATP"]} s={pop(u, 2.2)} size={26} />
+      <g transform={`translate(1830 ${1065 + bob(t)})`}><Mito s={0.5} id="tC" armL={0.8} armR={0} mood={u > 2.0 ? { mouth: "shout", look: [-0.6, -0.6], look2: [-0.4, -0.6] } : { mouth: "smile", look: [-0.7, -0.5] }} /></g>
     </g>
   );
 };
@@ -286,7 +326,7 @@ export const EtcTeaser: React.FC = () => {
     <AbsoluteFill style={{ background: "#fff" }}>
       <FontFaces />
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} strokeLinejoin="round">
-        {t < 3.4 ? <ShotTitle t={t} /> : t < 6.8 ? <ShotOxygen t={t} /> : <ShotZoom t={t} />}
+        {t < 3.2 ? <ShotTitle t={t} /> : t < 6.6 ? <ShotBreath t={t} /> : <ShotZoom t={t} />}
       </svg>
     </AbsoluteFill>
   );

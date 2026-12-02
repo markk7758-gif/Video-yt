@@ -102,24 +102,43 @@ export const Mito: React.FC<{ s?: number; armL?: number; armR?: number; mood?: M
 };
 
 // ---------------------------------------------------------------- generic person
-export const Person: React.FC<{ s?: number; skin?: string; mood?: Mood; id: string; face?: -1 | 1; armUp?: boolean }> = ({ s = 1, skin = "#DDE7EE", mood = {}, id, face = 1, armUp }) => (
-  <g transform={`scale(${s})`}>
-    <Shadow y={330} w={70} />
-    {/* stick limbs */}
-    <g stroke={INK} strokeWidth={11} strokeLinecap="round" fill="none">
-      <path d="M-18 175 L-24 325" /><path d="M18 175 L24 325" />
-      <path d={armUp ? "M-30 80 Q-70 30 -60 -10" : "M-30 80 Q-55 140 -48 200"} /><path d="M30 80 Q55 140 48 200" />
-    </g>
-    {/* union outline of head + capsule body */}
-    {[<rect key="b" x={-36} y={40} width={72} height={150} rx={36} />, <circle key="h" cx={0} cy={-40} r={92} />].map((el) => React.cloneElement(el, { key: `o${el.key}`, fill: INK, stroke: INK, strokeWidth: 12 }))}
-    <rect x={-36} y={40} width={72} height={150} rx={36} fill={skin} />
-    <circle cx={0} cy={-40} r={92} fill={skin} />
-    <g transform={`translate(${face * 52} -60)`}><Eyes r={42} id={`${id}e`} skin={skin} lid={mood.lid} look={mood.look ?? [face * 0.4, -0.5]} look2={mood.look2} /></g>
-    <g transform={`translate(${face * 40} 20)`}>
-      {mood.mouth === "talk" || mood.mouth === "shout" ? <Mouth w={26} kind={mood.mouth} open={mood.open ?? 0.6} /> : <ellipse rx={7} ry={4} fill="none" stroke={INK} strokeWidth={4} />}
-    </g>
-  </g>
-);
+/** reference construction: big round head with no neck, huge overlapping eyes at the front-top poking past the head
+ *  outline, tiny dash mouth, short rounded body tucked under the head, arms = thick black lines drawn down the front
+ *  of the body (or reaching out), legs = thick black lines. pose: "sides" | "point" | "wave" | "think". breathe 0..1 puffs the chest. */
+export const Person: React.FC<{ s?: number; skin?: string; mood?: Mood; id: string; face?: -1 | 1; pose?: "sides" | "point" | "wave" | "think"; breathe?: number; t?: number; walk?: number }> =
+  ({ s = 1, skin = "#BFEDEA", mood = {}, id, face = 1, pose = "sides", breathe = 0, t = 0, walk }) => {
+    const f = face, lw = 7, limb = 12;
+    const bw = 64 * (1 + breathe * 0.12), bh = 78; // body half-width / half-height
+    const step = walk === undefined ? 0 : Math.sin(walk) * 16;
+    const armBack = `M${-f * (bw - 18)} -10 Q${-f * (bw - 4)} 40 ${-f * (bw - 22)} 75`;
+    const armFront = {
+      sides: `M${f * (bw - 20)} -10 Q${f * (bw - 6)} 40 ${f * (bw - 24)} 78`,
+      point: `M${f * (bw - 20)} -5 Q${f * (bw + 40)} -10 ${f * (bw + 95)} -45`,
+      wave: `M${f * (bw - 20)} -5 Q${f * (bw + 30)} -40 ${f * (bw + 40)} ${-100 + Math.sin(t * 10) * 18}`,
+      think: `M${f * (bw - 20)} -5 Q${f * (bw + 10)} 30 ${f * 30} -60`,
+    }[pose];
+    return (
+      <g transform={`scale(${s})`}>
+        <Shadow y={232} w={78} />
+        {/* legs */}
+        <g stroke={INK} strokeWidth={limb} strokeLinecap="round" fill="none">
+          <path d={`M-22 ${bh - 6} Q-26 150 ${-24 - step} 228`} /><path d={`M22 ${bh - 6} Q26 150 ${24 + step} 228`} />
+        </g>
+        {/* body (drawn first so the head overlaps it - no neck) */}
+        <rect x={-bw} y={-bh} width={bw * 2} height={bh * 2} rx={bw * 0.7} fill={skin} stroke={INK} strokeWidth={lw} />
+        <g stroke={INK} strokeWidth={limb - 2} strokeLinecap="round" fill="none"><path d={armBack} /><path d={armFront} /></g>
+        {/* head */}
+        <circle cx={f * 6} cy={-168} r={112} fill={skin} stroke={INK} strokeWidth={lw} />
+        <g transform={`translate(${f * 58} -205)`}><Eyes r={52} lw={6} id={`${id}e`} skin={skin} lid={mood.lid} look={mood.look ?? [f * 0.35, -0.55]} look2={mood.look2} blink={mood.blink} /></g>
+        <g transform={`translate(${f * 50} -118)`}>
+          {mood.mouth === "talk" || mood.mouth === "shout" ? <Mouth w={30} kind={mood.mouth} open={mood.open ?? 0.6} />
+            : mood.mouth === "smile" ? <Mouth w={30} kind="smile" />
+            : mood.open ? <ellipse rx={10 + mood.open * 6} ry={8 + mood.open * 12} fill="#7B1730" stroke={INK} strokeWidth={5} />
+            : <path d="M-12 0 H12" stroke={INK} strokeWidth={6} strokeLinecap="round" />}
+        </g>
+      </g>
+    );
+  };
 
 // ---------------------------------------------------------------- molecules and objects
 export const RED = "#C23B4B";
