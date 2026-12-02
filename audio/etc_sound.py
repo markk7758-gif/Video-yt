@@ -8,9 +8,11 @@ import instruments as I
 from dsp import SR, ns, rng, place, integrated, true_peak, write_wav, dbg, lp, pan
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VO = os.path.join(ROOT, "public/etc_chemiosmosis/vo_full.mp3")
+VO = os.path.join(ROOT, "public/etc_chemiosmosis/vo_full.mp3")      # part 1 (cut mid-word at the end)
+VO2 = os.path.join(ROOT, "public/etc_chemiosmosis/vo_part2.mp3")    # part 2, starts at "Thanks to all that pumping"
+P1CUT = 337.85                                                       # end of "...This is where it comes back."
 OUT = os.path.join(ROOT, "public/etc_chemiosmosis/mix_full.m4a")
-DUR = 340.0
+DUR = 613.0
 BPM = 104.0
 BEAT = 60.0 / BPM
 BAR = 4 * BEAT
@@ -19,13 +21,18 @@ CHORDS = [(48, [60, 64, 67]), (45, [57, 60, 64]), (41, [57, 60, 65]), (43, [55, 
 ARP = [0, 7, 12, 7, 16, 7, 12, 7]  # semitones above the root, eighth notes
 
 
+def _pcm(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).astype(np.float64)
+
+
 def voice():
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", VO, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    """part 1 up to P1CUT (20 ms fade at the join) + part 2"""
+    a, b = _pcm(VO)[: ns(P1CUT)].copy(), _pcm(VO2)
+    a[-ns(0.02):] *= np.linspace(1, 0, ns(0.02))
+    x = np.concatenate([a, b])
     v = np.zeros(ns(DUR))
-    x = np.frombuffer(raw, np.float32).astype(np.float64)[: len(v)]
-    v[: len(x)] = x
-    # the clip is cut mid-word at the very end: fade the last 0.6 s
-    v[ns(DUR - 0.6):] *= np.linspace(1, 0, len(v) - ns(DUR - 0.6))
+    v[: min(len(v), len(x))] = x[: len(v)]
     return np.stack([v, v])
 
 

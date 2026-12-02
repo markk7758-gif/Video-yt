@@ -5,14 +5,14 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import { FPS, FontFaces, H, W, along, clamp01, lerp, pop, smooth } from "./doodle";
-import { Complex, Drop, Electron, Eyes, H2O, INK, Mito, Mouth, O2 } from "./faces";
+import { Complex, Drop, Electron, Eyes, H2O, INK, Mito, Mouth, O2, Person } from "./faces";
 import { Arr, AtpCoin, Grad, Hand, Hplus, INNER, InfoBox, ShotBreath, ShotTitle, blink, bob, callout, loop } from "./Teaser";
 import { DamT, ShotBus, ShotDream, ShotGuide, ShotLake, ShotWaiting } from "./Dam25";
 import cues from "./full_cues.json";
 import talk from "./full_talk.json";
 
 const C = cues as Record<string, number>;
-export const FULL_FRAMES = 340 * FPS;
+export const FULL_FRAMES = 613 * FPS;
 const TALK = talk as number[];
 const talkAt = (t: number) => TALK[Math.min(TALK.length - 1, Math.max(0, Math.round(t * FPS)))] ?? 0;
 const mitoMood = (t: number, extra: object = {}) => ({ mouth: "talk" as const, open: talkAt(t), look: [0.3, -0.2] as [number, number], blink: blink(t), ...extra });
@@ -304,13 +304,17 @@ const NADHP: Pt = [250, 830], FADHP: Pt = [560, 860], O2P: Pt = [1340, 820];
 const P_N: Pt[] = [NADHP, [X.I, 640], [X.I, 540], [X.Q, 540], [X.III, 545], [X.III, 470], [X.c, 430], [X.IV, 470], [X.IV, 600]];
 const P_F: Pt[] = [FADHP, [X.II, 640], [X.Q, 540], [X.III, 545], [X.III, 470], [X.c, 430], [X.IV, 470], [X.IV, 600]];
 const TO_O2: Pt[] = [[X.IV, 600], [1270, 720], [O2P[0] - 70, O2P[1] - 20]];
-const JAM: Pt = [C.nowhere + 0.4, C.damback];
-const jamT = (t: number) => (t >= JAM[0] && t < JAM[1] ? JAM[0] : t);
-const inJam = (t: number) => t >= JAM[0] && t < JAM[1];
-const o2Here = (t: number) => t >= C.oxygen - 0.2 && t < C.nooxy + 1.2;
+const JAMS: Pt[] = [[C.nowhere + 0.4, C.damback], [C.cyanide + 1.2, C.dnp]]; // no oxygen, then cyanide
+const jamOf = (t: number) => JAMS.find(([a, b]) => t >= a && t < b);
+const jamT = (t: number) => jamOf(t)?.[0] ?? t;
+const inJam = (t: number) => !!jamOf(t);
+const o2Here = (t: number) => (t >= C.oxygen - 0.2 && t < C.nooxy + 1.2) || t >= C.conc;
+const dnpOn = (t: number) => t >= C.leaky && t < C.brown;
+const HOLES = [470, 1390];
+const SYN = 1620;
 const CAM: [number, number, number, number][] = [[C.chain, 1, 960, 540], [C.nadh, 1.3, 520, 640], [C.oxid, 1, 960, 540], [C.fromI - 0.4, 1.3, 470, 560], [C.toIII - 0.4, 1.3, 800, 540],
   [C.toIV - 0.4, 1.3, 1120, 540], [C.relay + 1.5, 1, 960, 540], [C.pump, 1.2, 640, 580], [C.thinkabout, 1, 960, 540], [C.fadh, 1.3, 760, 600], [C.ratio, 1, 960, 540],
-  [C.whowaits, 1.45, 1170, 640], [C.nooxy, 1, 960, 540]];
+  [C.whowaits, 1.45, 1170, 640], [C.nooxy, 1, 960, 540], [C.cyanide, 1.3, 1150, 560], [C.dnp, 1, 960, 540]];
 const cam = (t: number) => {
   let cur = CAM[0].slice(1);
   for (const [k, ...v] of CAM.slice(1)) { if (t < k) break; const u = smooth((t - k) / 1.1); cur = cur.map((c, i) => lerp(c, v[i], u)); }
@@ -322,8 +326,8 @@ const World: React.FC<{ t: number }> = ({ t }) => {
   const pumpOn = t >= C.pump && !inJam(t);
   const els: React.ReactNode[] = [];
   // H+ crowd in the intermembrane space (grows as the pumps run) and a few in the matrix
-  const n = Math.round(6 + clamp01((t - C.pump) / 50) * 28);
-  for (let i = 0; i < 34; i++) if (i < n) els.push(<g key={`h${i}`} transform={`translate(${60 + ((i * 263) % 1800) + Math.sin(t * 1.7 + i) * 8} ${150 + ((i * 97) % 270) + Math.cos(t * 1.3 + i) * 8})`}><Hplus r={22} /></g>);
+  const n = Math.round(6 + clamp01((t - C.pump) / 50) * 28 + (t > C.conc ? 8 : 0) - (dnpOn(t) ? 22 * smooth((t - C.bypass) / 8) : 0));
+  for (let i = 0; i < 42; i++) if (i < n) els.push(<g key={`h${i}`} transform={`translate(${60 + ((i * 263) % 1800) + Math.sin(t * 1.7 + i) * 8} ${150 + ((i * 97) % 270) + Math.cos(t * 1.3 + i) * 8})`}><Hplus r={22} /></g>);
   for (let i = 0; i < 4; i++) els.push(<g key={`m${i}`} transform={`translate(${200 + i * 460} ${990 + Math.sin(t + i) * 8})`}><Hplus r={20} /></g>);
   // proton pumps I, III, IV
   if (t >= C.pump) ([X.I, X.III, X.IV]).forEach((x, m) => els.push(...loop(jamT(t), C.pump + m * 0.35, 1.3, 1.7, (v, j) =>
@@ -352,10 +356,25 @@ const World: React.FC<{ t: number }> = ({ t }) => {
     stream(toO2 ? [...P_N, ...TO_O2.slice(1)] : P_N, C.released - 1, 1.5, 6, "n");
     if (t >= C.fadh + 1.5) stream(toO2 ? [...P_F, ...TO_O2.slice(1)] : P_F, C.fadh + 1.5, 3, 6, "f");
   }
+  // part 2: H+ bounce off the bilayer ("they're charged"), then flow through ATP synthase and out through DNP holes
+  if (t > C.charged && t < C.synthase) els.push(...loop(t, C.charged, 0.4, 1.0, (v, j) => {
+    const x = 200 + ((j * 397) % 1500), y = v < 0.5 ? lerp(300, TOP - 30, smooth(v * 2)) : lerp(TOP - 30, 300, smooth((v - 0.5) * 2));
+    return <g key={`b${j}`} transform={`translate(${x} ${y})`}><Hplus r={22} /></g>;
+  }));
+  const slow = dnpOn(t) && t > C.bypass;
+  if (t > C.flow) els.push(...loop(t, C.flow, slow ? 2.2 : 0.5, 1.5, (v, j) => {
+    const [x, y] = along([[SYN - 40, 320], [SYN - 40, TOP], [SYN, BOT], [SYN + 90 * (((j * 7) % 5) - 2), 980]], v);
+    return <g key={`s${j}`} transform={`translate(${x} ${y})`} opacity={1 - smooth((v - 0.85) / 0.15)}><Hplus r={22} /></g>;
+  }));
+  if (t > C.phosphate) els.push(...loop(t, C.phosphate, slow ? 4 : 1.2, 2.2, (v, j) =>
+    <g key={`a${j}`} transform={`translate(${SYN + 130 + v * 160} ${780 + v * 170}) scale(${pop(v * 2.2, 0, 0.3)})`} opacity={1 - smooth((v - 0.75) / 0.25)}><AtpCoin r={34} /></g>));
+  if (dnpOn(t) && t > C.bypass - 0.5) HOLES.forEach((hx, h) => els.push(...loop(t, C.bypass - 0.5 + h * 0.2, 0.45, 1.2, (v, j) =>
+    <g key={`l${h}${j}`} transform={`translate(${hx + Math.sin(v * 8 + j) * 8} ${lerp(320, 920, smooth(v))})`} opacity={1 - smooth((v - 0.85) / 0.15)}><Hplus r={22} /></g>)));
   // water made by oxygen
-  if (t > C.becomes && o2Here(t)) els.push(...loop(t, C.becomes, 2.2, 3, (v, j) => <g key={`w${j}`} transform={`translate(${O2P[0] + 150 + v * 200} ${O2P[1] + 60 + v * 100}) scale(${0.42 * pop(v * 3, 0, 0.3)})`} opacity={1 - smooth((v - 0.7) / 0.3)}><H2O r={60} id={`wm${j % 4}`} mood={{ mouth: "smile", look: [0.4, -0.3] }} /></g>));
+  if (t > C.becomes && o2Here(t) && !inJam(t)) els.push(...loop(t, C.becomes, 2.2, 3, (v, j) => <g key={`w${j}`} transform={`translate(${O2P[0] + 150 + v * 200} ${O2P[1] + 60 + v * 100}) scale(${0.42 * pop(v * 3, 0, 0.3)})`} opacity={1 - smooth((v - 0.7) / 0.3)}><H2O r={60} id={`wm${j % 4}`} mood={{ mouth: "smile", look: [0.4, -0.3] }} /></g>));
   const heads = [];
-  for (let x = -300; x < 2240; x += 30) heads.push(<g key={x}>
+  const holeR = (h: number) => (dnpOn(t) ? 34 * pop(t, C.leaky + 0.8 + h * 0.4) : 0);
+  for (let x = -300; x < 2240; x += 30) if (!HOLES.some((hx, h) => Math.abs(x - hx) < holeR(h))) heads.push(<g key={x}>
     <path d={`M${x - 5} ${TOP + 24} v40 M${x + 5} ${TOP + 24} v40 M${x - 5} ${BOT - 24} v-40 M${x + 5} ${BOT - 24} v-40`} stroke="#D29A2B" strokeWidth={3} />
     <circle cx={x} cy={TOP + 12} r={14} fill="#FFC94D" stroke={INK} strokeWidth={3} /><circle cx={x} cy={BOT - 12} r={14} fill="#FFC94D" stroke={INK} strokeWidth={3} /></g>);
   const cx: [number, number, string, string, string][] = [[X.I, 0, "#F7A6C4", "#C2507F", "I"], [X.III, 2, "#C9A7F5", "#7E52C4", "III"], [X.IV, 3, "#FFC27A", "#D9822B", "IV"]];
@@ -381,10 +400,48 @@ const World: React.FC<{ t: number }> = ({ t }) => {
         <Truck label={t > C.becomesnad + 0.8 ? "NAD⁺" : "NADH"} color="#F7A6C4" load={0} t={t} flip={t > C.recycle + 1} drive={t} />
       </g>
       <g transform={`translate(${lerp(-400, FADHP[0] - 40, smooth((t - C.fadh) / 1.2))} 920) scale(0.5)`}><Truck label="FADH₂" color="#C9A7F5" load={0} t={t} drive={t} /></g>
+      {HOLES.map((hx, h) => holeR(h) > 1 && <ellipse key={`hole${h}`} cx={hx} cy={(TOP + BOT) / 2} rx={holeR(h)} ry={52} fill="#5A4A3A" stroke={INK} strokeWidth={4} />)}
+      {dnpOn(t) && t > C.heat - 0.3 && <rect x={-400} y={BOT} width={2800} height={900} fill="#FF9A4A" opacity={0.25 * smooth((t - C.heat) / 0.8)} />}
+      {/* ATP synthase: rotor in the membrane, stalk, head in the matrix */}
+      {t > C.synthase && <g transform={`translate(${SYN} 0) scale(${pop(t, C.synthase + 0.4)})`}>
+        <rect x={92} y={TOP - 60} width={26} height={420} rx={12} fill="#5DB4CF" stroke={INK} strokeWidth={5} />
+        <rect x={-14} y={BOT - 10} width={28} height={130} fill="#CFEFF7" stroke={INK} strokeWidth={5} />
+        <g transform={`translate(0 ${(TOP + BOT) / 2})`}>
+          <rect x={-85} y={-80} width={170} height={160} rx={28} fill="#8FD3E8" stroke={INK} strokeWidth={6} />
+          {[...Array(6)].map((_, i) => { const a = (((t > C.flow ? (t - C.flow) * (slow ? 50 : 230) : 0) + i * 60) * Math.PI) / 180; return <rect key={i} x={Math.sin(a) * 62 - 9} y={-72} width={18} height={144} rx={8} fill="#4AA7C4" stroke={INK} strokeWidth={2} opacity={0.3 + 0.7 * clamp01(Math.cos(a))} />; })}
+        </g>
+        <g transform={`translate(0 ${BOT + 200})`}>
+          <ellipse rx={120} ry={92} fill="#8FD3E8" stroke={INK} strokeWidth={6} />
+          <g transform="translate(0 -22)"><Eyes r={30} id="synE" skin="#8FD3E8" look={[0.3, 0.2]} blink={blink(t, 3)} /></g>
+          <g transform="translate(0 36)"><Mouth w={30} kind="talk" open={t > C.flow ? 0.5 + 0.3 * Math.abs(Math.sin(t * 8)) : 0} /></g>
+        </g>
+      </g>}
       {els}
-      {o2Here(t) && <g transform={`translate(${O2P[0]} ${O2P[1] + bob(t)}) scale(${0.85 * pop(t, C.oxygen - 0.2)})`}>
+      {/* cyanide bottle drops onto complex IV */}
+      {t > C.cyanide - 0.3 && t < C.dnp && <g transform={`translate(${X.IV + 50} ${lerp(-200, 300, smooth((t - C.cyanide + 0.3) / 0.8))}) rotate(-12)`}>
+        <rect x={-55} y={-85} width={110} height={160} rx={22} fill="#C7F0A0" stroke={INK} strokeWidth={6} />
+        <rect x={-26} y={-125} width={52} height={44} rx={8} fill="#9B7653" stroke={INK} strokeWidth={5} />
+        <circle cx={0} cy={-18} r={26} fill="#fff" stroke={INK} strokeWidth={4} />
+        <path d="M-10 -24 h7 M3 -24 h7 M-7 -2 v9 M0 -2 v9 M7 -2 v9" stroke={INK} strokeWidth={4} />
+        <Hand x={0} y={44} size={34}>CN⁻</Hand>
+      </g>}
+      {/* DNP pokes the holes */}
+      {t > C.dnp && t < C.brown && <g transform={`translate(${lerp(960, HOLES[1] + 120, smooth((t - C.leaky) / 1.2))} ${300 + Math.sin(t * 3) * 10}) scale(${pop(t, C.dnp + 0.5)})`}>
+        <path d="M0 -60 L52 -30 L52 30 L0 60 L-52 30 L-52 -30 Z" fill="#FFE14D" stroke={INK} strokeWidth={5} />
+        <g transform="translate(0 -10)"><Eyes r={16} id="dnpE" skin="#FFE14D" lid="angry" look={[-0.5, 0.5]} /></g>
+        <g transform="translate(0 22)"><Mouth w={20} kind="smile" /></g>
+        <path d="M-50 20 L-120 70" stroke="#888" strokeWidth={6} strokeLinecap="round" />
+        <Hand x={0} y={90} size={36}>DNP</Hand>
+      </g>}
+      {dnpOn(t) && t > C.heat - 0.2 && HOLES.flatMap((hx, h) => [0, 1, 2].map((i) => {
+        const f = 1 + 0.15 * Math.sin(t * 18 + i + h * 3);
+        return <g key={`fl${h}${i}`} transform={`translate(${hx - 90 + i * 90} ${940 + (i % 2) * 30}) scale(${0.9 * pop(t, C.heat + h * 0.2 + i * 0.1)})`}>
+          <path d={`M0 ${-70 * f} C 30 -30 40 -10 40 10 A 40 40 0 0 1 -40 10 C -40 -10 -20 -20 0 ${-70 * f} Z`} fill="#FF8A3D" stroke={INK} strokeWidth={5} />
+          <path d={`M0 ${-30 * f} C 14 -10 20 0 20 12 A 20 20 0 0 1 -20 12 C -20 0 -8 -8 0 ${-30 * f} Z`} fill="#FFE14D" /></g>;
+      }))}
+      {o2Here(t) && <g transform={`translate(${O2P[0]} ${O2P[1] + bob(t)}) scale(${0.85 * (t > C.conc ? 1 : pop(t, C.oxygen - 0.2))})`}>
         <path d="M-150 -40 q-34 -10 -32 24 q2 32 36 28 q22 -4 20 -28 q-4 -26 -24 -24z" fill="#C98F4E" stroke={INK} strokeWidth={4} />
-        <O2 r={60} id="wO2" mood={t > C.nooxy ? { mouth: "shout", look: [0, -0.5] } : { mouth: "talk", open: 0.3 + 0.4 * Math.abs(Math.sin(t * 6)), look: [-0.6, -0.4], look2: [-0.4, -0.4] }} />
+        <O2 r={60} id="wO2" mood={t > C.nooxy && t < C.conc ? { mouth: "shout", look: [0, -0.5] } : { mouth: "talk", open: 0.3 + 0.4 * Math.abs(Math.sin(t * 6)), look: [-0.6, -0.4], look2: [-0.4, -0.4] }} />
       </g>}
       {t > C.nooxy + 1.2 && t < C.nooxy + 1.8 && <circle cx={O2P[0]} cy={O2P[1]} r={60 + (t - C.nooxy - 1.2) * 400} fill="none" stroke={INK} strokeWidth={6} opacity={1 - (t - C.nooxy - 1.2) / 0.6} />}
     </g>
@@ -438,12 +495,59 @@ const WorldOverlay: React.FC<{ t: number }> = ({ t }) => (
       <HS x={1530} y={340} size={44} o={appear(t, C.electroO)}>the MOST electronegative of all</HS>
       {t > C.eqwater && <InfoBox x={560} y={930} w={620} lines={["glucose + O₂ → CO₂ + H₂O ✓ + ATP"]} s={pop(t, C.eqwater)} size={36} />}
     </>}
-    {t > C.nooxy && <>
+    {t > C.nooxy && t < C.damback && <>
       <HS x={960} y={110} size={70} o={appear(t, C.nooxy)}>No oxygen?</HS>
       <Banner x={1250} y={250} s={pop(t, C.nowhere + 1.5)} text="TRAFFIC JAM!" color="#FFC93C" size={64} />
       <HS x={560} y={260} size={52} o={appear(t, C.cantmove + 1)}>pumping stops...</HS>
       {t > C.cantmove + 2.5 && <g transform={`translate(1650 380) scale(${pop(t, C.cantmove + 2.5)})`}><AtpCoin r={50} /><Check x={0} y={0} s={1} /></g>}
       <InfoBox x={760} y={800} w={760} lines={["some cells switch to fermentation", "(but it makes way less ATP)"]} s={pop(t, C.ferment)} size={34} />
+    </>}
+    {/* ---- part 2: chemiosmosis */}
+    {t > C.conc && t < C.synthase && <>
+      <HS x={300} y={300} size={60} color="#B5262F" o={appear(t, C.conc + 1)}>HIGH [H⁺]</HS>
+      <HS x={300} y={900} size={52} color="#1F7A4F" o={appear(t, C.conc + 2.2)}>low [H⁺]</HS>
+      {t > C.charge && [0, 1, 2, 3, 4, 5].map((i) => <HS key={`p${i}`} x={620 + i * 220} y={150 + (i % 2) * 60} size={90} color="#E0434F" o={appear(t, C.charge + 1 + i * 0.1)}>+</HS>)}
+      {t > C.charge && [0, 1, 2, 3, 4, 5].map((i) => <HS key={`m${i}`} x={620 + i * 220} y={800 + (i % 2) * 60} size={90} color="#2F6FD6" o={appear(t, C.charge + 1.6 + i * 0.1)}>−</HS>)}
+      <Banner x={960} y={120} s={t < C.want ? pop(t, C.emg + 0.8) : 0} text="ELECTROCHEMICAL GRADIENT" color="#3385FF" />
+      <InfoBox x={960} y={245} w={600} lines={["= the PROTON-MOTIVE FORCE"]} s={t < C.want ? pop(t, C.pmf + 0.8) : 0} size={38} />
+      <InfoBox x={1570} y={300} w={600} lines={["intermembrane space: LOWER pH", "(more acidic!)"]} s={t > C.ph && t < C.want ? pop(t, C.ph + 0.5) : 0} size={34} />
+      {t > C.want && <HS x={960} y={120} size={60} o={appear(t, C.want)}>H⁺ want to flow back DOWN ↓</HS>}
+      {t > C.charged && [0, 1, 2].map((i) => <HS key={`k${i}`} x={600 + i * 430} y={330} size={64} color="#E0434F" o={appear(t, C.charged + 0.6 + i * 0.3)}>BONK!</HS>)}
+      <InfoBox x={960} y={250} w={760} lines={["charged → can't cross the lipid bilayer"]} s={t > C.charged ? pop(t, C.charged + 1.5) : 0} size={36} />
+      {t > C.doorway && <HS x={960} y={700} size={72} o={appear(t, C.doorway)}>They need a doorway!</HS>}
+    </>}
+    {t > C.synthase && t < C.oxphos && <>
+      <Banner x={760} y={125} s={pop(t, C.synthase + 0.8)} text="ATP SYNTHASE" color="#2F9E5B" size={64} />
+      <HS x={760} y={225} size={46} o={appear(t, C.synthsz)}>"synthase" ≈ "synthesize" = it MAKES ATP</HS>
+      <HS x={1650} y={150} size={50} color="#E0434F" o={appear(t, C.fav)}>♥ my favourite!</HS>
+      <HS x={760} y={290} size={46} o={appear(t, C.flow)}>H⁺ flow DOWN their gradient through it</HS>
+      <HS x={760} y={350} size={46} o={appear(t, C.spin)}>...and make it SPIN, like a turbine!</HS>
+      <InfoBox x={650} y={1000} w={720} lines={["passive: HIGH → LOW, no extra energy"]} s={pop(t, C.passive + 0.5)} size={36} />
+      {t > C.phosphate && <g transform={`translate(1380 1010) scale(${pop(t, C.phosphate + 1)})`}>
+        <rect x={-300} y={-60} width={600} height={120} rx={26} fill="#fff" stroke={INK} strokeWidth={5} />
+        <Hand x={-90} y={2} size={52}>ADP + Pᵢ →</Hand><g transform="translate(180 0)"><AtpCoin r={44} /></g>
+      </g>}
+      <Banner x={960} y={560} s={pop(t, C.chemi)} text="that's CHEMIOSMOSIS!" color="#E8504F" size={70} />
+    </>}
+    {/* ---- AP exam: cyanide, DNP */}
+    {t > C.ap && t < C.brown && <>
+      <Banner x={960} y={120} s={t < C.cyanide ? pop(t, C.ap) : 0} text="★ AP EXAM FAVORITE ★" color="#FFC93C" size={64} />
+      {t < C.cyanide && <HS x={960} y={250} size={56} o={appear(t, C.ap + 1.5)}>What if something interferes?</HS>}
+      {t > C.cyanide && t < C.dnp && <>
+        <Banner x={620} y={150} s={pop(t, C.cyanide + 0.5)} text="CYANIDE blocks complex IV" color="#2F9E5B" size={54} />
+        <HS x={600} y={270} size={46} o={appear(t, C.cantreach)}>e⁻ can't reach O₂ → the chain STOPS</HS>
+        {t > C.cantreach + 2 && <g transform={`translate(1650 330) scale(${pop(t, C.cantreach + 2)})`}><AtpCoin r={50} /><Check x={0} y={0} s={1} /></g>}
+        <HS x={700} y={990} size={50} color="#E0434F" o={appear(t, C.dangerous)}>☠ that's why it's so dangerous</HS>
+      </>}
+      {t > C.dnp && <>
+        <Banner x={700} y={140} s={pop(t, C.dnp + 0.4)} text="UNCOUPLERS (like DNP)" color="#E8504F" size={56} />
+        <HS x={700} y={250} size={44} o={appear(t, C.leaky)}>poke holes → membrane leaks H⁺</HS>
+        <HS x={700} y={320} size={44} o={appear(t, C.bypass)}>H⁺ SKIP ATP synthase!</HS>
+        <HS x={1500} y={260} size={44} o={appear(t, C.keepsrun)}>ETC keeps running...</HS>
+        <HS x={1500} y={320} size={44} o={appear(t, C.keepsrun + 2)}>...but very little ATP</HS>
+        {t > C.whereenergy && t < C.heat && <HS x={960} y={720} size={90} o={appear(t, C.whereenergy)}>?</HS>}
+        <Banner x={960} y={760} s={pop(t, C.heat)} text="energy lost as HEAT" color="#FF8A3D" size={64} />
+      </>}
     </>}
   </g>
 );
@@ -488,7 +592,7 @@ const ShotStairs: React.FC<{ t: number }> = ({ t }) => {
 
 // ---------------------------------------------------------------- 334.8 - 340: back to the dam
 const ShotDamBack: React.FC<{ t: number }> = ({ t }) => {
-  const end = smooth((t - C.voiceEnd + 0.2) / 0.6);
+
   return (
     <g>
       <BG id="gDB" />
@@ -510,11 +614,187 @@ const ShotDamBack: React.FC<{ t: number }> = ({ t }) => {
         <g clipPath="url(#dbR)"><g transform="scale(0.8)"><DamStrip t={t} t0={C.comesback} hk={appear(t, C.comesback)} ak={0} /></g></g>
         <Hand x={0} y={400} size={52} o={appear(t, C.comesback)}>H⁺ piled up</Hand>
       </g>
-      <rect width={W} height={H} fill="#13233A" opacity={end} />
-      <Hand x={960} y={540} size={90} color="#fff" o={end}>To be continued...</Hand>
     </g>
   );
 };
+
+// ---------------------------------------------------------------- part 2 standalone shots
+/** white note card with a numbered yellow badge */
+const Note: React.FC<{ x: number; y: number; s: number; n?: number; w?: number; lines: string[]; size?: number; children?: React.ReactNode; r?: number }> = ({ x, y, s, n, w = 760, lines, size = 42, children, r = 0 }) => {
+  if (s <= 0.01) return null;
+  const h = 60 + lines.length * size * 1.25;
+  return <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+    <rect x={-w / 2 + 6} y={-h / 2 + 8} width={w} height={h} rx={24} fill="rgba(0,0,0,0.15)" />
+    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={24} fill="#fff" stroke={INK} strokeWidth={5} />
+    {n !== undefined && <><circle cx={-w / 2} cy={-h / 2} r={34} fill="#FFE14D" stroke={INK} strokeWidth={5} /><Hand x={-w / 2} y={-h / 2 + 2} size={44}>{String(n)}</Hand></>}
+    {lines.map((l, i) => <Hand key={i} x={children ? 70 : 0} y={-h / 2 + 30 + size * 0.62 + i * size * 1.25} size={size}>{l}</Hand>)}
+    {children && <g transform={`translate(${-w / 2 + 95} 0)`}>{children}</g>}
+  </g>;
+};
+
+const ShotOxPhos: React.FC<{ t: number }> = ({ t }) => {
+  const bars = t > C.howmuch;
+  return (
+    <g>
+      <Cream id="gOx" />
+      {!bars && <>
+        <Write x={960} y={150} t={t} t0={C.oxphos + 0.2} size={70} id="wOx">ETC + chemiosmosis =</Write>
+        <Banner x={960} y={290} s={pop(t, C.oxphos + 2.4)} text="OXIDATIVE PHOSPHORYLATION" color="#E8504F" size={66} />
+        <Note x={520} y={640} s={pop(t, C.oxidative)} w={720} lines={["OXIDATIVE:", "carriers get oxidized", "(they LOSE electrons)"]} size={44}>
+          <g transform="scale(0.32)"><Truck label="NADH" color="#F7A6C4" load={0} t={t} /></g>
+        </Note>
+        <Note x={1400} y={640} s={pop(t, C.phosph)} w={720} lines={["PHOSPHORYLATION:", "a phosphate gets", "added to ADP"]} size={44}>
+          <AtpCoin r={44} />
+        </Note>
+      </>}
+      {bars && <>
+        <Write x={960} y={120} t={t} t0={C.howmuch} size={76} id="wHm">So how much ATP?</Write>
+        <Banner x={960} y={245} s={pop(t, C.range + 0.6)} text="a RANGE, not one exact number" color="#3385FF" size={52} />
+        {([["oxidative phosphorylation", 1, "#FFD23F", "≈ 26–28 ATP", C.est], ["glycolysis + Krebs", 0.15, "#DDD", "≈ 4 ATP", C.compare]] as const).map(([nm, v, col, lab, t0], i) => {
+          const k = smooth((t - t0 - 0.3) / 0.8) * v;
+          return <g key={nm} transform={`translate(240 ${450 + i * 170})`} opacity={appear(t, t0)}>
+            <Hand x={0} y={-48} size={44} anchor="start">{nm}</Hand>
+            <rect x={0} y={-10} width={Math.max(1, 1100 * k)} height={80} rx={16} fill={col} stroke={INK} strokeWidth={5} />
+            <Hand x={1100 * k + 30} y={32} size={52} anchor="start">{lab}</Hand>
+          </g>;
+        })}
+        <Note x={960} y={900} s={pop(t, C.est + 3)} w={900} lines={["TOTAL ≈ 30–32 ATP per glucose"]} size={52} />
+        <HS x={1500} y={390} size={50} color="#E0434F" o={appear(t, C.most)}>← MOST of the ATP comes from here!</HS>
+      </>}
+      <Host x={1810} y={1070} s={0.45} t={t} id="hOx" />
+    </g>
+  );
+};
+
+const Bear: React.FC<{ t: number }> = ({ t }) => (
+  <g>
+    <ellipse cx={0} cy={0} rx={240} ry={140} fill="#8A5A44" stroke={INK} strokeWidth={6} />
+    <circle cx={-220} cy={-50} r={95} fill="#8A5A44" stroke={INK} strokeWidth={6} />
+    <circle cx={-285} cy={-125} r={30} fill="#8A5A44" stroke={INK} strokeWidth={5} /><circle cx={-165} cy={-135} r={30} fill="#8A5A44" stroke={INK} strokeWidth={5} />
+    <ellipse cx={-280} cy={-15} rx={45} ry={32} fill="#C9A27E" stroke={INK} strokeWidth={4} /><circle cx={-305} cy={-25} r={10} fill={INK} />
+    <g transform="translate(-215 -65)"><Eyes r={20} id="bearE" skin="#8A5A44" blink /></g>
+    {[0, 1, 2].map((i) => { const v = (t * 0.5 + i / 3) % 1; return <Hand key={i} x={-150 + v * 120 + i * 10} y={-170 - v * 120} size={40 + i * 12} o={1 - v}>z</Hand>; })}
+  </g>
+);
+const Glow: React.FC<{ t: number; r: number; k: number }> = ({ t, r, k }) => (
+  <g opacity={k}>
+    <defs><radialGradient id={`glow${r}`}><stop offset="0" stopColor="#FFB347" stopOpacity="0.55" /><stop offset="1" stopColor="#FFB347" stopOpacity="0" /></radialGradient></defs>
+    <circle r={r * (1 + 0.04 * Math.sin(t * 4))} fill={`url(#glow${r})`} />
+    {[-1, 0, 1].map((i) => <path key={i} d={`M${i * 70} ${-r * 0.55} q16 -22 0 -44 t0 -44`} stroke="#FF8A3D" strokeWidth={7} fill="none" strokeLinecap="round" transform={`translate(0 ${-((t * 30) % 20)})`} />)}
+  </g>
+);
+const ShotBrownFat: React.FC<{ t: number }> = ({ t }) => (
+  <g>
+    <BG id="gBF" c0="#FFF4E0" c1="#F2B98A" />
+    <Write x={960} y={110} t={t} t0={C.brown + 0.3} size={70} id="wBF">Some animals do this ON PURPOSE!</Write>
+    <g transform="translate(480 640)">
+      <Glow t={t} r={330} k={appear(t, C.babies)} />
+      <g transform="translate(0 170)"><Person id="baby" s={0.62} skin="#F3D2B8" t={t} mood={{ mouth: "smile", lid: "sleepy", look: [0.2, 0.2] }} /></g>
+      <rect x={-130} y={-60} width={260} height={230} rx={110} fill="#B9D8F7" stroke={INK} strokeWidth={6} />
+      <path d="M-110 0 q110 40 220 0" stroke="#fff" strokeWidth={8} fill="none" />
+      <Hand x={0} y={300} size={50} o={appear(t, C.babies + 1.2)}>newborn babies</Hand>
+    </g>
+    <g transform="translate(1420 680)">
+      <Glow t={t} r={340} k={appear(t, C.babies + 0.8)} />
+      <Bear t={t} />
+      <Hand x={-60} y={250} size={50} o={appear(t, C.babies + 2)}>hibernating animals</Hand>
+    </g>
+    <InfoBox x={960} y={260} w={980} lines={["BROWN FAT: thermogenin lets H⁺ leak back → HEAT"]} s={pop(t, C.thermo + 0.6)} size={38} />
+    <Banner x={960} y={1000} s={pop(t, C.decouple + 1)} text="decoupling → THERMOREGULATION" color="#E8504F" size={56} />
+  </g>
+);
+
+const Chloroplast: React.FC = () => (
+  <g>
+    <ellipse rx={330} ry={190} fill="#9BE06A" stroke="#3F8F2A" strokeWidth={14} />
+    <ellipse rx={330} ry={190} fill="none" stroke={INK} strokeWidth={4} />
+    {[-200, -60, 80, 210].map((x, i) => <g key={x}>{[0, 1, 2, 3, 4].map((j) => <ellipse key={j} cx={x} cy={-60 + j * 28 + (i % 2) * 20} rx={48} ry={13} fill="#3FA34D" stroke={INK} strokeWidth={3} />)}</g>)}
+    <path d="M-150 -20 H-110 M-10 0 H30 M130 -10 H160" stroke="#3FA34D" strokeWidth={8} />
+  </g>
+);
+const ShotChloro: React.FC<{ t: number }> = ({ t }) => (
+  <g>
+    <BG id="gCh" c0="#EFFFF0" c1="#6CC08A" />
+    <Write x={960} y={100} t={t} t0={C.chloro + 0.3} size={68} id="wCh2">Chloroplasts use chemiosmosis too!</Write>
+    <g transform="translate(480 430)"><Mitobean x={0} y={0} s={0.5} /><Hand x={0} y={230} size={48}>mitochondrion</Hand></g>
+    <g transform={`translate(1440 430) scale(${pop(t, C.chloro + 1.5)})`}><Chloroplast /><Hand x={0} y={250} size={48}>chloroplast</Hand></g>
+    <Note x={1440} y={810} s={t < C.nadp + 1.8 ? pop(t, C.thyla + 1) : 0} w={760} lines={["ETC in the THYLAKOID membrane", "pumps H⁺ → ATP synthase → ATP"]} size={40} />
+    <g opacity={appear(t, C.nadp + 0.5)}>
+      <Hand x={960} y={640} size={46}>final electron acceptor:</Hand>
+      <Note x={480} y={830} s={pop(t, C.nadp + 1.2)} w={420} lines={["O₂"]} size={70} />
+      <Note x={960} y={830} s={pop(t, C.nadp + 2)} w={160} lines={["vs"]} size={46} />
+    </g>
+    {t > C.nadp + 2.4 && <g transform={`translate(1440 830) scale(${pop(t, C.nadp + 2.4)})`}><Banner x={0} y={0} s={1} text="NADP⁺ (not O₂!)" color="#2F9E5B" size={60} /></g>}
+  </g>
+);
+
+const RecapIcon: React.FC<{ i: number; t: number }> = ({ i, t }) =>
+  i === 0 ? <g transform="scale(0.3)"><Truck label="NADH" color="#F7A6C4" load={2} t={t} /></g>
+  : i === 1 ? <g><rect x={-40} y={-50} width={80} height={100} rx={26} fill="#C9A7F5" stroke={INK} strokeWidth={4} /><g transform={`translate(0 ${-20 - ((t * 40) % 40)})`}><Hplus r={18} /></g></g>
+  : i === 2 ? <g transform="scale(0.42)"><H2O r={60} id="rcW" mood={{ mouth: "smile" }} /></g>
+  : <AtpCoin r={42} />;
+const ShotRecap2: React.FC<{ t: number }> = ({ t }) => {
+  const items = [[C.r1, "NADH & FADH₂ drop off", "high-energy electrons"], [C.r2, "electrons move down the chain:", "energy pumps H⁺ into the IMS"], [C.r3, "O₂ (final acceptor) takes", "the electrons → water"], [C.r4, "H⁺ flow back through ATP synthase", "(chemiosmosis) → ATP!"]] as const;
+  return (
+    <g>
+      <Cream id="gR2" />
+      <Write x={960} y={100} t={t} t0={C.recap2 + 0.1} size={80} id="wR2">Let's recap!</Write>
+      {items.map(([t0, a, b], i) => (
+        <Note key={i} x={i % 2 ? 1430 : 490} y={i < 2 ? 380 : 760} s={pop(t, t0)} n={i + 1} w={820} lines={[a, b]} size={40} r={i % 2 ? 1.5 : -1.5}>
+          <RecapIcon i={i} t={t} />
+        </Note>
+      ))}
+    </g>
+  );
+};
+
+const ShotQuiz: React.FC<{ t: number }> = ({ t }) => (
+  <g>
+    <BG id="gQz" />
+    <g transform={`translate(960 110) scale(${pop(t, C.pause)})`}>
+      <rect x={-330} y={-62} width={660} height={124} rx={30} fill="#FFE14D" stroke={INK} strokeWidth={6} />
+      <rect x={-290} y={-34} width={20} height={68} rx={5} fill={INK} /><rect x={-258} y={-34} width={20} height={68} rx={5} fill={INK} />
+      <Hand x={30} y={4} size={64}>PAUSE &amp; TRY!</Hand>
+    </g>
+    <Note x={960} y={330} s={pop(t, C.q1)} n={1} w={1500} lines={["Which space has the higher H⁺ concentration:", "the matrix or the intermembrane space?"]} size={44} />
+    <Note x={960} y={620} s={pop(t, C.q2)} n={2} w={1500} lines={["If a drug blocked ATP synthase,", "what would happen to the H⁺ gradient?"]} size={44} />
+    {t > C.a1 && <g transform={`translate(960 460) scale(${pop(t, C.a1 + 0.6)})`}><Check x={-600} y={0} s={0.8} ok /><Hand x={30} y={2} size={50} color="#1E7A46">the INTERMEMBRANE SPACE (where H⁺ get pumped)</Hand></g>}
+    {t > C.a2 && <g transform={`translate(960 770) scale(${pop(t, C.a2 + 0.6)})`}><Check x={-470} y={0} s={0.8} ok /><Hand x={30} y={2} size={50} color="#1E7A46">it gets BIGGER (H⁺ can't flow back)</Hand></g>}
+    <HS x={960} y={880} size={46} o={appear(t, C.steeper)}>...then the chain slows down → no ATP either way</HS>
+    <Host x={1790} y={1075} s={0.45} t={t} id="hQz" mood={{ look: [-0.5, -0.5] }} />
+  </g>
+);
+
+const ShotLab: React.FC<{ t: number }> = ({ t }) => (
+  <g>
+    <BG id="gLab" c0="#F4FBFF" c1="#9CCBEA" />
+    <g transform="translate(1120 420)">
+      <rect x={-470} y={-270} width={940} height={500} fill="#6B4A36" stroke="#3E2A1E" strokeWidth={4} />
+      <rect x={-445} y={-245} width={890} height={450} fill="#7A9566" />
+      <g transform={`scale(${pop(t, C.notjust + 0.5)})`}><Mitobean x={-170} y={-40} s={0.33} /></g>
+      <path d="M140 -110 h60 v-60 h60 v60 h60 v60 h-60 v60 h-60 v-60 h-60 z" fill="#E8504F" stroke="#F4F4EE" strokeWidth={5} opacity={appear(t, C.notjust + 3)} transform="translate(0 40)" />
+      <Hand x={-170} y={130} size={40} color={CHALK_LOCAL} o={appear(t, C.notjust + 2)}>mitochondria ↔ many diseases</Hand>
+      <Hand x={250} y={150} size={40} color={CHALK_LOCAL} o={appear(t, C.notjust + 4)}>new treatments</Hand>
+    </g>
+    <g transform="translate(380 1010)"><Person id="labP" s={0.85} skin="#F3D2B8" face={1} t={t} pose="point" mood={{ mouth: "smile", look: [0.6, -0.3], blink: blink(t) }} /></g>
+    <Banner x={1120} y={850} s={pop(t, C.maybe + 0.6)} text="Maybe someday... YOU!" color="#E8504F" size={64} />
+    <Host x={1800} y={1075} s={0.5} t={t} id="hLab" armR={t > C.maybe ? 0.9 : 0.3} />
+  </g>
+);
+const CHALK_LOCAL = "#F4F4EE";
+
+const ShotEnd: React.FC<{ t: number }> = ({ t }) => (
+  <g>
+    <BG id="gEnd" c0="#C9EEFF" c1="#3D8FD9" />
+    {[...Array(14)].map((_, i) => <circle key={i} cx={(i * 337) % 1920} cy={(i * 211) % 1080} r={20 + (i % 4) * 14} fill="#fff" opacity={0.15} />)}
+    <Hand x={960} y={120} size={64} o={appear(t, C.byebye)}>That's all for today!</Hand>
+    <Host x={960} y={720} s={1.3} t={t} id="hEnd" armR={0.75 + 0.25 * Math.sin(t * 9)} armL={0.3} />
+    <g transform="translate(330 1010)"><Person id="endP" s={0.7} t={t} pose="wave" mood={{ mouth: "smile", look: [0.4, -0.4] }} /></g>
+    <g transform={`translate(1580 ${560 + bob(t)}) scale(0.9)`}><H2O r={70} id="endW" mood={{ mouth: "talk", open: 0.5, look: [-0.4, -0.3] }} /></g>
+    <g transform={`translate(1650 ${880 + bob(t, 2)}) scale(0.7)`}><O2 r={60} id="endO" mood={{ mouth: "smile", look: [-0.5, -0.4] }} /></g>
+    <Banner x={960} y={300} s={pop(t, C.ask)} text="Keep asking why!" color="#E8504F" size={84} />
+  </g>
+);
 
 const sceneAt = (t: number) =>
   t < C.piled ? <DamOpen t={t} />
@@ -533,7 +813,17 @@ const sceneAt = (t: number) =>
   : t < C.breathe ? <ShotWorld t={t} />
   : t < C.nooxy ? <ShotBreath t={t - C.breathe + 3.2} />
   : t < C.damback ? <ShotWorld t={t} />
-  : <ShotDamBack t={t} />;
+  : t < C.conc ? <ShotDamBack t={t} />
+  : t < C.oxphos ? <ShotWorld t={t} />
+  : t < C.ap ? <ShotOxPhos t={t} />
+  : t < C.brown ? <ShotWorld t={t} />
+  : t < C.chloro ? <ShotBrownFat t={t} />
+  : t < C.recap2 ? <ShotChloro t={t} />
+  : t < C.pause ? <ShotRecap2 t={t} />
+  : t < C.notjust ? <ShotQuiz t={t} />
+  : t < C.nexttime ? <ShotLab t={t} />
+  : t < C.byebye ? <ShotBreath t={t - C.nexttime + 3.2} />
+  : <ShotEnd t={t} />;
 
 export const EtcFull: React.FC = () => {
   const f = useCurrentFrame(), t = f / FPS;
