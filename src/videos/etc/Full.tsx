@@ -3,7 +3,7 @@
 // that pumping"; every beat below is keyed to phrase starts force-aligned from that audio (full_cues.json), and the
 // on-screen hosts' mouths follow its loudness (full_talk.json).
 import React from "react";
-import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import { FPS, FontFaces, H, W, along, clamp01, lerp, pop, smooth } from "./doodle";
 import { Complex, Drop, Electron, Eyes, H2O, INK, Mito, Mouth, O2 } from "./faces";
 import { Arr, AtpCoin, Grad, Hand, Hplus, INNER, InfoBox, ShotBreath, ShotTitle, blink, bob, callout, loop } from "./Teaser";
@@ -240,8 +240,9 @@ const ShotSimplify: React.FC<{ t: number }> = ({ t }) => (
 // ---------------------------------------------------------------- 117.2 - 165.4: where it happens
 const ShotWhere: React.FC<{ t: number }> = ({ t }) => {
   const glow = t > C.specific && t < C.twomem + 1;
+  const z = 1 + 0.12 * smooth((t - C.where) / (C.bacteria - C.where));
   return (
-    <g>
+    <g transform={`translate(960 540) scale(${z}) translate(-960 -540)`}>
       <BG id="gW2" />
       <Write x={960} y={95} t={t} t0={C.where + 0.3} size={72} id="wW">Where? The mitochondria!</Write>
       <g transform={`translate(960 560) scale(${0.78 * pop(t, C.where + 0.5, 0.4)})`}>
@@ -256,8 +257,9 @@ const ShotWhere: React.FC<{ t: number }> = ({ t }) => {
       <InfoBox x={960} y={980} w={640} lines={["more folds = more surface area", "= more room for ETCs"]} s={t < C.matrix ? pop(t, C.morefolds) : 0} size={34} />
       <Hand x={960} y={560} size={54} o={appear(t, C.matrix + 0.6)}>matrix</Hand>
       <Hand x={1580} y={880} size={44} o={appear(t, C.ims + 0.8)}>intermembrane space</Hand><Arr a={[1500, 850]} b={[1330, 760]} k={appear(t, C.ims + 1)} />
+      <Host x={1790} y={1075} s={0.42} t={t} id="hWh" />
       {t > C.inter && t < C.keep2 && <g transform={`translate(960 960) scale(${pop(t, C.inter)})`}>
-        <rect x={-280} y={-60} width={560} height={120} rx={16} fill="#2F7FCB" stroke="#fff" strokeWidth={6} />
+        <rect x={-290} y={-66} width={580} height={132} rx={18} fill="#1E7A46" stroke={INK} strokeWidth={5} /><rect x={-280} y={-56} width={560} height={112} rx={12} fill="none" stroke="#fff" strokeWidth={4} />
         <Hand x={0} y={-16} size={46} color="#fff">"INTER" = BETWEEN</Hand>
         <Hand x={0} y={34} size={32} color="#fff">(an interstate goes between states)</Hand>
       </g>}
@@ -306,7 +308,9 @@ const JAM: Pt = [C.nowhere + 0.4, C.damback];
 const jamT = (t: number) => (t >= JAM[0] && t < JAM[1] ? JAM[0] : t);
 const inJam = (t: number) => t >= JAM[0] && t < JAM[1];
 const o2Here = (t: number) => t >= C.oxygen - 0.2 && t < C.nooxy + 1.2;
-const CAM: [number, number, number, number][] = [[C.chain, 1, 960, 540], [C.fadh, 1.3, 760, 600], [C.ratio, 1, 960, 540], [C.whowaits, 1.45, 1170, 640], [C.nooxy, 1, 960, 540]];
+const CAM: [number, number, number, number][] = [[C.chain, 1, 960, 540], [C.nadh, 1.3, 520, 640], [C.oxid, 1, 960, 540], [C.fromI - 0.4, 1.3, 470, 560], [C.toIII - 0.4, 1.3, 800, 540],
+  [C.toIV - 0.4, 1.3, 1120, 540], [C.relay + 1.5, 1, 960, 540], [C.pump, 1.2, 640, 580], [C.thinkabout, 1, 960, 540], [C.fadh, 1.3, 760, 600], [C.ratio, 1, 960, 540],
+  [C.whowaits, 1.45, 1170, 640], [C.nooxy, 1, 960, 540]];
 const cam = (t: number) => {
   let cur = CAM[0].slice(1);
   for (const [k, ...v] of CAM.slice(1)) { if (t < k) break; const u = smooth((t - k) / 1.1); cur = cur.map((c, i) => lerp(c, v[i], u)); }
@@ -367,8 +371,8 @@ const World: React.FC<{ t: number }> = ({ t }) => {
             mood={n2 === "IV" && inJam(t) ? { mouth: "shout", look: [0.6, 0.4] } : pumpOn && t < C.fadh ? { mouth: "talk", open: 0.3 + 0.3 * Math.abs(Math.sin(t * 5 + x)), lid: "flat", look: [0, -0.5] } : { mouth: "smile", blink: blink(t, x), look: [0, 0.2] }} />
         </g>
       ))}
-      <g transform={`translate(${X.II} 610) scale(${pop(t, C.complexes + 1)})`}>
-        <Complex w={140} h={200} body="#C2E6A0" line="#6FA14B" id="WII" label="II" mood={t > C.noII && t < C.whowaits ? { mouth: "frown", lid: "sad", look: [0, 0.3] } : { mouth: "smile", blink: blink(t, 2) }} />
+      <g transform={`translate(${X.II} 615) scale(${pop(t, C.complexes + 1)})`}>
+        <Complex w={140} h={240} body="#C2E6A0" line="#6FA14B" id="WII" label="II" mood={t > C.noII && t < C.whowaits ? { mouth: "frown", lid: "sad", look: [0, 0.3] } : { mouth: "smile", blink: blink(t, 2) }} />
       </g>
       <g transform={`translate(${X.Q} 540) scale(${pop(t, C.helpers + 1.2)})`}><circle r={36} fill="#FFE66D" stroke={INK} strokeWidth={4} /><Hand x={0} y={3} size={44}>Q</Hand></g>
       <g transform={`translate(${X.c} 430) scale(${pop(t, C.helpers + 2.6)})`}><circle r={34} fill="#FF7B7B" stroke={INK} strokeWidth={4} /><Hand x={0} y={3} size={42}>c</Hand></g>
@@ -409,11 +413,11 @@ const WorldOverlay: React.FC<{ t: number }> = ({ t }) => (
       <HS x={1500} y={240} size={46} o={appear(t, C.thinkabout + 0.6)}>lots of H⁺ up here already...</HS>
       <HS x={1420} y={310} size={42} o={appear(t, C.against)}>pumping: LOW → HIGH (against the gradient)</HS>
       <Banner x={760} y={150} s={pop(t, C.active + 1.5)} text="ACTIVE TRANSPORT" color="#E8504F" size={60} />
-      <InfoBox x={760} y={290} w={640} lines={["energy from the ELECTRONS, not ATP"]} s={pop(t, C.fromelectrons + 0.8)} size={36} />
+      <InfoBox x={760} y={880} w={640} lines={["energy from the ELECTRONS, not ATP"]} s={pop(t, C.fromelectrons + 0.8)} size={36} />
     </>}
     {t > C.fadh && t < C.whowaits && <>
       <HS x={960} y={100} size={60} o={appear(t, C.fadh)}>What about FADH₂?</HS>
-      <g transform={`translate(560 300) scale(${pop(t, C.noII + 0.5)})`}>
+      <g transform={`translate(1250 960) scale(${t < C.ratio ? pop(t, C.noII + 0.5) : 0})`}>
         <rect x={-270} y={-50} width={540} height={100} rx={22} fill="#fff" stroke="#E0434F" strokeWidth={6} />
         <HS x={0} y={4} size={46} color="#E0434F">complex II pumps NO H⁺ ✗</HS>
       </g>
@@ -430,9 +434,9 @@ const WorldOverlay: React.FC<{ t: number }> = ({ t }) => (
     </>}
     {t > C.whowaits && t < C.nooxy && <>
       <HS x={960} y={110} size={64} o={appear(t, C.whowaits)}>Who catches the electrons at the end?</HS>
-      <Banner x={1420} y={260} s={pop(t, C.final)} text="O₂ = FINAL ELECTRON ACCEPTOR" color="#3385FF" size={50} />
-      <HS x={1420} y={370} size={44} o={appear(t, C.electroO)}>the MOST electronegative of all</HS>
-      {t > C.eqwater && <InfoBox x={600} y={300} w={620} lines={["glucose + O₂ → CO₂ + H₂O ✓ + ATP"]} s={pop(t, C.eqwater)} size={36} />}
+      <Banner x={1560} y={250} s={pop(t, C.final)} text="O₂ = FINAL ELECTRON ACCEPTOR" color="#3385FF" size={44} />
+      <HS x={1530} y={340} size={44} o={appear(t, C.electroO)}>the MOST electronegative of all</HS>
+      {t > C.eqwater && <InfoBox x={560} y={930} w={620} lines={["glucose + O₂ → CO₂ + H₂O ✓ + ATP"]} s={pop(t, C.eqwater)} size={36} />}
     </>}
     {t > C.nooxy && <>
       <HS x={960} y={110} size={70} o={appear(t, C.nooxy)}>No oxygen?</HS>
@@ -536,8 +540,8 @@ export const EtcFull: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#fff" }}>
       <FontFaces />
-      {/* the clip is cut mid-word after "Thanks to all that pumping": fade it out under the end card */}
-      <Audio src={staticFile("etc_chemiosmosis/vo_full.mp3")} volume={(fr) => interpolate(fr / FPS, [C.voiceEnd - 0.1, 340], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+      {/* mix_full.m4a = voice + music bed, mastered by audio/etc_sound.py (fades out under the end card) */}
+      <Audio src={staticFile("etc_chemiosmosis/mix_full.m4a")} />
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} strokeLinejoin="round">
         {sceneAt(t)}
         <defs><radialGradient id="vigF" cx="50%" cy="50%" r="75%"><stop offset="0.6" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#001030" stopOpacity="0.22" /></radialGradient></defs>

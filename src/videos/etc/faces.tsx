@@ -222,7 +222,7 @@ export const Complex: React.FC<{ w?: number; h?: number; body: string; line: str
     <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={w * 0.45} fill={body} stroke={line} strokeWidth={7} />
     <path d={`M${-w * 0.25} ${-h / 2 + 30} Q0 ${-h / 2 + 16} ${w * 0.25} ${-h / 2 + 30}`} stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={0.4} fill="none" />
     <g transform={`translate(0 ${-h / 2 + 70})`}><Eyes r={w * 0.2} id={id} skin={body} lid={mood.lid} look={mood.look} look2={mood.look2} /></g>
-    <g transform={`translate(0 ${-h / 2 + 130})`}><Mouth w={w * 0.2} kind={mood.mouth ?? "smile"} open={mood.open} /></g>
-    {label && <text y={h / 2 - 45} textAnchor="middle" dominantBaseline="middle" fontFamily="Hand" fontSize={52} fill={INK}>{label}</text>}
+    <g transform={`translate(0 ${-h / 2 + Math.min(130, h * 0.48)})`}><Mouth w={w * 0.2} kind={mood.mouth ?? "smile"} open={mood.open} /></g>
+    {label && <text y={h / 2 - 45} textAnchor="middle" dominantBaseline="middle" fontFamily="Hand" fontSize={52} letterSpacing={9} fill={INK} style={{ fontVariantLigatures: "none", fontFeatureSettings: '"liga" 0, "dlig" 0' }}>{label}</text>}
   </g>
 );
