@@ -10,7 +10,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import { FPS, FontFaces, H, W, clamp01, lerp, pop, smooth } from "./doodle";
-import { Drop, INK, Person } from "./faces";
+import { Drop, Eyes, INK, Mouth, Person } from "./faces";
 import { Arr, Grad, Hand, Tree, blink, bob } from "./Teaser";
 
 export const DAM_FRAMES = Math.round(28.6 * FPS);
@@ -48,52 +48,142 @@ const Cloud: React.FC<{ cx: number; cy: number; rx: number; ry: number; k: numbe
 };
 
 // ---------------- 1. bus to the dam (0 - 3.26)
+const wrap = (x: number, span: number) => ((x % span) + span) % span;
+const Pine: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-14} y={-60} width={28} height={70} fill="#8A5A44" stroke={INK} strokeWidth={5} />
+    {[0, 1, 2].map((i) => <path key={i} d={`M${-110 + i * 22} ${-40 - i * 90} L0 ${-190 - i * 90} L${110 - i * 22} ${-40 - i * 90} Z`} fill={["#2E8B4E", "#34A05A", "#3DB566"][i]} stroke={INK} strokeWidth={5} strokeLinejoin="round" />)}
+  </g>
+);
+const Cloud2: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <ellipse cx={0} cy={36} rx={170} ry={22} fill="#B9DDF0" opacity={0.6} />
+    {[[-110, 10, 55], [-50, -25, 75], [30, -35, 85], [105, 0, 60], [0, 15, 70]].map(([cx, cy, r], i) => <circle key={i} cx={cx} cy={cy} r={r} fill="#fff" />)}
+  </g>
+);
+const Note: React.FC<{ x: number; y: number; o: number; c: string }> = ({ x, y, o, c }) => (
+  <g transform={`translate(${x} ${y})`} opacity={o}><ellipse cx={0} cy={0} rx={13} ry={10} fill={c} stroke={INK} strokeWidth={3} transform="rotate(-20)" /><path d="M11 -4 V-46 Q24 -40 30 -28" stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" /></g>
+);
+/** passenger in a window: people-style head, different hair, singing */
+const Kid: React.FC<{ i: number; t: number }> = ({ i, t }) => {
+  const skin = ["#F6D6BE", "#C98E64", "#FCE3CF", "#8D5A3B"][i % 4], hair = ["#5A3A26", "#1E1E1E", "#E07B39", "#2B2B2B"][i % 4];
+  return (
+    <g transform={`translate(0 ${Math.sin(t * 9 + i) * 3})`}>
+      {i % 4 === 2 && <><circle cx={-44} cy={-10} r={16} fill={hair} stroke={INK} strokeWidth={4} /><circle cx={44} cy={-10} r={16} fill={hair} stroke={INK} strokeWidth={4} /></>}
+      {i % 4 === 1 && [-30, 0, 30].map((x) => <circle key={x} cx={x} cy={-38} r={22} fill={hair} stroke={INK} strokeWidth={4} />)}
+      <circle r={42} fill={skin} stroke={INK} strokeWidth={4.5} />
+      {i % 4 === 0 && <path d="M-42 -4 Q-44 -46 0 -46 Q44 -46 42 -4 Q20 -22 -42 -4 Z" fill={hair} stroke={INK} strokeWidth={4} />}
+      {i % 4 === 3 && <path d="M-40 -14 q8 -26 20 -10 q8 -24 20 -6 q10 -22 22 -2 q12 -14 18 6 Q20 -50 -40 -14 Z" fill={hair} stroke={INK} strokeWidth={4} />}
+      <g transform="translate(6 -6)"><Eyes r={14} id={`kd${i}`} skin={skin} shine={false} pr={0.3} look={[0.4, 0]} blink={blink(t, i * 0.7)} lw={3.5} /></g>
+      <g transform="translate(8 22)"><Mouth w={14} kind="talk" open={0.4 + 0.5 * Math.abs(Math.sin(t * 7 + i * 1.3))} lw={2.5} /></g>
+    </g>
+  );
+};
+
 export const ShotBus: React.FC<{ t: number; T?: DamT }> = ({ t, T = T28 }) => {
-  const scroll = t * 520;
+  const sp = t * 700;
+  const enter = 1 - (1 - clamp01(t / 1.3)) ** 3;
+  const bx = lerp(-700, 860, enter);
+  const bounce = -Math.abs(Math.sin(t * 10)) * 6, tilt = Math.sin(t * 7) * 0.6 + (1 - enter) * -2;
   return (
     <g>
-      <defs><linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8FD8F2" /><stop offset="1" stopColor="#DDF6FA" /></linearGradient></defs>
+      <defs>
+        <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7FCDF0" /><stop offset="1" stopColor="#E3F7FB" /></linearGradient>
+        <radialGradient id="sunA"><stop offset="0.3" stopColor="#FFF6C8" /><stop offset="0.45" stopColor="#FFE680" stopOpacity="0.9" /><stop offset="1" stopColor="#FFE680" stopOpacity="0" /></radialGradient>
+        <linearGradient id="winA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#D8F3FF" /><stop offset="1" stopColor="#9FD7F2" /></linearGradient>
+        <linearGradient id="roadA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6A6D75" /><stop offset="1" stopColor="#7E818A" /></linearGradient>
+      </defs>
       <rect width={W} height={H} fill="url(#skyA)" />
-      {[0, 1, 2].map((i) => <ellipse key={i} cx={((i * 760 - scroll * 0.15) % 2300 + 2300) % 2300 - 200} cy={160 + i * 50} rx={120} ry={40} fill="#fff" opacity={0.9} />)}
-      <path d={`M-100 640 ${[...Array(12)].map((_, i) => `Q${i * 200 + 100 - (scroll * 0.3) % 400} ${540 + (i % 2) * 40} ${i * 200 + 200 - (scroll * 0.3) % 400} 640`).join(" ")} V1100 H-100 Z`} fill="#8CD06A" stroke={INK} strokeWidth={5} />
-      {[0, 1, 2, 3, 4].map((i) => { const x = ((i * 520 - scroll * 0.6) % 2600 + 2600) % 2600 - 300; return <Tree key={i} x={x} y={700} s={0.55} />; })}
-      {/* road */}
-      <rect x={-10} y={760} width={1940} height={190} fill="#7D7F86" stroke={INK} strokeWidth={5} />
-      {[...Array(14)].map((_, i) => <rect key={i} x={((i * 180 - scroll) % 2520 + 2520) % 2520 - 300} y={848} width={100} height={14} rx={7} fill="#F4F1E6" />)}
-      <rect x={-10} y={950} width={1940} height={140} fill="#8CD06A" />
-      {/* sign "DAM ->" slides past */}
-      <g transform={`translate(${lerp(2200, -300, clamp01((t - 0.6) / 2.8))} 0)`}>
-        <rect x={-10} y={560} width={20} height={200} fill="#8A5A44" stroke={INK} strokeWidth={4} />
-        <path d="M-120 520 H90 L140 570 L90 620 H-120 Z" fill="#2F9E5B" stroke={INK} strokeWidth={5} />
-        <Hand x={0} y={572} size={56} color="#fff">DAM →</Hand>
+      <circle cx={1660} cy={170} r={240} fill="url(#sunA)" />
+      {[0, 1, 2].map((i) => <Cloud2 key={i} x={wrap(i * 780 + 200 - sp * 0.06, 2400) - 250} y={150 + (i % 2) * 90} s={0.8 + (i % 2) * 0.3} />)}
+      {/* far mountains with the dam waiting on the horizon */}
+      <g transform={`translate(${-sp * 0.03} 0)`}>
+        <path d="M-100 600 L180 360 L360 520 L560 330 L800 560 L1000 400 L1250 600 Z" fill="#AFC3DA" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+        <path d="M180 360 L215 390 L190 400 L160 380 Z M560 330 L600 366 L570 378 L530 360 Z" fill="#fff" />
+        <path d="M1150 600 L1380 420 L1520 520 L1600 470 L1800 380 L2050 600 Z" fill="#A3B8D2" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+        <rect x={1520} y={518} width={95} height={50} fill="#69BDEB" />
+        <path d="M1612 512 H1636 L1652 572 H1612 Z" fill="#C9CCD1" stroke={INK} strokeWidth={3} />
       </g>
+      {/* rolling hills, two layers */}
+      <path d={`M-200 640 ${[...Array(14)].map((_, i) => `Q${i * 220 - wrap(sp * 0.15, 440) - 90} ${560 + (i % 2) * 30} ${i * 220 - wrap(sp * 0.15, 440) + 20} 640`).join(" ")} V1100 H-200 Z`} fill="#A6DA7E" stroke={INK} strokeWidth={4} />
+      <path d={`M-200 700 ${[...Array(12)].map((_, i) => `Q${i * 260 - wrap(sp * 0.3, 520) - 130} ${620 + (i % 2) * 40} ${i * 260 - wrap(sp * 0.3, 520)} 700`).join(" ")} V1100 H-200 Z`} fill="#86CB62" stroke={INK} strokeWidth={5} />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => { const x = wrap(i * 430 + (i % 3) * 60 - sp * 0.5, 3010) - 300, y = 735 + (i % 2) * 12; return i % 3 === 1 ? <Pine key={i} x={x} y={y} s={0.55 + (i % 2) * 0.15} /> : <Tree key={i} x={x} y={y} s={0.42 + (i % 2) * 0.12} />; })}
+      {/* sign raised above the bus roof, on the far side of the road */}
+      <g transform={`translate(${lerp(2300, -400, clamp01((t - 0.4) / 3.2))} 0)`}>
+        <rect x={-11} y={420} width={22} height={350} fill="#8A5A44" stroke={INK} strokeWidth={4} />
+        <rect x={-180} y={330} width={360} height={110} rx={16} fill="#1E7A46" stroke={INK} strokeWidth={5} /><rect x={-170} y={340} width={340} height={90} rx={11} fill="none" stroke="#fff" strokeWidth={4} />
+        <Hand x={0} y={388} size={52} color="#fff">DAM 2 mi →</Hand>
+      </g>
+      {/* fence */}
+      <g>{[...Array(18)].map((_, i) => <rect key={i} x={wrap(i * 130 - sp * 0.9, 2340) - 200} y={720} width={14} height={60} fill="#E9D3B0" stroke={INK} strokeWidth={3} />)}
+        <path d="M-10 735 H1940 M-10 760 H1940" stroke="#E9D3B0" strokeWidth={8} /><path d="M-10 731 H1940 M-10 739 H1940 M-10 756 H1940 M-10 764 H1940" stroke={INK} strokeWidth={2} opacity={0.6} /></g>
+      {/* road */}
+      <rect x={-10} y={775} width={1940} height={165} fill="url(#roadA)" stroke={INK} strokeWidth={5} />
+      <path d="M-10 790 H1940" stroke="#F4F1E6" strokeWidth={6} />
+      {[...Array(13)].map((_, i) => <rect key={i} x={wrap(i * 170 - sp, 2210) - 150} y={853} width={95} height={12} rx={6} fill="#FFD23F" />)}
       {/* the school bus */}
-      <g transform={`translate(760 ${560 + Math.abs(Math.sin(t * 9)) * -6})`}>
-        <path d="M-330 40 H300 Q360 40 370 110 L380 250 H-340 Z" fill="#FFC93C" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-        <rect x={-340} y={182} width={720} height={24} fill="#1E1E1E" />
-        {[0, 1, 2, 3, 4].map((i) => {
-          const x = -300 + i * 120;
-          return <g key={i}>
-            <rect x={x} y={70} width={96} height={88} rx={10} fill="#BFE9FA" stroke={INK} strokeWidth={5} />
-            {i === 4 ? <g clipPath="url(#busWin)"><g transform={`translate(${x + 46} 214) scale(0.27)`}><Person id="kidBus" {...KID} face={1} t={t} pose="sides" mood={{ mouth: "smile", look: [0.6, -0.1], blink: blink(t, 0.4) }} /></g></g>
-              : <g><circle cx={x + 48} cy={128} r={30} fill={["#F3D2B8", "#D9CCF2", "#CDE9C8", "#FFD6A8"][i]} stroke={INK} strokeWidth={4} />
-                <circle cx={x + 40} cy={120} r={9} fill="#fff" stroke={INK} strokeWidth={2.5} /><circle cx={x + 56} cy={120} r={9} fill="#fff" stroke={INK} strokeWidth={2.5} />
-                <circle cx={x + 42} cy={121} r={3.5} fill={INK} /><circle cx={x + 58} cy={121} r={3.5} fill={INK} /></g>}
-          </g>;
-        })}
-        <defs><clipPath id="busWin"><rect x={180} y={72} width={92} height={84} rx={9} /></clipPath></defs>
-        <path d="M300 70 H340 Q356 72 360 110 L364 160 H300 Z" fill="#BFE9FA" stroke={INK} strokeWidth={5} />
-        <rect x={-130} y={212} width={300} height={34} rx={6} fill="#FFC93C" />
-        <Hand x={20} y={230} size={36}>FIELD TRIP!</Hand>
-        {[-220, 230].map((wx) => (
-          <g key={wx} transform={`translate(${wx} 262) rotate(${t * 520})`}>
-            <circle r={52} fill="#222" stroke={INK} strokeWidth={5} /><circle r={22} fill="#BBB" stroke={INK} strokeWidth={4} />
-            <path d="M0 -22 V22 M-22 0 H22" stroke="#777" strokeWidth={4} />
+      <g transform={`translate(${bx} 875) scale(0.95)`}>
+        <ellipse cx={0} cy={66} rx={500} ry={20} fill="rgba(0,0,0,0.25)" />
+        {[0, 1, 2].map((i) => { const v = wrap(t * 2.4 + i / 3, 1); return <circle key={i} cx={-480 - v * 120} cy={-30 - v * 50} r={14 + v * 26} fill="#E6E6E6" stroke="#BDBDBD" strokeWidth={2} opacity={0.8 * (1 - v)} />; })}
+        {[0, 1, 2].map((i) => <path key={`sl${i}`} d={`M${-520 - ((t * 900 + i * 90) % 240)} ${-220 + i * 70} h-90`} stroke="#fff" strokeWidth={7} strokeLinecap="round" opacity={0.8} />)}
+        <g transform={`translate(0 ${bounce}) rotate(${tilt})`}>
+          <path d="M-460 -20 V-300 Q-460 -335 -425 -335 H290 Q330 -335 338 -295 L352 -160 H440 Q468 -160 470 -130 V-20 Z" fill="#FFC93C" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M-460 -95 H470 V-20 H-460 Z" fill="#F2B11E" />
+          <path d="M-460 -165 H352 M-460 -100 H470" stroke={INK} strokeWidth={5} />
+          <text x={-60} y={-312} fontFamily="Bubble" fontSize={30} fill={INK} textAnchor="middle" dominantBaseline="middle">SCHOOL BUS</text>
+          {[-450, -300, 230, 320].map((x, i) => <circle key={i} cx={x} cy={-345} r={10} fill={i < 2 ? "#FF6B5B" : "#FFA63D"} stroke={INK} strokeWidth={3} />)}
+          <defs>{[0, 1, 2, 3, 4].map((i) => <clipPath key={i} id={`bw${i}`}><rect x={-420 + i * 125} y={-285} width={100} height={105} rx={12} /></clipPath>)}</defs>
+          {[0, 1, 2, 3, 4].map((i) => {
+            const x = -420 + i * 125;
+            return <g key={i}>
+              <rect x={x} y={-285} width={100} height={105} rx={12} fill="url(#winA)" />
+              <g clipPath={`url(#bw${i})`}>
+                {i === 3 ? <g transform={`translate(${x + 50} -152) scale(0.25)`}><Person id="kidBus" {...KID} face={1} t={t} pose="sides" mood={{ mouth: "talk", open: 0.4 + 0.4 * Math.abs(Math.sin(t * 6)), look: [0.6, -0.2] }} /></g>
+                  : <g transform={`translate(${x + 50} -212)`}><Kid i={i} t={t} /></g>}
+                <path d={`M${x + 64} -285 L${x + 30} -180 M${x + 86} -285 L${x + 52} -180`} stroke="#fff" strokeWidth={8} opacity={0.35} />
+              </g>
+              <rect x={x} y={-285} width={100} height={105} rx={12} fill="none" stroke={INK} strokeWidth={5} />
+            </g>;
+          })}
+          {/* the kid in the cap waves out of the window */}
+          <path d={`M${-420 + 3 * 125 + 82} -205 Q${-420 + 3 * 125 + 112} -215 ${-420 + 3 * 125 + 122 + Math.sin(t * 11) * 10} -262`} stroke={INK} strokeWidth={10} fill="none" strokeLinecap="round" />
+          {/* folding door, windshield, front */}
+          <rect x={220} y={-285} width={70} height={262} rx={8} fill="#FFC93C" stroke={INK} strokeWidth={5} />
+          <rect x={230} y={-275} width={22} height={120} rx={4} fill="url(#winA)" stroke={INK} strokeWidth={3} /><rect x={258} y={-275} width={22} height={120} rx={4} fill="url(#winA)" stroke={INK} strokeWidth={3} />
+          <path d="M298 -290 H326 Q334 -288 336 -270 L346 -170 H298 Z" fill="url(#winA)" stroke={INK} strokeWidth={5} />
+          <path d="M440 -140 h20 M440 -118 h20 M440 -96 h20" stroke={INK} strokeWidth={4} />
+          <circle cx={462} cy={-148} r={12} fill="#FFF3A8" stroke={INK} strokeWidth={3} />
+          <rect x={420} y={-42} width={62} height={26} rx={8} fill="#2B2B2B" stroke={INK} strokeWidth={3} />
+          <rect x={-470} y={-42} width={40} height={26} rx={8} fill="#2B2B2B" stroke={INK} strokeWidth={3} />
+          <path d="M338 -250 L380 -262 V-210 L346 -205" stroke={INK} strokeWidth={5} fill="#555" />
+          {/* stop arm + field-trip poster */}
+          <g transform="translate(180 -125)"><path d="M-14 -34 h28 l20 20 v28 l-20 20 h-28 l-20 -20 v-28 z" fill="#E0434F" stroke={INK} strokeWidth={3} /><text y={2} fontFamily="Bubble" fontSize={15} fill="#fff" textAnchor="middle" dominantBaseline="middle">STOP</text></g>
+          <g transform="translate(-140 -128) rotate(-3)">
+            <rect x={-170} y={-30} width={340} height={64} fill="#FFFDF4" stroke={INK} strokeWidth={4} />
+            <rect x={-190} y={-38} width={44} height={16} fill="#BFE3FF" opacity={0.8} transform="rotate(-25 -168 -30)" /><rect x={150} y={-38} width={44} height={16} fill="#BFE3FF" opacity={0.8} transform="rotate(25 172 -30)" />
+            <Hand x={0} y={4} size={44} color="#E0434F">FIELD TRIP!!</Hand>
+          </g>
+          {/* wheel arches */}
+          <path d="M-370 -20 A78 78 0 0 1 -214 -20 Z M250 -20 A78 78 0 0 1 406 -20 Z" fill="#2B2B2B" />
+        </g>
+        {[-292, 328].map((wx) => (
+          <g key={wx} transform={`translate(${wx} 0) rotate(${t * 720})`}>
+            <circle r={62} fill="#262626" stroke={INK} strokeWidth={6} /><circle r={30} fill="#CFCFCF" stroke={INK} strokeWidth={4} />
+            {[0, 1, 2, 3, 4].map((k) => <circle key={k} cx={Math.cos((k * 2 * Math.PI) / 5) * 18} cy={Math.sin((k * 2 * Math.PI) / 5) * 18} r={4} fill="#777" />)}
+            <circle r={8} fill="#888" />
           </g>
         ))}
-        {[0, 1, 2].map((i) => { const v = (t * 2.2 + i / 3) % 1; return <circle key={i} cx={-350 - v * 90} cy={230 - v * 40} r={12 + v * 22} fill="#DDD" opacity={0.7 * (1 - v)} />; })}
+        {[0, 1, 2, 3].map((i) => { const v = wrap(t * 0.9 + i / 4, 1); return <Note key={`n${i}`} x={-370 + (i % 4) * 125 + v * 40} y={-300 - v * 170} o={(1 - v) * clamp01(t / 0.8)} c={["#FF8FB1", "#7FD0FF", "#FFE14D", "#9BE06A"][i]} />; })}
       </g>
-      <Hand x={60} y={80} size={64} anchor="start">5th grade field trip...</Hand>
+      {/* foreground grass and flowers rushing past */}
+      <rect x={-10} y={940} width={1940} height={150} fill="#7CC95E" stroke={INK} strokeWidth={5} />
+      {[...Array(16)].map((_, i) => { const x = wrap(i * 150 - sp * 1.4, 2400) - 200; return i % 3 === 0
+        ? <g key={i} transform={`translate(${x} ${990 + (i % 2) * 40})`}><path d="M0 0 v30" stroke="#3F8F2A" strokeWidth={4} />{[0, 1, 2, 3, 4].map((k) => <circle key={k} cx={Math.cos(k * 1.26) * 10} cy={Math.sin(k * 1.26) * 10} r={7} fill={["#FF8FB1", "#FFE14D", "#fff"][i % 3]} stroke={INK} strokeWidth={2} />)}<circle r={5} fill="#F7A238" /></g>
+        : <path key={i} d={`M${x} ${1000 + (i % 2) * 40} l8 -22 l8 22 l8 -16 l6 16`} stroke="#4E9A3A" strokeWidth={4} fill="none" strokeLinejoin="round" />; })}
+      <g transform="translate(40 70)">
+        <rect x={-10} y={-48} width={600} height={96} rx={20} fill="#FFFDF4" stroke={INK} strokeWidth={4} opacity={0.9} />
+        <Hand x={290} y={4} size={60}>5th grade field trip...</Hand>
+      </g>
     </g>
   );
 };
