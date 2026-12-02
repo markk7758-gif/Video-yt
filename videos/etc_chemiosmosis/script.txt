@@ -1,0 +1,21 @@
+Take a deep breath. Now let it out. Where did that oxygen actually go? Spoiler: it's about to catch some electrons and turn into water. Today we're following the electron transport chain and chemiosmosis, the part of cellular respiration that makes most of your ATP.
+
+Quick recap. Glycolysis and the Krebs cycle only made a few ATP. But they also loaded up electron carriers: N A D H and F A D H two. Think of them as delivery trucks full of high-energy electrons. And all of those electrons are headed to one place.
+
+That place is the inner membrane of the mitochondrion. It's folded into cristae, which gives it lots of surface area. Inside the inner membrane is the matrix. Between the inner and outer membranes is the intermembrane space. Keep those two spaces in mind, because hydrogen ions are about to pile up on one side.
+
+Here's the chain. N A D H drops its electrons off at complex one. The electrons get passed to ubiquinone, then to complex three, then to cytochrome c, and finally to complex four. Each carrier pulls on electrons a little harder than the one before it, so the electrons fall downhill in energy, like a ball bouncing down a staircase.
+
+That released energy isn't wasted. Complexes one, three, and four use it to pump hydrogen ions out of the matrix and into the intermembrane space. That's active transport, moving ions against their gradient.
+
+F A D H two drops its electrons off a little later, at complex two. Complex two doesn't pump any protons, so F A D H two ends up making less ATP than N A D H.
+
+So who catches the electrons at the very end? Oxygen! Oxygen is the final electron acceptor. It grabs the electrons, picks up some hydrogen ions, and becomes water. No oxygen? The chain backs up like a traffic jam, the pumping stops, and so does most of your ATP production.
+
+Now for chemiosmosis. All those pumped hydrogen ions are crowded into the intermembrane space. That's a concentration gradient, plus a charge difference, called the proton motive force. The ions want to rush back into the matrix, but the membrane won't let them through. Except in one spot: ATP synthase.
+
+Hydrogen ions flow down their gradient through ATP synthase, and it spins like a tiny water wheel. That spinning gives it the energy to stick a phosphate onto A D P, making A T P. Together, the electron transport chain and chemiosmosis are called oxidative phosphorylation, and they make about twenty six to twenty eight ATP per glucose. Way more than glycolysis and the Krebs cycle combined.
+
+AP exam favorite: what happens if something messes with this? Cyanide blocks complex four, so electrons can't reach oxygen and the whole chain stops. An uncoupler like D N P pokes holes in the membrane. The hydrogen ions leak back without going through ATP synthase, so the energy is lost as heat instead of being used to make ATP.
+
+Let's recap. Electrons from N A D H and F A D H two move down the chain. Their energy pumps hydrogen ions into the intermembrane space. Oxygen catches the electrons and makes water. And the hydrogen ions flow back through ATP synthase to make ATP. So next time you take a breath, you'll know where that oxygen goes. Stay curious!
