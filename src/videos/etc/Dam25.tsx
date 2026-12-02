@@ -1,20 +1,20 @@
-// 25 s opening, "the dam", on the user's ElevenLabs voiceover (public/etc_chemiosmosis/vo25.wav: pauses tightened,
-// +4.6 % tempo; phrase starts below were measured from the cut).
+// 28.6 s opening, "the dam", on the user's ElevenLabs voiceover, untouched (public/etc_chemiosmosis/vo_dam.wav, natural
+// pauses and speed). Phrase starts measured from its pauses (silencedetect):
 //  0.00  bus      "When I was in fifth grade, my class took a field trip to a dam."
-//  3.26  excited  "I was so excited."   4.93 head "In my head, I pictured a giant wall of water crashing down nonstop,"
-//  8.95  "like the world's biggest waterfall."
-// 10.69  lake     "It was…"  11.94 "not that."  12.71 "Mostly it was a very calm lake, sitting behind a very large wall of concrete."
-// 17.10  guide    "So I asked our tour guide,"  18.29 "Where's all the power?"
-// 19.43  "And she said something I didn't appreciate until years later:"
-// 22.65  section  "The power is in the water that's waiting."  (voice ends 24.55)
+//  3.55  excited  "I was so excited."   5.52 head "In my head, I pictured a giant wall of water crashing down nonstop,"
+//  9.87  "like the world's biggest waterfall."
+// 12.02  lake     "It was…"  13.33 "not that."  14.52 "Mostly it was a very calm lake, sitting behind a very large wall of concrete."
+// 19.44  guide    "So I asked our tour guide,"  20.91 "Where's all the power?"
+// 22.34  "And she said something I didn't appreciate until years later:"
+// 25.96  section  "The power is in the water that's waiting."  (voice ends 28.0)
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import { FPS, FontFaces, H, W, clamp01, lerp, pop, smooth } from "./doodle";
 import { Drop, INK, Person } from "./faces";
 import { Arr, Grad, Hand, Tree, blink, bob } from "./Teaser";
 
-export const DAM25_FRAMES = 25 * FPS;
-const T = { excited: 3.26, head: 4.93, waterfall: 8.95, itwas: 10.69, notthat: 11.94, mostly: 12.71, wall: 15.2, asked: 17.1, power: 18.29, she: 19.43, quote: 22.65, end: 24.55 };
+export const DAM_FRAMES = Math.round(28.6 * FPS);
+const T = { excited: 3.55, head: 5.52, waterfall: 9.87, itwas: 12.02, notthat: 13.33, mostly: 14.52, wall: 17.12, asked: 19.44, power: 20.91, she: 22.34, quote: 25.96, end: 28.0 };
 const flap = (t: number, a: number, b: number) => (t > a && t < b ? 0.25 + 0.55 * Math.abs(Math.sin(t * 13)) : 0);
 const KID = { skin: "#BFEDEF", hat: "cap" as const, hatColor: "#E8504F" };
 const GUIDE = { skin: "#F3D2B8", hat: "ranger" as const, hatColor: "#7C9A4A" };
@@ -268,7 +268,7 @@ export const Dam25: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#fff" }}>
       <FontFaces />
-      <Audio src={staticFile("etc_chemiosmosis/vo25.wav")} />
+      <Audio src={staticFile("etc_chemiosmosis/vo_dam.wav")} />
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} strokeLinejoin="round">
         {t < T.excited ? <ShotBus t={t} /> : t < T.itwas ? <ShotDream t={t} /> : t < T.asked ? <ShotLake t={t} /> : t < T.quote ? <ShotGuide t={t} /> : <ShotWaiting t={t} />}
         <defs><radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="0.6" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#001030" stopOpacity="0.22" /></radialGradient></defs>
