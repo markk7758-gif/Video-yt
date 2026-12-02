@@ -144,8 +144,8 @@ const ShotCells: React.FC<{ t: number }> = ({ t }) => {
           <circle cx={cl.cx} cy={cl.cy} r={cl.r} fill="none" stroke={INK} strokeWidth={5} />
         </>}
         <Hand x={1360} y={95} size={52} o={appear(t, C.cells + 3)}>thousands of tiny "dams"</Hand>
-        <Hand x={1080} y={300} size={44} o={appear(t, C.hions)}>hydrogen ions (H⁺)</Hand>
-        <Arr a={[1120, 330]} b={[1180, 400]} k={appear(t, C.hions + 0.2)} />
+        <Hand x={1750} y={160} size={42} o={appear(t, C.hions)}>hydrogen ions (H⁺)</Hand>
+        <Arr a={[1700, 190]} b={[1600, 290]} k={appear(t, C.hions + 0.2)} />
         <Hand x={1700} y={1010} size={52} o={appear(t, C.atp0 + 0.8)}>→ ATP!</Hand>
       </g>}
     </g>
@@ -316,9 +316,9 @@ const o2Here = (t: number) => (t >= C.oxygen - 0.2 && t < C.nooxy + 1.2) || t >=
 const dnpOn = (t: number) => t >= C.leaky && t < C.brown;
 const HOLES = [470, 1390];
 const SYN = 1620;
-const CAM: [number, number, number, number][] = [[C.chain, 1, 960, 540], [C.nadh, 1.3, 520, 640], [C.oxid, 1, 960, 540], [C.fromI - 0.4, 1.3, 470, 560], [C.toIII - 0.4, 1.3, 800, 540],
-  [C.toIV - 0.4, 1.3, 1120, 540], [C.relay + 1.5, 1, 960, 540], [C.pump, 1.2, 640, 580], [C.thinkabout, 1, 960, 540], [C.fadh, 1.3, 760, 600], [C.ratio, 1, 960, 540],
-  [C.whowaits, 1.45, 1170, 640], [C.nooxy, 1, 960, 540], [C.cyanide, 1.3, 1150, 560], [C.dnp, 1, 960, 540]];
+const CAM: [number, number, number, number][] = [[C.chain, 1, 960, 540], [C.nadh, 1.3, 520, 560], [C.oxid, 1, 960, 540], [C.fromI - 0.4, 1.3, 470, 560], [C.toIII - 0.4, 1.3, 800, 540],
+  [C.toIV - 0.4, 1.3, 1120, 540], [C.relay + 1.5, 1, 960, 540], [C.pump, 1.2, 640, 580], [C.thinkabout, 1, 960, 540], [C.fadh, 1.3, 760, 560], [C.ratio, 1, 960, 540],
+  [C.whowaits, 1.3, 1150, 560], [C.nooxy, 1, 960, 540], [C.cyanide, 1.3, 1150, 520], [C.dnp, 1, 960, 540]];
 const cam = (t: number) => {
   let cur = CAM[0].slice(1);
   for (const [k, ...v] of CAM.slice(1)) { if (t < k) break; const u = smooth((t - k) / 1.1); cur = cur.map((c, i) => lerp(c, v[i], u)); }
@@ -328,14 +328,17 @@ const cam = (t: number) => {
 const World: React.FC<{ t: number }> = ({ t }) => {
   const te = jamT(t), shake = inJam(t) ? Math.sin(t * 40) * 3 : 0;
   const pumpOn = t >= C.pump && !inJam(t);
-  const els: React.ReactNode[] = [];
-  // H+ crowd in the intermembrane space (grows as the pumps run) and a few in the matrix
+  const els: React.ReactNode[] = [], crowd: React.ReactNode[] = [];
+  // H+ crowd: two rows piled against the membrane (like water behind the dam), so the top of the frame stays clear for text
   const n = Math.round(6 + clamp01((t - C.pump) / 50) * 28 + (t > C.conc ? 8 : 0) - (dnpOn(t) ? 22 * smooth((t - C.bypass) / 8) : 0));
-  for (let i = 0; i < 42; i++) if (i < n) els.push(<g key={`h${i}`} transform={`translate(${60 + ((i * 263) % 1800) + Math.sin(t * 1.7 + i) * 8} ${150 + ((i * 97) % 270) + Math.cos(t * 1.3 + i) * 8})`}><Hplus r={22} /></g>);
-  for (let i = 0; i < 4; i++) els.push(<g key={`m${i}`} transform={`translate(${200 + i * 460} ${990 + Math.sin(t + i) * 8})`}><Hplus r={20} /></g>);
+  for (let i = 0; i < 42; i++) if (i < n) {
+    const slot = (i * 13) % 42, row = slot % 2, col = Math.floor(slot / 2);
+    crowd.push(<g key={`h${i}`} transform={`translate(${70 + col * 88 + row * 44 + Math.sin(t * 1.7 + i) * 6} ${(row ? 370 : 428) + Math.cos(t * 1.3 + i) * 5})`}><Hplus r={22} /></g>);
+  }
+  ([[120, 760], [1130, 1000], [1860, 680]] as Pt[]).forEach(([x, y], i) => crowd.push(<g key={`m${i}`} transform={`translate(${x} ${y + Math.sin(t + i) * 8})`}><Hplus r={20} /></g>));
   // proton pumps I, III, IV
   if (t >= C.pump) ([X.I, X.III, X.IV]).forEach((x, m) => els.push(...loop(jamT(t), C.pump + m * 0.35, 1.3, 1.7, (v, j) =>
-    <g key={`p${m}${j}`} transform={`translate(${x + 100 + Math.sin(v * 9) * 6} ${lerp(870, 320, smooth(v))})`} opacity={(1 - smooth((v - 0.85) / 0.15)) * (pumpOn ? 1 : inJam(t) ? 0.5 : 1)}><Hplus r={22} /></g>)));
+    <g key={`p${m}${j}`} transform={`translate(${x + 100 + Math.sin(v * 9) * 6} ${lerp(720, 400, smooth(v))})`} opacity={(1 - smooth((v - 0.85) / 0.15)) * (pumpOn ? 1 : inJam(t) ? 0.5 : 1)}><Hplus r={22} /></g>)));
   // electrons
   if (t < C.released) {
     // the first pair walks the chain as each carrier is named
@@ -362,18 +365,18 @@ const World: React.FC<{ t: number }> = ({ t }) => {
   }
   // part 2: H+ bounce off the bilayer ("they're charged"), then flow through ATP synthase and out through DNP holes
   if (t > C.charged && t < C.synthase) els.push(...loop(t, C.charged, 0.4, 1.0, (v, j) => {
-    const x = 200 + ((j * 397) % 1500), y = v < 0.5 ? lerp(300, TOP - 30, smooth(v * 2)) : lerp(TOP - 30, 300, smooth((v - 0.5) * 2));
+    const x = 200 + ((j * 397) % 1500), y = v < 0.5 ? lerp(340, TOP - 30, smooth(v * 2)) : lerp(TOP - 30, 340, smooth((v - 0.5) * 2));
     return <g key={`b${j}`} transform={`translate(${x} ${y})`}><Hplus r={22} /></g>;
   }));
   const slow = dnpOn(t) && t > C.bypass;
   if (t > C.flow) els.push(...loop(t, C.flow, slow ? 2.2 : 0.5, 1.5, (v, j) => {
-    const [x, y] = along([[SYN - 40, 320], [SYN - 40, TOP], [SYN, BOT], [SYN + 90 * (((j * 7) % 5) - 2), 980]], v);
+    const [x, y] = along([[SYN - 40, 380], [SYN - 40, TOP], [SYN, BOT], [SYN + 90 * (((j * 7) % 5) - 2), 980]], v);
     return <g key={`s${j}`} transform={`translate(${x} ${y})`} opacity={1 - smooth((v - 0.85) / 0.15)}><Hplus r={22} /></g>;
   }));
   if (t > C.phosphate) els.push(...loop(t, C.phosphate, slow ? 4 : 1.2, 2.2, (v, j) =>
     <g key={`a${j}`} transform={`translate(${SYN + 130 + v * 160} ${780 + v * 170}) scale(${pop(v * 2.2, 0, 0.3)})`} opacity={1 - smooth((v - 0.75) / 0.25)}><AtpCoin r={34} /></g>));
   if (dnpOn(t) && t > C.bypass - 0.5) HOLES.forEach((hx, h) => els.push(...loop(t, C.bypass - 0.5 + h * 0.2, 0.45, 1.2, (v, j) =>
-    <g key={`l${h}${j}`} transform={`translate(${hx + Math.sin(v * 8 + j) * 8} ${lerp(320, 920, smooth(v))})`} opacity={1 - smooth((v - 0.85) / 0.15)}><Hplus r={22} /></g>)));
+    <g key={`l${h}${j}`} transform={`translate(${hx + Math.sin(v * 8 + j) * 8} ${lerp(380, 920, smooth(v))})`} opacity={1 - smooth((v - 0.85) / 0.15)}><Hplus r={22} /></g>)));
   // water made by oxygen
   if (t > C.becomes && o2Here(t) && !inJam(t)) els.push(...loop(t, C.becomes, 2.2, 3, (v, j) => <g key={`w${j}`} transform={`translate(${O2P[0] + 150 + v * 200} ${O2P[1] + 60 + v * 100}) scale(${0.42 * pop(v * 3, 0, 0.3)})`} opacity={1 - smooth((v - 0.7) / 0.3)}><H2O r={60} id={`wm${j % 4}`} mood={{ mouth: "smile", look: [0.4, -0.3] }} /></g>));
   const heads = [];
@@ -393,6 +396,7 @@ const World: React.FC<{ t: number }> = ({ t }) => {
       <rect x={-400} y={-400} width={2800} height={TOP + 400} fill="url(#imsG)" />
       <rect x={-400} y={BOT} width={2800} height={900} fill="url(#matG)" />
       {heads}
+      {crowd}
       {cx.map(([x, d, b, l, n2]) => (
         <g key={n2} transform={`translate(${x} 540) scale(${pop(t, C.complexes + 0.5 + d * 0.5) * strain(x)})`}>
           <Complex w={170} h={330} body={b} line={l} id={`W${n2}`} label={n2}
@@ -408,7 +412,7 @@ const World: React.FC<{ t: number }> = ({ t }) => {
       <g transform={`translate(${t > C.recycle + 1 ? lerp(250, -400, smooth((t - C.recycle - 1) / 2)) : lerp(-400, 250, smooth((t - C.nadh) / 1.2))} 900) scale(0.55)`}>
         <Truck label={t > C.becomesnad + 0.8 ? "NAD⁺" : "NADH"} color="#F7A6C4" load={0} t={t} flip={t > C.recycle + 1} drive={t} />
       </g>
-      <g transform={`translate(${lerp(-400, FADHP[0] - 40, smooth((t - C.fadh) / 1.2))} 920) scale(0.5)`}><Truck label="FADH₂" color="#C9A7F5" load={0} t={t} drive={t} /></g>
+      <g transform={`translate(${lerp(-400, FADHP[0] - 40, smooth((t - C.fadh) / 1.2)) - (t > C.dnp ? 900 * smooth((t - C.dnp) / 2) : 0)} 920) scale(0.5)`}><Truck label="FADH₂" color="#C9A7F5" load={0} t={t} drive={t} /></g>
       {HOLES.map((hx, h) => holeR(h) > 1 && <ellipse key={`hole${h}`} cx={hx} cy={(TOP + BOT) / 2} rx={holeR(h)} ry={52} fill="#5A4A3A" stroke={INK} strokeWidth={4} />)}
       {dnpOn(t) && t > C.heat - 0.3 && <rect x={-400} y={BOT} width={2800} height={900} fill="#FF9A4A" opacity={0.25 * smooth((t - C.heat) / 0.8)} />}
       {/* ATP synthase: rotor in the membrane, stalk, head in the matrix */}
@@ -460,10 +464,12 @@ const World: React.FC<{ t: number }> = ({ t }) => {
 /** handwriting with a light outline, for labels over the busy H+ crowd */
 const HS: React.FC<React.ComponentProps<typeof Hand>> = (p) => <g stroke="#FFF8EC" strokeWidth={p.size * 0.22} strokeLinejoin="round" style={{ paintOrder: "stroke" }}><Hand {...p} /></g>;
 /** screen-space labels over the membrane world */
-const WorldOverlay: React.FC<{ t: number }> = ({ t }) => (
+const WorldOverlay: React.FC<{ t: number; z: number }> = ({ t, z }) => (
   <g>
-    <HS x={40} y={50} size={44} anchor="start" color="#9A4F14">intermembrane space</HS>
-    <HS x={40} y={1040} size={44} anchor="start" color="#1F7A4F">matrix</HS>
+    <g opacity={1 - smooth((z - 1) / 0.1)}>
+      <HS x={40} y={50} size={44} anchor="start" color="#9A4F14">intermembrane space</HS>
+      <HS x={40} y={1040} size={44} anchor="start" color="#1F7A4F">matrix</HS>
+    </g>
     {t < C.complexes + 3 && <Write x={960} y={150} t={t} t0={C.chain + 0.3} size={72} id="wCh">The electron transport chain</Write>}
     {t > C.becomesnad && t < C.oxid + 0.4 && <InfoBox x={960} y={150} w={700} lines={["NADH gives away its electrons → NAD⁺"]} s={pop(t, C.becomesnad + 0.6)} size={38} />}
     {t > C.oxid && t < C.recycle && <g transform={`translate(960 210) scale(${pop(t, C.oxid)})`}>
@@ -476,8 +482,8 @@ const WorldOverlay: React.FC<{ t: number }> = ({ t }) => (
     <Banner x={960} y={150} s={t > C.relay && t < C.whydir ? pop(t, C.relay) : 0} text="a relay race: pass the baton!" color="#2F9E5B" />
     {t > C.released && t < C.thinkabout && <Banner x={960} y={150} s={pop(t, C.pump + 0.5)} text="I, III & IV PUMP H⁺ UP" color="#3385FF" />}
     {t > C.thinkabout && t < C.fadh && <>
-      <HS x={1500} y={240} size={46} o={appear(t, C.thinkabout + 0.6)}>lots of H⁺ up here already...</HS>
-      <HS x={1420} y={310} size={42} o={appear(t, C.against)}>pumping: LOW → HIGH (against the gradient)</HS>
+      <HS x={1480} y={200} size={46} o={appear(t, C.thinkabout + 0.6)}>lots of H⁺ up here already...</HS>
+      <HS x={1420} y={262} size={42} o={appear(t, C.against)}>pumping: LOW → HIGH (against the gradient)</HS>
       <Banner x={760} y={150} s={pop(t, C.active + 1.5)} text="ACTIVE TRANSPORT" color="#E8504F" size={60} />
       <InfoBox x={760} y={880} w={640} lines={["energy from the ELECTRONS, not ATP"]} s={pop(t, C.fromelectrons + 0.8)} size={36} />
     </>}
@@ -500,62 +506,62 @@ const WorldOverlay: React.FC<{ t: number }> = ({ t }) => (
     </>}
     {t > C.whowaits && t < C.nooxy && <>
       <HS x={960} y={110} size={64} o={appear(t, C.whowaits)}>Who catches the electrons at the end?</HS>
-      <Banner x={1560} y={250} s={pop(t, C.final)} text="O₂ = FINAL ELECTRON ACCEPTOR" color="#3385FF" size={44} />
-      <HS x={1530} y={340} size={44} o={appear(t, C.electroO)}>the MOST electronegative of all</HS>
-      {t > C.eqwater && <InfoBox x={560} y={930} w={620} lines={["glucose + O₂ → CO₂ + H₂O ✓ + ATP"]} s={pop(t, C.eqwater)} size={36} />}
+      <Banner x={640} y={830} s={pop(t, C.final)} text="O₂ = FINAL ELECTRON ACCEPTOR" color="#3385FF" size={44} />
+      <HS x={640} y={910} size={44} o={appear(t, C.electroO)}>the MOST electronegative of all</HS>
+      {t > C.eqwater && <InfoBox x={640} y={1010} w={620} lines={["glucose + O₂ → CO₂ + H₂O ✓ + ATP"]} s={pop(t, C.eqwater)} size={36} />}
     </>}
     {t > C.nooxy && t < C.damback && <>
       <HS x={960} y={110} size={70} o={appear(t, C.nooxy)}>No oxygen?</HS>
       <Banner x={1250} y={250} s={pop(t, C.nowhere + 1.5)} text="TRAFFIC JAM!" color="#FFC93C" size={64} />
       <HS x={560} y={260} size={52} o={appear(t, C.cantmove + 1)}>pumping stops...</HS>
-      {t > C.cantmove + 2.5 && <g transform={`translate(1650 380) scale(${pop(t, C.cantmove + 2.5)})`}><AtpCoin r={50} /><Check x={0} y={0} s={1} /></g>}
-      <InfoBox x={760} y={800} w={760} lines={["some cells switch to fermentation", "(but it makes way less ATP)"]} s={pop(t, C.ferment)} size={34} />
+      {t > C.cantmove + 2.5 && <g transform={`translate(1700 230) scale(${pop(t, C.cantmove + 2.5)})`}><AtpCoin r={50} /><Check x={0} y={0} s={1} /></g>}
+      <InfoBox x={1000} y={860} w={760} lines={["some cells switch to fermentation", "(but it makes way less ATP)"]} s={pop(t, C.ferment)} size={34} />
     </>}
     {/* ---- part 2: chemiosmosis */}
     {t > C.conc && t < C.synthase && <>
-      <HS x={300} y={300} size={60} color="#B5262F" o={appear(t, C.conc + 1)}>HIGH [H⁺]</HS>
+      <HS x={210} y={200} size={60} color="#B5262F" o={appear(t, C.conc + 1)}>HIGH [H⁺]</HS>
       <HS x={300} y={900} size={52} color="#1F7A4F" o={appear(t, C.conc + 2.2)}>low [H⁺]</HS>
-      {t > C.charge && [0, 1, 2, 3, 4, 5].map((i) => <HS key={`p${i}`} x={620 + i * 220} y={150 + (i % 2) * 60} size={90} color="#E0434F" o={appear(t, C.charge + 1 + i * 0.1)}>+</HS>)}
+      {t > C.charge && t < C.pmf + 0.8 && [0, 1, 2, 3, 4, 5, 6].map((i) => <HS key={`p${i}`} x={420 + i * 220} y={285} size={80} color="#E0434F" o={appear(t, C.charge + 1 + i * 0.1)}>+</HS>)}
       {t > C.charge && [0, 1, 2, 3, 4, 5].map((i) => <HS key={`m${i}`} x={620 + i * 220} y={800 + (i % 2) * 60} size={90} color="#2F6FD6" o={appear(t, C.charge + 1.6 + i * 0.1)}>−</HS>)}
       <Banner x={960} y={120} s={t < C.want ? pop(t, C.emg + 0.8) : 0} text="ELECTROCHEMICAL GRADIENT" color="#3385FF" />
-      <InfoBox x={960} y={245} w={600} lines={["= the PROTON-MOTIVE FORCE"]} s={t < C.want ? pop(t, C.pmf + 0.8) : 0} size={38} />
-      <InfoBox x={1570} y={300} w={600} lines={["intermembrane space: LOWER pH", "(more acidic!)"]} s={t > C.ph && t < C.want ? pop(t, C.ph + 0.5) : 0} size={34} />
+      <InfoBox x={960} y={225} w={600} lines={["= the PROTON-MOTIVE FORCE"]} s={t < C.want ? pop(t, C.pmf + 0.8) : 0} size={38} />
+      <InfoBox x={1650} y={190} w={530} lines={["intermembrane space: LOWER pH", "(more acidic!)"]} s={t > C.ph && t < C.want ? pop(t, C.ph + 0.5) : 0} size={34} />
       {t > C.want && <HS x={960} y={120} size={60} o={appear(t, C.want)}>H⁺ want to flow back DOWN ↓</HS>}
-      {t > C.charged && [0, 1, 2].map((i) => <HS key={`k${i}`} x={600 + i * 430} y={330} size={64} color="#E0434F" o={appear(t, C.charged + 0.6 + i * 0.3)}>BONK!</HS>)}
-      <InfoBox x={960} y={250} w={760} lines={["charged → can't cross the lipid bilayer"]} s={t > C.charged ? pop(t, C.charged + 1.5) : 0} size={36} />
-      {t > C.doorway && <HS x={960} y={700} size={72} o={appear(t, C.doorway)}>They need a doorway!</HS>}
+      {t > C.charged && [0, 1, 2].map((i) => <HS key={`k${i}`} x={560 + i * 600} y={250} size={64} color="#E0434F" o={appear(t, C.charged + 0.6 + i * 0.3)}>BONK!</HS>)}
+      <InfoBox x={880} y={790} w={700} lines={["charged → can't cross the lipid bilayer"]} s={t > C.charged ? pop(t, C.charged + 1.5) : 0} size={36} />
+      {t > C.doorway && <HS x={1000} y={945} size={72} o={appear(t, C.doorway)}>They need a doorway!</HS>}
     </>}
     {t > C.synthase && t < C.oxphos && <>
-      <Banner x={760} y={125} s={pop(t, C.synthase + 0.8)} text="ATP SYNTHASE" color="#2F9E5B" size={64} />
-      <HS x={760} y={225} size={46} o={appear(t, C.synthsz)}>"synthase" ≈ "synthesize" = it MAKES ATP</HS>
-      <HS x={1650} y={150} size={50} color="#E0434F" o={appear(t, C.fav)}>♥ my favourite!</HS>
-      <HS x={760} y={290} size={46} o={appear(t, C.flow)}>H⁺ flow DOWN their gradient through it</HS>
-      <HS x={760} y={350} size={46} o={appear(t, C.spin)}>...and make it SPIN, like a turbine!</HS>
-      <InfoBox x={650} y={1000} w={720} lines={["passive: HIGH → LOW, no extra energy"]} s={pop(t, C.passive + 0.5)} size={36} />
-      {t > C.phosphate && <g transform={`translate(1380 1010) scale(${pop(t, C.phosphate + 1)})`}>
+      <Banner x={760} y={110} s={t < C.chemi ? pop(t, C.synthase + 0.8) : 0} text="ATP SYNTHASE" color="#2F9E5B" size={64} />
+      <HS x={760} y={200} size={42} o={appear(t, C.synthsz)}>"synthase" ≈ "synthesize" = it MAKES ATP</HS>
+      <HS x={1650} y={130} size={50} color="#E0434F" o={appear(t, C.fav)}>♥ my favourite!</HS>
+      <HS x={760} y={250} size={42} o={appear(t, C.flow)}>H⁺ flow DOWN their gradient through it</HS>
+      <HS x={760} y={298} size={42} o={appear(t, C.spin)}>...and make it SPIN, like a turbine!</HS>
+      <InfoBox x={720} y={1030} w={700} lines={["passive: HIGH → LOW, no extra energy"]} s={pop(t, C.passive + 0.5)} size={34} />
+      {t > C.phosphate && <g transform={`translate(1480 1010) scale(${pop(t, C.phosphate + 1)})`}>
         <rect x={-300} y={-60} width={600} height={120} rx={26} fill="#fff" stroke={INK} strokeWidth={5} />
         <Hand x={-90} y={2} size={52}>ADP + Pᵢ →</Hand><g transform="translate(180 0)"><AtpCoin r={44} /></g>
       </g>}
-      <Banner x={960} y={560} s={pop(t, C.chemi)} text="that's CHEMIOSMOSIS!" color="#E8504F" size={70} />
+      <Banner x={760} y={110} s={pop(t, C.chemi)} text="that's CHEMIOSMOSIS!" color="#E8504F" size={70} />
     </>}
     {/* ---- AP exam: cyanide, DNP */}
     {t > C.ap && t < C.brown && <>
       <Banner x={960} y={120} s={t < C.cyanide ? pop(t, C.ap) : 0} text="★ AP EXAM FAVORITE ★" color="#FFC93C" size={64} />
-      {t < C.cyanide && <HS x={960} y={250} size={56} o={appear(t, C.ap + 1.5)}>What if something interferes?</HS>}
+      {t < C.cyanide && <HS x={960} y={230} size={56} o={appear(t, C.ap + 1.5)}>What if something interferes?</HS>}
       {t > C.cyanide && t < C.dnp && <>
         <Banner x={620} y={150} s={pop(t, C.cyanide + 0.5)} text="CYANIDE blocks complex IV" color="#2F9E5B" size={54} />
-        <HS x={600} y={270} size={46} o={appear(t, C.cantreach)}>e⁻ can't reach O₂ → the chain STOPS</HS>
-        {t > C.cantreach + 2 && <g transform={`translate(1650 330) scale(${pop(t, C.cantreach + 2)})`}><AtpCoin r={50} /><Check x={0} y={0} s={1} /></g>}
+        <HS x={600} y={245} size={44} o={appear(t, C.cantreach)}>e⁻ can't reach O₂ → the chain STOPS</HS>
+        {t > C.cantreach + 2 && <g transform={`translate(1720 240) scale(${pop(t, C.cantreach + 2)})`}><AtpCoin r={50} /><Check x={0} y={0} s={1} /></g>}
         <HS x={700} y={990} size={50} color="#E0434F" o={appear(t, C.dangerous)}>☠ that's why it's so dangerous</HS>
       </>}
       {t > C.dnp && <>
-        <Banner x={700} y={140} s={pop(t, C.dnp + 0.4)} text="UNCOUPLERS (like DNP)" color="#E8504F" size={56} />
-        <HS x={700} y={250} size={44} o={appear(t, C.leaky)}>poke holes → membrane leaks H⁺</HS>
-        <HS x={700} y={320} size={44} o={appear(t, C.bypass)}>H⁺ SKIP ATP synthase!</HS>
-        <HS x={1500} y={260} size={44} o={appear(t, C.keepsrun)}>ETC keeps running...</HS>
-        <HS x={1500} y={320} size={44} o={appear(t, C.keepsrun + 2)}>...but very little ATP</HS>
-        {t > C.whereenergy && t < C.heat && <HS x={960} y={720} size={90} o={appear(t, C.whereenergy)}>?</HS>}
-        <Banner x={960} y={760} s={pop(t, C.heat)} text="energy lost as HEAT" color="#FF8A3D" size={64} />
+        <Banner x={620} y={120} s={pop(t, C.dnp + 0.4)} text="UNCOUPLERS (like DNP)" color="#E8504F" size={56} />
+        <HS x={620} y={215} size={42} o={appear(t, C.leaky)}>poke holes → membrane leaks H⁺</HS>
+        <HS x={620} y={270} size={42} o={appear(t, C.bypass)}>H⁺ SKIP ATP synthase!</HS>
+        <HS x={1200} y={215} size={42} o={appear(t, C.keepsrun)}>ETC keeps running...</HS>
+        <HS x={1200} y={270} size={42} o={appear(t, C.keepsrun + 2)}>...but very little ATP</HS>
+        {t > C.whereenergy && t < C.heat && <HS x={960} y={880} size={90} o={appear(t, C.whereenergy)}>?</HS>}
+        <Banner x={920} y={935} s={pop(t, C.heat)} text="energy lost as HEAT" color="#FF8A3D" size={60} />
       </>}
     </>}
   </g>
@@ -566,7 +572,7 @@ const ShotWorld: React.FC<{ t: number }> = ({ t }) => {
   return (
     <g>
       <g transform={`translate(960 540) scale(${s}) translate(${-cx} ${-cy})`}><World t={t} /></g>
-      <WorldOverlay t={t} />
+      <WorldOverlay t={t} z={s} />
       <Host x={1830} y={1070} s={0.4} t={t} id="hW" mood={inJam(t) ? { lid: "sad" } : {}} />
     </g>
   );
@@ -762,11 +768,12 @@ const ShotBrownFat: React.FC<{ t: number }> = ({ t }) => (
       {[...Array(10)].map((_, i) => <circle key={i} cx={-460 + ((i * 113) % 920)} cy={-260 + ((t * 40 + i * 70) % 460)} r={6} fill="#fff" opacity={0.9} />)}
       <Glow t={t} r={300} k={appear(t, C.babies + 0.8) * 0.8} />
       <g transform="translate(30 30) scale(0.82)"><Bear t={t} glow={appear(t, C.thermo)} /></g>
-      <HS x={330} y={-110} size={42} color="#B5541B" o={appear(t, C.thermo + 1)}>← brown fat</HS>
-      <HS x={0} y={-335} size={50} o={appear(t, C.babies + 2)}>hibernating animals</HS>
+      <HS x={300} y={-360} size={44} color="#B5541B" o={appear(t, C.thermo + 1)}>brown fat</HS>
+      <Arr a={[290, -330]} b={[180, -140]} k={appear(t, C.thermo + 1.2)} w={5} />
+      <Hand x={0} y={265} size={50} o={appear(t, C.babies + 2)}>hibernating animals</Hand>
     </g>
-    <InfoBox x={960} y={260} w={980} lines={["BROWN FAT: thermogenin lets H⁺ leak back → HEAT"]} s={pop(t, C.thermo + 0.6)} size={38} />
-    <Banner x={960} y={1028} s={pop(t, C.decouple + 1)} text="decoupling → THERMOREGULATION" color="#E8504F" size={56} />
+    <InfoBox x={960} y={260} w={980} lines={["BROWN FAT: thermogenin lets H⁺ leak back → HEAT"]} s={t < C.decouple + 1 ? pop(t, C.thermo + 0.6) : 0} size={38} />
+    <Banner x={960} y={250} s={pop(t, C.decouple + 1)} text="decoupling → THERMOREGULATION" color="#E8504F" size={56} />
   </g>
 );
 
@@ -784,7 +791,7 @@ const ShotChloro: React.FC<{ t: number }> = ({ t }) => (
     <Write x={960} y={100} t={t} t0={C.chloro + 0.3} size={68} id="wCh2">Chloroplasts use chemiosmosis too!</Write>
     <g transform="translate(480 430)"><Mitobean x={0} y={0} s={0.5} /><Hand x={0} y={230} size={48}>mitochondrion</Hand></g>
     <g transform={`translate(1440 430) scale(${pop(t, C.chloro + 1.5)})`}><Chloroplast /><Hand x={0} y={250} size={48}>chloroplast</Hand></g>
-    <Note x={1440} y={810} s={t < C.nadp + 1.8 ? pop(t, C.thyla + 1) : 0} w={760} lines={["ETC in the THYLAKOID membrane", "pumps H⁺ → ATP synthase → ATP"]} size={40} />
+    <Note x={1440} y={860} s={t < C.nadp + 1.8 ? pop(t, C.thyla + 1) : 0} w={760} lines={["ETC in the THYLAKOID membrane", "pumps H⁺ → ATP synthase → ATP"]} size={40} />
     <g opacity={appear(t, C.nadp + 0.5)}>
       <Hand x={960} y={640} size={46}>final electron acceptor:</Hand>
       <Note x={480} y={830} s={pop(t, C.nadp + 1.2)} w={420} lines={["O₂"]} size={70} />

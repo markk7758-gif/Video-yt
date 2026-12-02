@@ -269,8 +269,8 @@ export const ShotLake: React.FC<{ t: number; T?: DamT }> = ({ t, T = T28 }) => {
       <g transform="translate(320 1050)"><Person id="kidL" {...KID} s={0.62} face={1} t={t}
         mood={u < T.notthat - T.itwas ? { look: [0.6, -0.3], look2: [0.7, -0.3] } : { lid: "flat", look: [0.1, 0.3], look2: [0.2, 0.3] }} /></g>
       {u > T.notthat - T.itwas && u < 2.6 && <Hand x={430} y={660} size={80} o={1}>...</Hand>}
-      <Hand x={400} y={345} size={56} o={smooth((t - T.mostly - 0.2) / 0.3)}>a very calm lake</Hand>
-      <Arr a={[400, 380]} b={[470, 470]} k={smooth((t - T.mostly - 0.3) / 0.35)} />
+      <Hand x={330} y={130} size={56} o={smooth((t - T.mostly - 0.2) / 0.3)}>a very calm lake</Hand>
+      <Arr a={[380, 170]} b={[470, 480]} k={smooth((t - T.mostly - 0.3) / 0.35)} />
       <Hand x={1540} y={200} size={56} o={smooth((t - T.wall) / 0.3)}>a very large wall of concrete</Hand>
       <Arr a={[1530, 240]} b={[1400, 380]} k={smooth((t - T.wall - 0.1) / 0.35)} bend={0.15} />
     </g>
