@@ -110,9 +110,9 @@ export const Mito: React.FC<{ s?: number; armL?: number; armR?: number; mood?: M
  *  - arms = thick black strokes: the back arm hangs inside the body edge, the front arm bends (rest / hold / point /
  *    chin / wave); legs = two short straight thick lines, no feet
  *  origin = between the feet. */
-export type Pose = "sides" | "hold" | "point" | "chin" | "wave";
-export const Person: React.FC<{ s?: number; skin?: string; mood?: Mood; id: string; face?: -1 | 1; pose?: Pose; breathe?: number; t?: number; step?: number }> =
-  ({ s = 1, skin = "#BFEDEF", mood = {}, id, face = 1, pose = "sides", breathe = 0, t = 0, step = 0 }) => {
+export type Pose = "sides" | "hold" | "point" | "chin" | "wave" | "shrug";
+export const Person: React.FC<{ s?: number; skin?: string; mood?: Mood; id: string; face?: -1 | 1; pose?: Pose; breathe?: number; t?: number; step?: number; hat?: "cap" | "ranger"; hatColor?: string }> =
+  ({ s = 1, skin = "#BFEDEF", mood = {}, id, face = 1, pose = "sides", breathe = 0, t = 0, step = 0, hat, hatColor = "#E8504F" }) => {
     const f = face, lw = 6, limb = 17;
     const bx = 1 + breathe * 0.1;
     const body = `M-72 -262 C -80 -190 -116 -118 -112 -60 C -108 -14 -58 -6 0 -6 C 58 -6 108 -14 112 -60 C 116 -118 80 -190 72 -262 Z`;
@@ -123,7 +123,9 @@ export const Person: React.FC<{ s?: number; skin?: string; mood?: Mood; id: stri
       point: `M${f * 85} -185 Q${f * 140} -195 ${f * 205} -245`,
       chin: `M${f * 74} -170 Q${f * 100} -205 ${f * 60} -222 Q${f * 38} -232 ${f * 16} -226`,
       wave: `M${f * 88} -185 Q${f * 140} -220 ${f * (150 + Math.sin(t * 10) * 14)} -300`,
+      shrug: `M${f * 88} -180 Q${f * 140} -170 ${f * 165} -225`,
     };
+    const back = pose === "shrug" ? `M${-f * 88} -180 Q${-f * 140} -170 ${-f * 165} -225` : `M${-f * 62} -200 Q${-f * 84} -145 ${-f * 78} -92`;
     return (
       <g transform={`scale(${s})`}>
         <g stroke={INK} strokeWidth={limb} strokeLinecap="round" fill="none">
@@ -131,10 +133,21 @@ export const Person: React.FC<{ s?: number; skin?: string; mood?: Mood; id: stri
         </g>
         <g transform={`scale(${bx} 1)`}><path d={body} fill={skin} stroke={INK} strokeWidth={lw} strokeLinejoin="round" /></g>
         <g stroke={INK} strokeWidth={limb - 1} strokeLinecap="round" fill="none">
-          <path d={`M${-f * 62} -200 Q${-f * 84} -145 ${-f * 78} -92`} />
+          <path d={back} />
         </g>
         <circle cx={hx} cy={hy} r={hr} fill={skin} stroke={INK} strokeWidth={lw} />
         <path d={`M${hx - 80} ${hy - 94} Q${hx - 46} ${hy - 124} ${hx - 2} ${hy - 128}`} stroke={INK} strokeWidth={3.5} fill="none" strokeLinecap="round" opacity={0.55} />
+        {hat === "cap" && <g>
+          <path d={`M${hx - 128} ${hy - 50} Q${hx - 120} ${hy - 150} ${hx} ${hy - 152} Q${hx + 120} ${hy - 150} ${hx + 128} ${hy - 50} Z`} fill={hatColor} stroke={INK} strokeWidth={lw} />
+          <path d={`M${hx + f * 60} ${hy - 58} Q${hx + f * 170} ${hy - 70} ${hx + f * 205} ${hy - 40} Q${hx + f * 150} ${hy - 30} ${hx + f * 40} ${hy - 44} Z`} fill={hatColor} stroke={INK} strokeWidth={lw} />
+          <circle cx={hx} cy={hy - 152} r={9} fill={hatColor} stroke={INK} strokeWidth={4} />
+        </g>}
+        {hat === "ranger" && <g>
+          <ellipse cx={hx} cy={hy - 98} rx={190} ry={30} fill={hatColor} stroke={INK} strokeWidth={lw} />
+          <path d={`M${hx - 95} ${hy - 100} Q${hx - 90} ${hy - 200} ${hx} ${hy - 205} Q${hx + 90} ${hy - 200} ${hx + 95} ${hy - 100} Z`} fill={hatColor} stroke={INK} strokeWidth={lw} />
+          <path d={`M${hx - 92} ${hy - 118} Q${hx} ${hy - 104} ${hx + 92} ${hy - 118}`} stroke="#7A4E2D" strokeWidth={14} fill="none" />
+          <path d={`M${hx - 20} ${hy - 200} Q${hx} ${hy - 180} ${hx + 20} ${hy - 200}`} stroke={INK} strokeWidth={4} fill="none" />
+        </g>}
         <g transform={`translate(${hx + f * 24} ${hy - 8})`}><Eyes r={64} lw={6} gap={0.9} id={`${id}e`} skin={skin} shine={false} pr={0.25} lid={mood.lid} look={mood.look ?? [f * 0.3, -0.5]} look2={mood.look2} blink={mood.blink} /></g>
         <g transform={`translate(${hx + f * 22} ${hy + 84})`}>
           {mood.mouth === "talk" || mood.mouth === "shout" ? <Mouth w={30} kind={mood.mouth} open={mood.open ?? 0.6} />

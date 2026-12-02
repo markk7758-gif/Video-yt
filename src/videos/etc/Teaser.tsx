@@ -13,19 +13,19 @@ import { Complex, Electron, Eyes, H2O, INK, Mito, Mouth, O2, Person, RED } from 
 export const TEASER_FRAMES = 10 * FPS;
 
 // ---------------- shared
-const Hand: React.FC<{ x: number; y: number; size: number; color?: string; anchor?: "start" | "middle" | "end"; o?: number; children: React.ReactNode }> = ({ x, y, size, color = INK, anchor = "middle", o = 1, children }) => (
+export const Hand: React.FC<{ x: number; y: number; size: number; color?: string; anchor?: "start" | "middle" | "end"; o?: number; children: React.ReactNode }> = ({ x, y, size, color = INK, anchor = "middle", o = 1, children }) => (
   <text x={x} y={y} fontFamily="Hand" fontSize={size} fill={color} textAnchor={anchor} dominantBaseline="middle" opacity={o}>{children}</text>
 );
-const Grad: React.FC<{ id: string; c0: string; c1: string; cy?: string }> = ({ id, c0, c1, cy = "48%" }) => (
+export const Grad: React.FC<{ id: string; c0: string; c1: string; cy?: string }> = ({ id, c0, c1, cy = "48%" }) => (
   <defs><radialGradient id={id} cx="50%" cy={cy} r="72%"><stop offset="0" stopColor={c0} /><stop offset="1" stopColor={c1} /></radialGradient></defs>
 );
 /** pops a group in at t0 (scale about its own origin) */
-const Pop: React.FC<{ u: number; t0: number; x: number; y: number; children: React.ReactNode; dur?: number }> = ({ u, t0, x, y, children, dur = 0.3 }) => {
+export const Pop: React.FC<{ u: number; t0: number; x: number; y: number; children: React.ReactNode; dur?: number }> = ({ u, t0, x, y, children, dur = 0.3 }) => {
   const s = pop(u, t0, dur);
   return s <= 0.01 ? null : <g transform={`translate(${x} ${y}) scale(${s})`}>{children}</g>;
 };
 /** glossy blue info box, plain sans text */
-const InfoBox: React.FC<{ x: number; y: number; w: number; lines: string[]; s: number; size?: number }> = ({ x, y, w, lines, s, size = 30 }) => {
+export const InfoBox: React.FC<{ x: number; y: number; w: number; lines: string[]; s: number; size?: number }> = ({ x, y, w, lines, s, size = 30 }) => {
   if (s <= 0.01) return null;
   const lh = size * 1.3, h = 26 + lines.length * lh;
   return (
@@ -39,7 +39,7 @@ const InfoBox: React.FC<{ x: number; y: number; w: number; lines: string[]; s: n
   );
 };
 /** hand-drawn label arrow */
-const Arr: React.FC<{ a: [number, number]; b: [number, number]; k?: number; bend?: number; w?: number; color?: string }> = ({ a, b, k = 1, bend = 0.2, w = 4, color = INK }) => {
+export const Arr: React.FC<{ a: [number, number]; b: [number, number]; k?: number; bend?: number; w?: number; color?: string }> = ({ a, b, k = 1, bend = 0.2, w = 4, color = INK }) => {
   if (k <= 0.01) return null;
   const mx = (a[0] + b[0]) / 2 - (b[1] - a[1]) * bend, my = (a[1] + b[1]) / 2 + (b[0] - a[0]) * bend;
   const ex = lerp(lerp(a[0], mx, k), lerp(mx, b[0], k), k), ey = lerp(lerp(a[1], my, k), lerp(my, b[1], k), k);
@@ -47,8 +47,8 @@ const Arr: React.FC<{ a: [number, number]; b: [number, number]; k?: number; bend
   const hd = (d: number) => `${ex - 18 * Math.cos(an + d)} ${ey - 18 * Math.sin(an + d)}`;
   return <g stroke={color} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={`M${a[0]} ${a[1]} Q${qx} ${qy} ${ex} ${ey}`} /><path d={`M${hd(0.55)} L${ex} ${ey} L${hd(-0.55)}`} /></g>;
 };
-const bob = (t: number, k = 0) => Math.sin(t * 3.2 + k) * 5;
-const blink = (t: number, k = 0) => ((t + k) % 2.9) < 0.1;
+export const bob = (t: number, k = 0) => Math.sin(t * 3.2 + k) * 5;
+export const blink = (t: number, k = 0) => ((t + k) % 2.9) < 0.1;
 const Hplus: React.FC<{ r?: number }> = ({ r = 24 }) => (
   <g><circle r={r} fill="#7FD0FF" stroke={INK} strokeWidth={Math.max(2.5, r * 0.13)} /><path d={`M${-r * 0.45} 0 H${r * 0.45} M0 ${-r * 0.45} V${r * 0.45}`} stroke={INK} strokeWidth={r * 0.2} strokeLinecap="round" /></g>
 );
@@ -145,7 +145,7 @@ const ShotTitle: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // ---------------- B: deep breath -> O2 becomes water in the mitochondria
-const Tree: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (
+export const Tree: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M-40 0 C -30 -120 -40 -220 -20 -300 L 20 -300 C 40 -220 30 -120 45 0 Z" fill="#8A5A44" stroke={INK} strokeWidth={5} />
     <path d="M-10 -250 L -80 -330 M 10 -230 L 90 -320" stroke="#8A5A44" strokeWidth={22} strokeLinecap="round" />

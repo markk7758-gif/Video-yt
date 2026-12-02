@@ -6,6 +6,7 @@ import { BridgeShort as PigeonShort, BRIDGE_FRAMES as PIGEON_FRAMES } from "./vi
 import { EtcVideo, ETC_FRAMES } from "./videos/etc/Etc";
 import { EtcTeaser, TEASER_FRAMES } from "./videos/etc/Teaser";
 import { FaceSheet, PeopleSheet } from "./videos/etc/FaceSheet";
+import { Dam25, DAM25_FRAMES } from "./videos/etc/Dam25";
 import { BridgeShort as TruceShort, BRIDGE_FRAMES as TRUCE_FRAMES } from "./videos/truce/Bridge";
 
 export const RemotionRoot: React.FC = () => (
@@ -14,6 +15,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="CherAmi" component={PigeonShort} durationInFrames={PIGEON_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ChristmasTruce" component={TruceShort} durationInFrames={TRUCE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="GooseKing" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="DamIntro25" component={Dam25} durationInFrames={DAM25_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="PeopleSheet" component={PeopleSheet} durationInFrames={30} fps={30} width={1920} height={1080} />
   <Composition id="FaceSheet" component={FaceSheet} durationInFrames={30} fps={30} width={1920} height={1080} />
   <Composition id="EtcTeaser" component={EtcTeaser} durationInFrames={TEASER_FRAMES} fps={30} width={1920} height={1080} />
