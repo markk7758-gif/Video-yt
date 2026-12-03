@@ -1,0 +1,161 @@
+Here's a secret about AP Bio Unit 3. It looks like a pile of separate topics: enzymes, energy, photosynthesis, cellular respiration. But really, it's all one story. Every living thing needs energy. This unit is about where that energy comes from, how cells store it, and how they spend it.
+
+If you understand that story, you understand Unit 3. So let's go through it, piece by piece. At the end, there are practice questions, so stick around and test yourself.
+
+Part one: enzymes.
+
+Cells need to run thousands of chemical reactions, and they need them to happen fast. Most of those reactions would happen way too slowly on their own. That's where enzymes come in.
+
+An enzyme is a biological catalyst. A catalyst speeds up a reaction without being used up. Most enzymes are proteins, although a few are made of RNA.
+
+Here's how they speed things up. Every reaction needs a little push to get started. That push is called the activation energy. Think of it like pushing a boulder over a small hill before it can roll down the other side. An enzyme lowers that hill. It doesn't add energy. It just makes the starting push smaller, so the reaction happens faster.
+
+This shows up on the exam as a graph. You'll see energy on the y-axis, and the reaction's progress on the x-axis. There's a curve with a hump in the middle. The hump is the activation energy. With an enzyme, the hump is lower.
+
+But here's the trap: the starting point and the ending point don't change. An enzyme does not change how much energy the reaction releases or absorbs overall. It only lowers the hump.
+
+Now, how does an enzyme work? Each enzyme has a pocket called the active site. The molecule that fits into that active site is called the substrate. The active site's shape and chemistry match the substrate, which is why most enzymes are very specific.
+
+When the substrate binds, the enzyme shifts its shape a little to grip it more tightly. That's called induced fit. Then the reaction happens, the products are released, and the enzyme is ready to go again. Same enzyme, over and over.
+
+Since an enzyme's job depends on its shape, anything that changes its shape changes how well it works. And that brings us to the environment.
+
+Let's start with temperature. As temperature goes up, molecules move faster and bump into each other more often, so the reaction rate goes up. But only to a point. Each enzyme has an optimal temperature where it works best. Go too hot, and the bonds holding the enzyme's shape start to break. The active site loses its shape, and the substrate doesn't fit anymore. That's called denaturation.
+
+On a graph, this looks like a curve that rises, peaks at the optimum, then drops off sharply.
+
+And here's a common mistake. Cold temperatures slow an enzyme down, but they usually don't denature it. The molecules are just moving more slowly. Warm it back up, and the enzyme can work again.
+
+pH works in a similar way. Each enzyme has an optimal pH. Too much H plus, or too little, can disrupt the bonds that hold the enzyme's shape. For example, pepsin works in your stomach, so it does best at a very low pH, around two. Enzymes in your small intestine do best closer to a pH of eight.
+
+What about substrate concentration? Adding more substrate speeds up the reaction, because enzymes find substrates more often. But eventually, every active site is busy all the time. The enzymes are saturated. After that, adding more substrate doesn't help, and the graph levels off. If you want to go faster at that point, you need more enzyme.
+
+Next up: inhibitors. These are molecules that slow enzymes down.
+
+A competitive inhibitor looks a lot like the substrate. It binds to the active site and blocks the real substrate from getting in. It's competing for the same parking spot. The good news? If you add lots of substrate, the substrate can outcompete the inhibitor, and the reaction can get back close to its top speed.
+
+A noncompetitive inhibitor binds somewhere else on the enzyme, at a spot called an allosteric site. That changes the enzyme's shape, so the active site doesn't work as well. Since it isn't competing for the active site, adding more substrate doesn't fix the problem.
+
+Some enzymes also need helpers. Inorganic helpers, like metal ions, are called cofactors. Organic helpers, like many vitamins, are called coenzymes.
+
+Part two: cellular energy.
+
+Before we get to photosynthesis and respiration, we need two rules of physics. They're called the laws of thermodynamics.
+
+The first law says energy can't be created or destroyed. It can only change form. So cells can't make energy. They can only transform it, like turning light energy into chemical energy.
+
+The second law says every time energy is transferred, some of it is lost as heat, and the universe becomes more disordered. Scientists call that disorder entropy.
+
+So how do living things stay so organized? They need a constant input of energy. Plants get it from sunlight. You get it from food. If that input stops, the organization falls apart, and the organism dies.
+
+Reactions come in two types. Exergonic reactions release energy. Endergonic reactions need energy put in. Cells power their endergonic reactions by linking them to exergonic ones. That's called energy coupling.
+
+And the most common exergonic reaction they use is breaking down ATP. ATP, or adenosine triphosphate, has three phosphate groups. When the last phosphate is removed, energy is released, and ATP becomes A D P plus a phosphate. Cells use that energy to power things like active transport, building molecules, and muscle movement.
+
+Then cells rebuild ATP from A D P, over and over. You recycle your own body weight in ATP every single day.
+
+So where does the energy to rebuild ATP come from? That's where photosynthesis and cellular respiration come in.
+
+Part three: photosynthesis.
+
+Photosynthesis captures light energy and stores it in the chemical bonds of sugar. Here's the equation. Six carbon dioxide plus six water, plus light energy, makes one glucose plus six oxygen.
+
+In plants and algae, photosynthesis happens in chloroplasts. A chloroplast has stacks of flat sacs called thylakoids. The fluid around them is called the stroma. Photosynthesis happens in two stages, and each stage has its own location.
+
+Stage one is the light-dependent reactions, in the thylakoid membrane.
+
+Light is absorbed by pigments, mainly chlorophyll. Chlorophyll absorbs red and blue light really well, and reflects green light, which is why plants look green. The pigments are organized into two groups called photosystem two and photosystem one. And yes, photosystem two comes first. They were named in the order they were discovered.
+
+When light hits photosystem two, it energizes electrons. To replace those electrons, the plant splits water. And splitting water releases oxygen. That's where the oxygen you breathe comes from: water, not carbon dioxide. The AP exam loves that fact.
+
+The energized electrons travel down an electron transport chain. As they move, energy is used to pump H plus into the thylakoid space. Sound familiar? That builds a gradient, and the H plus flows back out through ATP synthase, making ATP. That's chemiosmosis, the same idea from cellular respiration.
+
+At the end of the chain, after a second boost from photosystem one, the electrons are picked up by an electron carrier called N A D P plus, which becomes N A D P H. So N A D P plus is the final electron acceptor in photosynthesis.
+
+So the light reactions produce three things: oxygen, which is released; and ATP and N A D P H, which get used in stage two.
+
+Stage two is the Calvin cycle, in the stroma.
+
+The Calvin cycle takes carbon dioxide from the air and builds it into sugar. Turning carbon dioxide into an organic molecule is called carbon fixation, and the enzyme that does the first step is called rubisco. It's likely the most abundant enzyme on Earth.
+
+Building sugar takes energy, so the Calvin cycle spends the ATP and N A D P H from the light reactions. It makes a three-carbon sugar, called G three P, which the plant can use to build glucose and other molecules.
+
+You might hear the Calvin cycle called the light-independent reactions. That's a little misleading. It doesn't use light directly, but it depends on the ATP and N A D P H from the light reactions. So if the lights go off, the Calvin cycle soon stops too.
+
+One evolution connection. Photosynthesis first evolved in prokaryotes, like cyanobacteria. Over billions of years, they added so much oxygen to the atmosphere that they changed the whole planet, and made aerobic respiration possible. Chloroplasts likely came from an ancient cyanobacterium that was engulfed by another cell. That's endosymbiosis.
+
+Part four: cellular respiration.
+
+Cellular respiration does the opposite of photosynthesis. It breaks down sugar and captures that energy as ATP. Here's the equation: glucose plus six oxygen makes six carbon dioxide plus six water, plus ATP. Notice it's basically the photosynthesis equation in reverse.
+
+And remember: plants do cellular respiration too! They make sugar with photosynthesis, then they break it down with respiration, just like you do. This is one of the most common misconceptions on the exam.
+
+Aerobic respiration happens in four steps.
+
+Step one is glycolysis, in the cytoplasm. Glycolysis splits one glucose into two molecules of pyruvate. It makes a net of two ATP and two N A D H. And it doesn't need oxygen.
+
+Step two is pyruvate oxidation. The pyruvate moves into the mitochondrial matrix. There, it's turned into a molecule called acetyl co A. A carbon is removed and released as carbon dioxide, and more N A D H is made.
+
+Step three is the Krebs cycle, also called the citric acid cycle, also in the matrix. Acetyl co A enters the cycle, and its carbons are released as carbon dioxide. That's where the carbon dioxide you breathe out comes from. The Krebs cycle makes a little ATP, but its main products are electron carriers: N A D H and F A D H two.
+
+So after the first three steps, the cell has only made about four ATP per glucose. Most of the energy is now stored in those electron carriers.
+
+Step four is oxidative phosphorylation, at the inner mitochondrial membrane. This includes the electron transport chain and chemiosmosis.
+
+N A D H and F A D H two drop off their electrons at the electron transport chain. As the electrons move from carrier to carrier, they release energy, which is used to pump H plus into the intermembrane space. That builds a gradient. Then the H plus flows back through ATP synthase, which makes lots of ATP.
+
+At the very end, oxygen is the final electron acceptor. It takes the electrons, picks up H plus, and forms water.
+
+Altogether, aerobic respiration makes roughly thirty to thirty two ATP per glucose, with most of it coming from oxidative phosphorylation. If you want the full story of that last step, I made a whole video on the electron transport chain and chemiosmosis. It's linked in the description.
+
+Quick tip: in prokaryotes, there are no mitochondria. Their electron transport chain is in the plasma membrane.
+
+And here's a related exam favorite. Some organisms decouple oxidative phosphorylation on purpose. In brown fat, H plus is allowed to leak back across the membrane without going through ATP synthase. That energy is released as heat instead of making ATP, which helps keep animals warm. That's an example of thermoregulation.
+
+So what happens when there's no oxygen?
+
+Without oxygen, the electron transport chain stops. That means N A D H can't drop off its electrons, and the cell runs out of N A D plus. And without N A D plus, even glycolysis can't continue.
+
+The solution is fermentation. Fermentation doesn't make any extra ATP. Its job is to recycle N A D H back into N A D plus, so glycolysis can keep going and keep making its two ATP.
+
+There are two main types. In lactic acid fermentation, pyruvate becomes lactate. This happens in some bacteria, and in your muscle cells when they're short on oxygen. In alcohol fermentation, pyruvate becomes ethanol and carbon dioxide. This happens in yeast, and it's why bread rises.
+
+Two ATP is a lot less than thirty, but it's better than nothing.
+
+Part five: variation and fitness.
+
+The last idea in this unit connects energy to evolution. Variation in molecules can help organisms survive in different environments.
+
+For example, plants have several kinds of pigments, like chlorophyll a, chlorophyll b, and carotenoids. Each pigment absorbs slightly different wavelengths of light. Having a variety lets a plant capture more of the light spectrum, and helps protect it from too much light.
+
+Another example: some organisms can switch between aerobic respiration and fermentation. Organisms that can do both can survive whether oxygen is around or not.
+
+So more variety in molecules and pathways usually means more ways to survive when the environment changes. And that's fitness.
+
+Let's put it all together.
+
+Photosynthesis takes light energy, carbon dioxide, and water, and makes sugar and oxygen. Cellular respiration takes sugar and oxygen, and makes carbon dioxide, water, and ATP. The products of one are the starting materials of the other. Energy flows in as sunlight, gets stored in sugar, gets transferred to ATP, and is eventually lost as heat. Meanwhile, matter, like carbon and oxygen, keeps cycling around. And every single step is run by enzymes.
+
+Energy flows. Matter cycles. Enzymes make it happen. That's Unit 3.
+
+Now pause the video and try these practice questions.
+
+Question one: An enzyme is working at its fastest possible rate. A competitive inhibitor is added, and the reaction slows down. What could you do to bring the reaction rate back up?
+
+Question two: A plant is given water containing a special, traceable type of oxygen atom. Where will that oxygen show up first: in the sugar, or in the oxygen gas the plant releases?
+
+Question three: Fermentation doesn't make any ATP of its own. So why do cells bother doing it?
+
+Question four: A scientist heats an enzyme far above its optimal temperature, then cools it back down. Its activity stays very low. Explain why.
+
+Answer one: Add more substrate. Competitive inhibitors compete for the active site, so lots of substrate can outcompete the inhibitor.
+
+Answer two: In the oxygen gas. In photosynthesis, water is split in the light reactions, and its oxygen is released as oxygen gas.
+
+Answer three: Fermentation regenerates N A D plus. Without N A D plus, glycolysis would stop, and the cell couldn't make even its two ATP.
+
+Answer four: The high temperature denatured the enzyme. The bonds holding its shape broke, so the active site no longer fits the substrate. Cooling it down doesn't automatically restore that shape.
+
+If you got all four, you're in great shape for Unit 3. If not, go back to that part of the video. The chapters are in the description.
+
+Good luck studying, and keep asking why!
