@@ -5,6 +5,7 @@ import json, math, os
 import numpy as np
 import etc_sound as E
 from dsp import ns
+from denoise import denoise
 
 ROOT = E.ROOT
 END = json.load(open(os.path.join(ROOT, "src/videos/u3/cues.json")))[-1]["e"]
@@ -13,12 +14,14 @@ E.OUT = os.path.join(ROOT, "public/u3/mix.m4a")
 
 
 def voice():
-    x = E._pcm(os.path.join(ROOT, "videos/ap_bio_unit3/unit3_voiceover_M.mp3"))
+    x = denoise(E._pcm(os.path.join(ROOT, "videos/ap_bio_unit3/unit3_voiceover_M.mp3")))  # hum/hiss floor of the cloned voice
     v = np.zeros(ns(E.DUR))
     v[: min(len(v), len(x))] = x[: len(v)]
     return np.stack([v, v])
 
 
 E.voice = voice
+_duck = E.duck_gain
+E.duck_gain = lambda v: _duck(v, hold=0.7)  # the denoised voice has real gaps: don't pump the bed between words
 if __name__ == "__main__":
     E.main()
