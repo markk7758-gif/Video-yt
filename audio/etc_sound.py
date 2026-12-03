@@ -69,15 +69,12 @@ def music():
     return np.stack([lp(m[0], 9000), lp(m[1], 9000)])
 
 
-def duck_gain(v, depth_db=-8.0, hold=0.0):
-    """smoothed sidechain from the voice: music dips while she speaks (stays down through gaps shorter than `hold` s)"""
+def duck_gain(v, depth_db=-8.0):
+    """smoothed sidechain from the voice: music dips while she speaks"""
     hop = ns(0.02)
     n = v.shape[1] // hop
     rms = np.sqrt((v[0, : n * hop].reshape(n, hop) ** 2).mean(1))
     on = (20 * np.log10(rms + 1e-9) > -45).astype(float)
-    if hold:
-        from scipy.ndimage import maximum_filter1d
-        on = maximum_filter1d(on, int(hold / 0.02) + 1, origin=-(int(hold / 0.02) // 2))  # extend each "on" forward
     g = np.ones(n)
     for i in range(n):  # attack 60 ms, release 450 ms
         tgt = 1 - on[i]
