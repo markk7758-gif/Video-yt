@@ -10,8 +10,8 @@ from dsp import SR, hp
 N, HOP = 2048, 512
 
 
-def denoise(x, reduce_db=30.0, over=2.5, gap_db=-12.0):
-    x = hp(x, 70, order=4)                                   # rumble below the voice
+def denoise(x, reduce_db=30.0, over=4.0, gap_db=-12.0, low_cut=120):
+    x = hp(hp(x, low_cut, order=4), low_cut, order=4)         # wind-like rumble; the M voice's pitch is ~150-260 Hz
     _, _, Z = stft(x, SR, nperseg=N, noverlap=N - HOP)
     mag = np.abs(Z)
     win = int(12.0 * SR / HOP)

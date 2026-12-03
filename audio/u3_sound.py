@@ -21,6 +21,7 @@ def voice():
 
 
 E.voice = voice
+E.I.brush = lambda *a, **k: np.zeros(ns(0.35))  # no brush hits: the noise bursts read as wind under a long voiceover
 _duck = E.duck_gain
 E.duck_gain = lambda v: _duck(v, hold=0.7)  # the denoised voice has real gaps: don't pump the bed between words
 if __name__ == "__main__":
