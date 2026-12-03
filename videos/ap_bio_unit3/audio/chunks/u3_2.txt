@@ -1,0 +1,27 @@
+Photosynthesis captures light energy and stores it in the chemical bonds of sugar. Here's the equation. Six carbon dioxide plus six water, plus light energy, makes one glucose plus six oxygen.
+
+In plants and algae, photosynthesis happens in chloroplasts. A chloroplast has stacks of flat sacs called thylakoids. The fluid around them is called the stroma. Photosynthesis happens in two stages, and each stage has its own location.
+
+Stage one is the light-dependent reactions, in the thylakoid membrane.
+
+Light is absorbed by pigments, mainly chlorophyll. Chlorophyll absorbs red and blue light really well, and reflects green light, which is why plants look green. The pigments are organized into two groups called photosystem two and photosystem one. And yes, photosystem two comes first. They were named in the order they were discovered.
+
+When light hits photosystem two, it energizes electrons. To replace those electrons, the plant splits water. And splitting water releases oxygen. That's where the oxygen you breathe comes from: water, not carbon dioxide. The AP exam loves that fact.
+
+The energized electrons travel down an electron transport chain. As they move, energy is used to pump H plus into the thylakoid space. Sound familiar? That builds a gradient, and the H plus flows back out through ATP synthase, making ATP. That's chemiosmosis, the same idea from cellular respiration.
+
+At the end of the chain, after a second boost from photosystem one, the electrons are picked up by an electron carrier called N A D P plus, which becomes N A D P H. So N A D P plus is the final electron acceptor in photosynthesis.
+
+So the light reactions produce three things: oxygen, which is released; and ATP and N A D P H, which get used in stage two.
+
+Stage two is the Calvin cycle, in the stroma.
+
+The Calvin cycle takes carbon dioxide from the air and builds it into sugar. Turning carbon dioxide into an organic molecule is called carbon fixation, and the enzyme that does the first step is called rubisco. It's likely the most abundant enzyme on Earth.
+
+Building sugar takes energy, so the Calvin cycle spends the ATP and N A D P H from the light reactions. It makes a three-carbon sugar, called G three P, which the plant can use to build glucose and other molecules.
+
+You might hear the Calvin cycle called the light-independent reactions. That's a little misleading. It doesn't use light directly, but it depends on the ATP and N A D P H from the light reactions. So if the lights go off, the Calvin cycle soon stops too.
+
+One evolution connection. Photosynthesis first evolved in prokaryotes, like cyanobacteria. Over billions of years, they added so much oxygen to the atmosphere that they changed the whole planet, and made aerobic respiration possible. Chloroplasts likely came from an ancient cyanobacterium that was engulfed by another cell. That's endosymbiosis.
+
+Part four: cellular respiration.

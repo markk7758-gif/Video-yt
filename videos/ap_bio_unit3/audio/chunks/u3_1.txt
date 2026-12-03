@@ -1,0 +1,31 @@
+P H works in a similar way. Each enzyme has an optimal P H. Too much H plus, or too little, can disrupt the bonds that hold the enzyme's shape. For example, pepsin works in your stomach, so it does best at a very low P H, around two. Enzymes in your small intestine do best closer to a P H of eight.
+
+What about substrate concentration? Adding more substrate speeds up the reaction, because enzymes find substrates more often. But eventually, every active site is busy all the time. The enzymes are saturated. After that, adding more substrate doesn't help, and the graph levels off. If you want to go faster at that point, you need more enzyme.
+
+Next up: inhibitors. These are molecules that slow enzymes down.
+
+A competitive inhibitor looks a lot like the substrate. It binds to the active site and blocks the real substrate from getting in. It's competing for the same parking spot. The good news? If you add lots of substrate, the substrate can outcompete the inhibitor, and the reaction can get back close to its top speed.
+
+A noncompetitive inhibitor binds somewhere else on the enzyme, at a spot called an allosteric site. That changes the enzyme's shape, so the active site doesn't work as well. Since it isn't competing for the active site, adding more substrate doesn't fix the problem.
+
+Some enzymes also need helpers. Inorganic helpers, like metal ions, are called cofactors. Organic helpers, like many vitamins, are called coenzymes.
+
+Part two: cellular energy.
+
+Before we get to photosynthesis and respiration, we need two rules of physics. They're called the laws of thermodynamics.
+
+The first law says energy can't be created or destroyed. It can only change form. So cells can't make energy. They can only transform it, like turning light energy into chemical energy.
+
+The second law says every time energy is transferred, some of it is lost as heat, and the universe becomes more disordered. Scientists call that disorder entropy.
+
+So how do living things stay so organized? They need a constant input of energy. Plants get it from sunlight. You get it from food. If that input stops, the organization falls apart, and the organism dies.
+
+Reactions come in two types. Exergonic reactions release energy. Endergonic reactions need energy put in. Cells power their endergonic reactions by linking them to exergonic ones. That's called energy coupling.
+
+And the most common exergonic reaction they use is breaking down ATP. ATP, or adenosine triphosphate, has three phosphate groups. When the last phosphate is removed, energy is released, and ATP becomes A D P plus a phosphate. Cells use that energy to power things like active transport, building molecules, and muscle movement.
+
+Then cells rebuild ATP from A D P, over and over. You recycle your own body weight in ATP every single day.
+
+So where does the energy to rebuild ATP come from? That's where photosynthesis and cellular respiration come in.
+
+Part three: photosynthesis.

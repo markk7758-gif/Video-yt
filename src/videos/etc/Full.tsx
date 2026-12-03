@@ -26,12 +26,12 @@ const DamOpen: React.FC<{ t: number }> = ({ t }) =>
 
 // ---------------------------------------------------------------- small props
 const BOKEH = [...Array(16)].map((_, i) => [(i * 379 + 90) % 1920, (i * 227 + 60) % 1080, 22 + (i % 5) * 16] as const);
-const BG: React.FC<{ id: string; c0?: string; c1?: string }> = ({ id, c0 = "#C9EEFF", c1 = "#3D8FD9" }) => (
+export const BG: React.FC<{ id: string; c0?: string; c1?: string }> = ({ id, c0 = "#C9EEFF", c1 = "#3D8FD9" }) => (
   <><Grad id={id} c0={c0} c1={c1} /><rect width={W} height={H} fill={`url(#${id})`} />
     {BOKEH.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#fff" opacity={0.07 + (i % 3) * 0.03} />)}</>
 );
 /** green chalkboard with a brown frame (the reference's most common backdrop); faint chalk smudges */
-const Cream: React.FC<{ id: string }> = () => (
+export const Cream: React.FC<{ id: string }> = () => (
   <g>
     <rect width={W} height={H} fill="#617A57" />
     {[[420, 300, 360, 90, -8], [1380, 760, 420, 110, 6], [1500, 230, 260, 70, -4], [520, 860, 300, 80, 10]].map(([x, y, rx, ry, r], i) =>
@@ -40,7 +40,7 @@ const Cream: React.FC<{ id: string }> = () => (
   </g>
 );
 /** box truck carrying electrons (the delivery-truck gag) */
-const Truck: React.FC<{ label: string; color: string; load: number; t: number; drive?: number; flip?: boolean }> = ({ label, color, load, t, drive = 0, flip }) => (
+export const Truck: React.FC<{ label: string; color: string; load: number; t: number; drive?: number; flip?: boolean }> = ({ label, color, load, t, drive = 0, flip }) => (
   <g transform={flip ? "scale(-1 1)" : undefined}>
     {[...Array(load)].map((_, i) => <g key={i} transform={`translate(${-150 + i * 62} ${-112 + Math.sin(t * 6 + i) * 5})`}><Electron r={26} /></g>)}
     <rect x={-190} y={-90} width={270} height={150} rx={14} fill={color} stroke={INK} strokeWidth={6} />
@@ -50,10 +50,10 @@ const Truck: React.FC<{ label: string; color: string; load: number; t: number; d
     {[-120, 130].map((wx) => <g key={wx} transform={`translate(${wx} 68) rotate(${drive * 400})`}><circle r={34} fill="#333" stroke={INK} strokeWidth={5} /><circle r={12} fill="#CCC" /><path d="M0 -22 V22 M-22 0 H22" stroke="#777" strokeWidth={4} /></g>)}
   </g>
 );
-const Check: React.FC<{ x: number; y: number; s: number; ok?: boolean }> = ({ x, y, s, ok }) =>
+export const Check: React.FC<{ x: number; y: number; s: number; ok?: boolean }> = ({ x, y, s, ok }) =>
   s <= 0.01 ? null : <g transform={`translate(${x} ${y}) scale(${s})`} stroke={ok ? "#2FA84F" : "#E0434F"} strokeWidth={16} strokeLinecap="round" fill="none">
     {ok ? <path d="M-40 0 L-10 30 L45 -35" /> : <path d="M-38 -38 L38 38 M38 -38 L-38 38" />}</g>;
-const Banner: React.FC<{ x: number; y: number; s: number; text: string; color?: string; size?: number }> = ({ x, y, s, text, color = "#E8504F", size = 54 }) => {
+export const Banner: React.FC<{ x: number; y: number; s: number; text: string; color?: string; size?: number }> = ({ x, y, s, text, color = "#E8504F", size = 54 }) => {
   if (s <= 0.01) return null;
   const w = text.length * size * 0.52 + 90;
   return <g transform={`translate(${x} ${y}) scale(${s}) rotate(-2)`}>
@@ -62,7 +62,7 @@ const Banner: React.FC<{ x: number; y: number; s: number; text: string; color?: 
 };
 /** big text that writes on left to right */
 /** scene title: cuts in whole, in the bolder comic hand (Gochi Hand) */
-const Write: React.FC<{ x: number; y: number; t: number; t0: number; dur?: number; size: number; children: string; color?: string; id: string }> = ({ x, y, t, t0, size, children, color = INK }) =>
+export const Write: React.FC<{ x: number; y: number; t: number; t0: number; dur?: number; size: number; children: string; color?: string; id: string }> = ({ x, y, t, t0, size, children, color = INK }) =>
   t < t0 ? null : <text x={x} y={y} fontFamily="Title" fontSize={size * 1.05} fill={color} textAnchor="middle" dominantBaseline="middle">{children}</text>;
 const Host: React.FC<{ x: number; y: number; s: number; t: number; mood?: object; armR?: number; armL?: number; id: string }> = ({ x, y, s, t, mood, armR = 0.3, armL = 0, id }) => (
   <g transform={`translate(${x} ${y + bob(t)})`}><Mito s={s} id={id} armR={armR} armL={armL} mood={mitoMood(t, mood)} /></g>
@@ -101,14 +101,14 @@ const ShotTurbine: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // ---------------------------------------------------------------- 39.3 - 53.7: tiny dams in your cells
-const Mitobean: React.FC<{ x: number; y: number; s: number; r?: number }> = ({ x, y, s, r = 0 }) => (
+export const Mitobean: React.FC<{ x: number; y: number; s: number; r?: number }> = ({ x, y, s, r = 0 }) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
     <ellipse rx={640} ry={330} fill="#FFD9B0" stroke={INK} strokeWidth={22} />
     <path d={INNER} fill="#BFEFD6" stroke={INK} strokeWidth={20} />
   </g>
 );
 /** a strip of inner membrane with H+ held back on top and ATP synthase as the "turbine" (used in callouts) */
-const DamStrip: React.FC<{ t: number; t0: number; hk: number; ak: number }> = ({ t, t0, hk, ak }) => (
+export const DamStrip: React.FC<{ t: number; t0: number; hk: number; ak: number }> = ({ t, t0, hk, ak }) => (
   <g>
     <rect x={-420} y={-420} width={840} height={420} fill="#FFD9B0" />
     <rect x={-420} y={0} width={840} height={420} fill="#BFEFD6" />
@@ -158,7 +158,7 @@ const ShotCells: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // ---------------------------------------------------------------- 62.9 - 117.2: quick recap
-const AtpMolecule: React.FC<{ t: number; s: number; label: number }> = ({ t, s, label }) => (
+export const AtpMolecule: React.FC<{ t: number; s: number; label: number }> = ({ t, s, label }) => (
   <g transform={`scale(${s})`}>
     <path d="M-330 -70 H-190 V70 H-330 Z" fill="#B9A3F0" stroke={INK} strokeWidth={6} />
     <path d="M-180 0 L-120 -60 L-50 -30 L-60 50 L-140 60 Z" fill="#FFE07A" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
@@ -467,7 +467,7 @@ const World: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /** handwriting with a light outline, for labels over the busy H+ crowd */
-const HS: React.FC<React.ComponentProps<typeof Hand>> = (p) => <g stroke="#FFF8EC" strokeWidth={p.size * 0.22} strokeLinejoin="round" style={{ paintOrder: "stroke" }}><Hand {...p} /></g>;
+export const HS: React.FC<React.ComponentProps<typeof Hand>> = (p) => <g stroke="#FFF8EC" strokeWidth={p.size * 0.22} strokeLinejoin="round" style={{ paintOrder: "stroke" }}><Hand {...p} /></g>;
 /** screen-space labels over the membrane world */
 const WorldOverlay: React.FC<{ t: number; z: number }> = ({ t, z }) => (
   <g>
@@ -640,7 +640,7 @@ const ShotDamBack: React.FC<{ t: number }> = ({ t }) => {
 
 // ---------------------------------------------------------------- part 2 standalone shots
 /** white note card with a numbered yellow badge */
-const Note: React.FC<{ x: number; y: number; s: number; n?: number; w?: number; lines: string[]; size?: number; children?: React.ReactNode; r?: number }> = ({ x, y, s, n, w = 760, lines, size = 42, children, r = 0 }) => {
+export const Note: React.FC<{ x: number; y: number; s: number; n?: number; w?: number; lines: string[]; size?: number; children?: React.ReactNode; r?: number }> = ({ x, y, s, n, w = 760, lines, size = 42, children, r = 0 }) => {
   if (s <= 0.01) return null;
   const h = 60 + lines.length * size * 1.25;
   return <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
@@ -690,7 +690,7 @@ const ShotOxPhos: React.FC<{ t: number }> = ({ t }) => {
 
 /** Barnaby: a hibernating bear curled up asleep, striped nightcap with a bobbing pom-pom; host construction
  *  (union outline in a darker shade of the fur, soft radial shading, lighter muzzle/belly), slow sleep-breathing */
-const Bear: React.FC<{ t: number; glow: number }> = ({ t, glow }) => {
+export const Bear: React.FC<{ t: number; glow: number }> = ({ t, glow }) => {
   const fur = "#9A6342", line = "#5B3A26", light = "#D9B48F";
   const br = 1 + 0.03 * Math.sin(t * 1.6); // sleep breathing
   const parts = (p: object, k: string) => [
@@ -731,7 +731,7 @@ const Bear: React.FC<{ t: number; glow: number }> = ({ t, glow }) => {
   );
 };
 /** swaddled newborn with a knit hat, asleep (people construction: pale head, black outline) */
-const Baby: React.FC<{ t: number }> = ({ t }) => {
+export const Baby: React.FC<{ t: number }> = ({ t }) => {
   const br = Math.sin(t * 2.2) * 3;
   return (
     <g>
@@ -749,7 +749,7 @@ const Baby: React.FC<{ t: number }> = ({ t }) => {
     </g>
   );
 };
-const Glow: React.FC<{ t: number; r: number; k: number }> = ({ t, r, k }) => (
+export const Glow: React.FC<{ t: number; r: number; k: number }> = ({ t, r, k }) => (
   <g opacity={k}>
     <defs><radialGradient id={`glow${r}`}><stop offset="0" stopColor="#FFB347" stopOpacity="0.55" /><stop offset="1" stopColor="#FFB347" stopOpacity="0" /></radialGradient></defs>
     <circle r={r * (1 + 0.04 * Math.sin(t * 4))} fill={`url(#glow${r})`} />
@@ -782,7 +782,7 @@ const ShotBrownFat: React.FC<{ t: number }> = ({ t }) => (
   </g>
 );
 
-const Chloroplast: React.FC = () => (
+export const Chloroplast: React.FC = () => (
   <g>
     <ellipse rx={330} ry={190} fill="#9BE06A" stroke="#3F8F2A" strokeWidth={14} />
     <ellipse rx={330} ry={190} fill="none" stroke={INK} strokeWidth={4} />

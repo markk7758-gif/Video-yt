@@ -1,0 +1,27 @@
+Here's a secret about AP Bio Unit 3. It looks like a pile of separate topics: enzymes, energy, photosynthesis, cellular respiration. But really, it's all one story. Every living thing needs energy. This unit is about where that energy comes from, how cells store it, and how they spend it.
+
+If you understand that story, you understand Unit 3. So let's go through it, piece by piece. At the end, there are practice questions, so stick around and test yourself.
+
+Part one: enzymes.
+
+Cells need to run thousands of chemical reactions, and they need them to happen fast. Most of those reactions would happen way too slowly on their own. That's where enzymes come in.
+
+An enzyme is a biological catalyst. A catalyst speeds up a reaction without being used up. Most enzymes are proteins, although a few are made of RNA.
+
+Here's how they speed things up. Every reaction needs a little push to get started. That push is called the activation energy. Think of it like pushing a boulder over a small hill before it can roll down the other side. An enzyme lowers that hill. It doesn't add energy. It just makes the starting push smaller, so the reaction happens faster.
+
+This shows up on the exam as a graph. You'll see energy on the y-axis, and the reaction's progress on the x-axis. There's a curve with a hump in the middle. The hump is the activation energy. With an enzyme, the hump is lower.
+
+But here's the trap: the starting point and the ending point don't change. An enzyme does not change how much energy the reaction releases or absorbs overall. It only lowers the hump.
+
+Now, how does an enzyme work? Each enzyme has a pocket called the active site. The molecule that fits into that active site is called the substrate. The active site's shape and chemistry match the substrate, which is why most enzymes are very specific.
+
+When the substrate binds, the enzyme shifts its shape a little to grip it more tightly. That's called induced fit. Then the reaction happens, the products are released, and the enzyme is ready to go again. Same enzyme, over and over.
+
+Since an enzyme's job depends on its shape, anything that changes its shape changes how well it works. And that brings us to the environment.
+
+Let's start with temperature. As temperature goes up, molecules move faster and bump into each other more often, so the reaction rate goes up. But only to a point. Each enzyme has an optimal temperature where it works best. Go too hot, and the bonds holding the enzyme's shape start to break. The active site loses its shape, and the substrate doesn't fit anymore. That's called denaturation.
+
+On a graph, this looks like a curve that rises, peaks at the optimum, then drops off sharply.
+
+And here's a common mistake. Cold temperatures slow an enzyme down, but they usually don't denature it. The molecules are just moving more slowly. Warm it back up, and the enzyme can work again.

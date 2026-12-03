@@ -11,6 +11,7 @@ import { EtcFull, FULL_FRAMES } from "./videos/etc/Full";
 import { ChannelIcon } from "./videos/etc/ChannelIcon";
 import { ChannelBanner } from "./videos/etc/ChannelBanner";
 import { Thumbnail } from "./videos/etc/Thumbnail";
+import { Unit3, U3_FRAMES } from "./videos/u3/Unit3";
 import { BridgeShort as TruceShort, BRIDGE_FRAMES as TRUCE_FRAMES } from "./videos/truce/Bridge";
 
 export const RemotionRoot: React.FC = () => (
@@ -23,6 +24,8 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="EtcThumbnail" component={Thumbnail} durationInFrames={1} fps={30} width={2560} height={1440} />
   <Composition id="ChannelBanner" component={ChannelBanner} durationInFrames={1} fps={30} width={2560} height={1440} />
   <Composition id="ChannelIcon" component={ChannelIcon} durationInFrames={1} fps={30} width={800} height={800} />
+  <Composition id="U3Full" component={Unit3} durationInFrames={U3_FRAMES} fps={30} width={1920} height={1080} />
+  <Composition id="U3Drawings" component={Unit3} defaultProps={{ drawings: true }} durationInFrames={Math.ceil(U3_FRAMES / 4)} fps={7.5} width={1920} height={1080} />
   <Composition id="EtcFullDrawings" component={EtcFull} defaultProps={{ drawings: true }} durationInFrames={Math.ceil(FULL_FRAMES / 4)} fps={7.5} width={1920} height={1080} />
   <Composition id="DamIntro" component={Dam25} durationInFrames={DAM_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="PeopleSheet" component={PeopleSheet} durationInFrames={30} fps={30} width={1920} height={1080} />

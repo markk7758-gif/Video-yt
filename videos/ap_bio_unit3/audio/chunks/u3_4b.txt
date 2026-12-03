@@ -1,0 +1,43 @@
+The solution is fermentation. Fermentation doesn't make any extra ATP. Its job is to recycle N A D H back into N A D plus, so glycolysis can keep going and keep making its two ATP.
+
+There are two main types. In lactic acid fermentation, pyruvate becomes lactate. This happens in some bacteria, and in your muscle cells when they're short on oxygen. In alcohol fermentation, pyruvate becomes ethanol and carbon dioxide. This happens in yeast, and it's why bread rises.
+
+Two ATP is a lot less than thirty, but it's better than nothing.
+
+Part five: variation and fitness.
+
+The last idea in this unit connects energy to evolution. Variation in molecules can help organisms survive in different environments.
+
+For example, plants have several kinds of pigments, like chlorophyll a, chlorophyll b, and carotenoids. Each pigment absorbs slightly different wavelengths of light. Having a variety lets a plant capture more of the light spectrum, and helps protect it from too much light.
+
+Another example: some organisms can switch between aerobic respiration and fermentation. Organisms that can do both can survive whether oxygen is around or not.
+
+So more variety in molecules and pathways usually means more ways to survive when the environment changes. And that's fitness.
+
+Let's put it all together.
+
+Photosynthesis takes light energy, carbon dioxide, and water, and makes sugar and oxygen. Cellular respiration takes sugar and oxygen, and makes carbon dioxide, water, and ATP. The products of one are the starting materials of the other. Energy flows in as sunlight, gets stored in sugar, gets transferred to ATP, and is eventually lost as heat. Meanwhile, matter, like carbon and oxygen, keeps cycling around. And every single step is run by enzymes.
+
+Energy flows. Matter cycles. Enzymes make it happen. That's Unit 3.
+
+Now pause the video and try these practice questions.
+
+Question one: An enzyme is working at its fastest possible rate. A competitive inhibitor is added, and the reaction slows down. What could you do to bring the reaction rate back up?
+
+Question two: A plant is given water containing a special, traceable type of oxygen atom. Where will that oxygen show up first: in the sugar, or in the oxygen gas the plant releases?
+
+Question three: Fermentation doesn't make any ATP of its own. So why do cells bother doing it?
+
+Question four: A scientist heats an enzyme far above its optimal temperature, then cools it back down. Its activity stays very low. Explain why.
+
+Answer one: Add more substrate. Competitive inhibitors compete for the active site, so lots of substrate can outcompete the inhibitor.
+
+Answer two: In the oxygen gas. In photosynthesis, water is split in the light reactions, and its oxygen is released as oxygen gas.
+
+Answer three: Fermentation regenerates N A D plus. Without N A D plus, glycolysis would stop, and the cell couldn't make even its two ATP.
+
+Answer four: The high temperature denatured the enzyme. The bonds holding its shape broke, so the active site no longer fits the substrate. Cooling it down doesn't automatically restore that shape.
+
+If you got all four, you're in great shape for Unit 3. If not, go back to that part of the video. The chapters are in the description.
+
+Good luck studying, and keep asking why!

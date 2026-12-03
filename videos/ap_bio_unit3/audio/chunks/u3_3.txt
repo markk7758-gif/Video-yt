@@ -1,0 +1,29 @@
+Cellular respiration does the opposite of photosynthesis. It breaks down sugar and captures that energy as ATP. Here's the equation: glucose plus six oxygen makes six carbon dioxide plus six water, plus ATP. Notice it's basically the photosynthesis equation in reverse.
+
+And remember: plants do cellular respiration too! They make sugar with photosynthesis, then they break it down with respiration, just like you do. This is one of the most common misconceptions on the exam.
+
+Aerobic respiration happens in four steps.
+
+Step one is glycolysis, in the cytoplasm. Glycolysis splits one glucose into two molecules of pyruvate. It makes a net of two ATP and two N A D H. And it doesn't need oxygen.
+
+Step two is pyruvate oxidation. The pyruvate moves into the mitochondrial matrix. There, it's turned into a molecule called acetyl co A. A carbon is removed and released as carbon dioxide, and more N A D H is made.
+
+Step three is the Krebs cycle, also called the citric acid cycle, also in the matrix. Acetyl co A enters the cycle, and its carbons are released as carbon dioxide. That's where the carbon dioxide you breathe out comes from. The Krebs cycle makes a little ATP, but its main products are electron carriers: N A D H and F A D H two.
+
+So after the first three steps, the cell has only made about four ATP per glucose. Most of the energy is now stored in those electron carriers.
+
+Step four is oxidative phosphorylation, at the inner mitochondrial membrane. This includes the electron transport chain and chemiosmosis.
+
+N A D H and F A D H two drop off their electrons at the electron transport chain. As the electrons move from carrier to carrier, they release energy, which is used to pump H plus into the intermembrane space. That builds a gradient. Then the H plus flows back through ATP synthase, which makes lots of ATP.
+
+At the very end, oxygen is the final electron acceptor. It takes the electrons, picks up H plus, and forms water.
+
+Altogether, aerobic respiration makes roughly thirty to thirty two ATP per glucose, with most of it coming from oxidative phosphorylation. If you want the full story of that last step, I made a whole video on the electron transport chain and chemiosmosis. It's linked in the description.
+
+Quick tip: in prokaryotes, there are no mitochondria. Their electron transport chain is in the plasma membrane.
+
+And here's a related exam favorite. Some organisms decouple oxidative phosphorylation on purpose. In brown fat, H plus is allowed to leak back across the membrane without going through ATP synthase. That energy is released as heat instead of making ATP, which helps keep animals warm. That's an example of thermoregulation.
+
+So what happens when there's no oxygen?
+
+Without oxygen, the electron transport chain stops. That means N A D H can't drop off its electrons, and the cell runs out of N A D plus. And without N A D plus, even glycolysis can't continue.

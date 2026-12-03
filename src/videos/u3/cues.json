@@ -1,0 +1,1222 @@
+[
+{
+"s": 0.13,
+"e": 2.34,
+"text": "Here's a secret about AP Bio Unit 3."
+},
+{
+"s": 3.07,
+"e": 8.67,
+"text": "It looks like a pile of separate topics: enzymes, energy, photosynthesis, cellular respiration."
+},
+{
+"s": 9.31,
+"e": 11.05,
+"text": "But really, it's all one story."
+},
+{
+"s": 11.47,
+"e": 13.15,
+"text": "Every living thing needs energy."
+},
+{
+"s": 13.57,
+"e": 17.92,
+"text": "This unit is about where that energy comes from, how cells store it, and how they spend it."
+},
+{
+"s": 18.07,
+"e": 20.61,
+"text": "If you understand that story, you understand Unit 3."
+},
+{
+"s": 20.92,
+"e": 22.71,
+"text": "So let's go through it, piece by piece."
+},
+{
+"s": 23.22,
+"e": 27.21,
+"text": "At the end, there are practice questions, so stick around and test yourself."
+},
+{
+"s": 27.37,
+"e": 28.69,
+"text": "Part one: enzymes."
+},
+{
+"s": 28.82,
+"e": 33.41,
+"text": "Cells need to run thousands of chemical reactions, and they need them to happen fast."
+},
+{
+"s": 33.79,
+"e": 36.8,
+"text": "Most of those reactions would happen way too slowly on their own."
+},
+{
+"s": 37.24,
+"e": 38.47,
+"text": "That's where enzymes come in."
+},
+{
+"s": 38.68,
+"e": 40.55,
+"text": "An enzyme is a biological catalyst."
+},
+{
+"s": 41.05,
+"e": 43.65,
+"text": "A catalyst speeds up a reaction without being used up."
+},
+{
+"s": 44.27,
+"e": 47.63,
+"text": "Most enzymes are proteins, although a few are made of RNA."
+},
+{
+"s": 47.98,
+"e": 49.1,
+"text": "Here's how they speed things up."
+},
+{
+"s": 49.41,
+"e": 51.58,
+"text": "Every reaction needs a little push to get started."
+},
+{
+"s": 51.98,
+"e": 53.94,
+"text": "That push is called the activation energy."
+},
+{
+"s": 54.38,
+"e": 58.75,
+"text": "Think of it like pushing a boulder over a small hill before it can roll down the other side."
+},
+{
+"s": 59.56,
+"e": 61.06,
+"text": "An enzyme lowers that hill."
+},
+{
+"s": 61.53,
+"e": 62.54,
+"text": "It doesn't add energy."
+},
+{
+"s": 63.06,
+"e": 66.86,
+"text": "It just makes the starting push smaller, so the reaction happens faster."
+},
+{
+"s": 67.74,
+"e": 69.46,
+"text": "This shows up on the exam as a graph."
+},
+{
+"s": 70.11,
+"e": 74.26,
+"text": "You'll see energy on the y-axis, and the reaction's progress on the x-axis."
+},
+{
+"s": 75.31,
+"e": 76.85,
+"text": "There's a curve with a hump in the middle."
+},
+{
+"s": 77.38,
+"e": 79.03,
+"text": "The hump is the activation energy."
+},
+{
+"s": 79.62,
+"e": 81.35,
+"text": "With an enzyme, the hump is lower."
+},
+{
+"s": 82.1,
+"e": 85.59,
+"text": "But here's the trap: the starting point and the ending point don't change."
+},
+{
+"s": 86.67,
+"e": 91.02,
+"text": "An enzyme does not change how much energy the reaction releases or absorbs overall."
+},
+{
+"s": 91.8,
+"e": 92.9,
+"text": "It only lowers the hump."
+},
+{
+"s": 93.88,
+"e": 95.57,
+"text": "Now, how does an enzyme work?"
+},
+{
+"s": 96.53,
+"e": 98.78,
+"text": "Each enzyme has a pocket called the active site."
+},
+{
+"s": 99.87,
+"e": 102.62,
+"text": "The molecule that fits into that active site is called the substrate."
+},
+{
+"s": 103.64,
+"e": 108.34,
+"text": "The active site's shape and chemistry match the substrate, which is why most enzymes are very specific."
+},
+{
+"s": 109.54,
+"e": 112.67,
+"text": "When the substrate binds, the enzyme shifts its shape a little to grip it more tightly."
+},
+{
+"s": 113.86,
+"e": 114.98,
+"text": "That's called induced fit."
+},
+{
+"s": 115.66,
+"e": 120.03,
+"text": "Then the reaction happens, the products are released, and the enzyme is ready to go again."
+},
+{
+"s": 121.02,
+"e": 122.28,
+"text": "Same enzyme, over and over."
+},
+{
+"s": 123.52,
+"e": 128.24,
+"text": "Since an enzyme's job depends on its shape, anything that changes its shape changes how well it works."
+},
+{
+"s": 128.86,
+"e": 130.17,
+"text": "And that brings us to the environment."
+},
+{
+"s": 130.9,
+"e": 131.75,
+"text": "Let's start with temperature."
+},
+{
+"s": 132.77,
+"e": 139.36,
+"text": "As temperature goes up, molecules move faster and bump into each other more often, so the reaction rate goes up."
+},
+{
+"s": 139.99,
+"e": 140.85,
+"text": "But only to a point."
+},
+{
+"s": 141.75,
+"e": 144.61,
+"text": "Each enzyme has an optimal temperature where it works best."
+},
+{
+"s": 145.48,
+"e": 148.89,
+"text": "Go too hot, and the bonds holding the enzyme's shape start to break."
+},
+{
+"s": 149.59,
+"e": 153.24,
+"text": "The active site loses its shape, and the substrate doesn't fit anymore."
+},
+{
+"s": 153.43,
+"e": 154.61,
+"text": "That's called denaturation."
+},
+{
+"s": 155.34,
+"e": 160.09,
+"text": "On a graph, this looks like a curve that rises, peaks at the optimum, then drops off sharply."
+},
+{
+"s": 160.57,
+"e": 161.7,
+"text": "And here's a common mistake."
+},
+{
+"s": 162.51,
+"e": 165.89,
+"text": "Cold temperatures slow an enzyme down, but they usually don't denature it."
+},
+{
+"s": 166.52,
+"e": 168.55,
+"text": "The molecules are just moving more slowly."
+},
+{
+"s": 168.78,
+"e": 171.05,
+"text": "Warm it back up, and the enzyme can work again."
+},
+{
+"s": 171.97,
+"e": 173.6,
+"text": "pH works in a similar way."
+},
+{
+"s": 174.07,
+"e": 176.11,
+"text": "Each enzyme has an optimal pH."
+},
+{
+"s": 176.76,
+"e": 181.03,
+"text": "Too much H plus, or too little, can disrupt the bonds that hold the enzyme's shape."
+},
+{
+"s": 181.75,
+"e": 187.19,
+"text": "For example, pepsin works in your stomach, so it does best at a very low pH, around two."
+},
+{
+"s": 187.73,
+"e": 191.08,
+"text": "Enzymes in your small intestine do best closer to a pH of eight."
+},
+{
+"s": 191.58,
+"e": 193.2,
+"text": "What about substrate concentration?"
+},
+{
+"s": 193.69,
+"e": 198.3,
+"text": "Adding more substrate speeds up the reaction, because enzymes find substrates more often."
+},
+{
+"s": 198.61,
+"e": 201.43,
+"text": "But eventually, every active site is busy all the time."
+},
+{
+"s": 201.83,
+"e": 203.15,
+"text": "The enzymes are saturated."
+},
+{
+"s": 203.61,
+"e": 207.16,
+"text": "After that, adding more substrate doesn't help, and the graph levels off."
+},
+{
+"s": 207.71,
+"e": 210.67,
+"text": "If you want to go faster at that point, you need more enzyme."
+},
+{
+"s": 211.29,
+"e": 212.5,
+"text": "Next up: inhibitors."
+},
+{
+"s": 213.15,
+"e": 215.28,
+"text": "These are molecules that slow enzymes down."
+},
+{
+"s": 215.69,
+"e": 218.23,
+"text": "A competitive inhibitor looks a lot like the substrate."
+},
+{
+"s": 218.64,
+"e": 222.06,
+"text": "It binds to the active site and blocks the real substrate from getting in."
+},
+{
+"s": 222.44,
+"e": 224.36,
+"text": "It's competing for the same parking spot."
+},
+{
+"s": 224.73,
+"e": 225.31,
+"text": "The good news?"
+},
+{
+"s": 225.82,
+"e": 231.73,
+"text": "If you add lots of substrate, the substrate can outcompete the inhibitor, and the reaction can get back close to its top speed."
+},
+{
+"s": 232.22,
+"e": 237.0,
+"text": "A noncompetitive inhibitor binds somewhere else on the enzyme, at a spot called an allosteric site."
+},
+{
+"s": 237.57,
+"e": 240.82,
+"text": "That changes the enzyme's shape, so the active site doesn't work as well."
+},
+{
+"s": 241.52,
+"e": 245.76,
+"text": "Since it isn't competing for the active site, adding more substrate doesn't fix the problem."
+},
+{
+"s": 246.35,
+"e": 247.97,
+"text": "Some enzymes also need helpers."
+},
+{
+"s": 248.69,
+"e": 251.75,
+"text": "Inorganic helpers, like metal ions, are called cofactors."
+},
+{
+"s": 252.75,
+"e": 255.73,
+"text": "Organic helpers, like many vitamins, are called coenzymes."
+},
+{
+"s": 256.49,
+"e": 257.99,
+"text": "Part two: cellular energy."
+},
+{
+"s": 258.72,
+"e": 262.4,
+"text": "Before we get to photosynthesis and respiration, we need two rules of physics."
+},
+{
+"s": 263.01,
+"e": 264.68,
+"text": "They're called the laws of thermodynamics."
+},
+{
+"s": 265.37,
+"e": 268.27,
+"text": "The first law says energy can't be created or destroyed."
+},
+{
+"s": 268.7,
+"e": 269.88,
+"text": "It can only change form."
+},
+{
+"s": 270.32,
+"e": 271.72,
+"text": "So cells can't make energy."
+},
+{
+"s": 272.14,
+"e": 275.84,
+"text": "They can only transform it, like turning light energy into chemical energy."
+},
+{
+"s": 276.58,
+"e": 285.51,
+"text": "The second law says every time energy is transferred, some of it is lost as heat, and the universe becomes more disordered."
+},
+{
+"s": 286.25,
+"e": 288.02,
+"text": "Scientists call that disorder entropy."
+},
+{
+"s": 288.72,
+"e": 290.23,
+"text": "So how do living things stay so organized?"
+},
+{
+"s": 290.93,
+"e": 293.51,
+"text": "They need a constant input of energy."
+},
+{
+"s": 293.66,
+"e": 295.49,
+"text": "Plants get it from sunlight."
+},
+{
+"s": 295.75,
+"e": 296.89,
+"text": "You get it from food."
+},
+{
+"s": 297.2,
+"e": 301.57,
+"text": "If that input stops, the organization falls apart, and the organism dies."
+},
+{
+"s": 301.87,
+"e": 303.56,
+"text": "Reactions come in two types."
+},
+{
+"s": 303.82,
+"e": 306.2,
+"text": "Exergonic reactions release energy."
+},
+{
+"s": 306.54,
+"e": 308.2,
+"text": "Endergonic reactions need energy put in."
+},
+{
+"s": 309.02,
+"e": 313.31,
+"text": "Cells power their endergonic reactions by linking them to exergonic ones."
+},
+{
+"s": 313.45,
+"e": 314.26,
+"text": "That's called energy coupling."
+},
+{
+"s": 315.99,
+"e": 319.3,
+"text": "And the most common exergonic reaction they use is breaking down ATP."
+},
+{
+"s": 319.51,
+"e": 322.62,
+"text": "ATP, or adenosine triphosphate, has three phosphate groups."
+},
+{
+"s": 322.85,
+"e": 326.86,
+"text": "When the last phosphate is removed, energy is released, and ATP becomes A D P plus a phosphate."
+},
+{
+"s": 327.76,
+"e": 332.39,
+"text": "Cells use that energy to power things like active transport, building molecules, and muscle movement."
+},
+{
+"s": 332.96,
+"e": 336.28,
+"text": "Then cells rebuild ATP from A D P, over and over."
+},
+{
+"s": 336.87,
+"e": 340.23,
+"text": "You recycle your own body weight in ATP every single day."
+},
+{
+"s": 340.84,
+"e": 343.45,
+"text": "So where does the energy to rebuild ATP come from?"
+},
+{
+"s": 343.98,
+"e": 346.26,
+"text": "That's where photosynthesis and cellular respiration come in."
+},
+{
+"s": 347.38,
+"e": 348.93,
+"text": "Part three: photosynthesis."
+},
+{
+"s": 350.02,
+"e": 354.1,
+"text": "Photosynthesis captures light energy and stores it in the chemical bonds of sugar."
+},
+{
+"s": 354.61,
+"e": 355.5,
+"text": "Here's the equation."
+},
+{
+"s": 356.05,
+"e": 362.67,
+"text": "Six carbon dioxide plus six water, plus light energy, makes one glucose plus six oxygen."
+},
+{
+"s": 363.19,
+"e": 366.35,
+"text": "In plants and algae, photosynthesis happens in chloroplasts."
+},
+{
+"s": 367.01,
+"e": 370.14,
+"text": "A chloroplast has stacks of flat sacs called thylakoids."
+},
+{
+"s": 370.69,
+"e": 372.76,
+"text": "The fluid around them is called the stroma."
+},
+{
+"s": 373.4,
+"e": 378.1,
+"text": "Photosynthesis happens in two stages, and each stage has its own location."
+},
+{
+"s": 378.71,
+"e": 382.87,
+"text": "Stage one is the light-dependent reactions, in the thylakoid membrane."
+},
+{
+"s": 383.3,
+"e": 386.33,
+"text": "Light is absorbed by pigments, mainly chlorophyll."
+},
+{
+"s": 386.72,
+"e": 392.3,
+"text": "Chlorophyll absorbs red and blue light really well, and reflects green light, which is why plants look green."
+},
+{
+"s": 392.73,
+"e": 398.36,
+"text": "The pigments are organized into two groups called photosystem two and photosystem one."
+},
+{
+"s": 398.5,
+"e": 400.01,
+"text": "And yes, photosystem two comes first."
+},
+{
+"s": 400.24,
+"e": 402.63,
+"text": "They were named in the order they were discovered."
+},
+{
+"s": 403.04,
+"e": 404.81,
+"text": "When light hits photosystem two, it energizes electrons."
+},
+{
+"s": 405.06,
+"e": 408.42,
+"text": "To replace those electrons, the plant splits water."
+},
+{
+"s": 408.55,
+"e": 409.76,
+"text": "And splitting water releases oxygen."
+},
+{
+"s": 409.93,
+"e": 416.55,
+"text": "That's where the oxygen you breathe comes from: water, not carbon dioxide."
+},
+{
+"s": 416.86,
+"e": 418.83,
+"text": "The AP exam loves that fact."
+},
+{
+"s": 419.24,
+"e": 422.67,
+"text": "The energized electrons travel down an electron transport chain."
+},
+{
+"s": 422.93,
+"e": 427.14,
+"text": "As they move, energy is used to pump H plus into the thylakoid space."
+},
+{
+"s": 427.59,
+"e": 428.34,
+"text": "Sound familiar?"
+},
+{
+"s": 428.77,
+"e": 434.2,
+"text": "That builds a gradient, and the H plus flows back out through ATP synthase, making ATP."
+},
+{
+"s": 434.65,
+"e": 438.18,
+"text": "That's chemiosmosis, the same idea from cellular respiration."
+},
+{
+"s": 438.58,
+"e": 447.66,
+"text": "At the end of the chain, after a second boost from photosystem one, the electrons are picked up by an electron carrier called N A D P plus, which becomes N A D P H."
+},
+{
+"s": 448.41,
+"e": 452.1,
+"text": "So N A D P plus is the final electron acceptor in photosynthesis."
+},
+{
+"s": 452.68,
+"e": 458.95,
+"text": "So the light reactions produce three things: oxygen, which is released; and ATP and N A D P H, which get used in stage two."
+},
+{
+"s": 459.41,
+"e": 460.76,
+"text": "Stage two is the Calvin cycle, in the stroma."
+},
+{
+"s": 461.37,
+"e": 465.49,
+"text": "The Calvin cycle takes carbon dioxide from the air and builds it into sugar."
+},
+{
+"s": 465.67,
+"e": 473.02,
+"text": "Turning carbon dioxide into an organic molecule is called carbon fixation, and the enzyme that does the first step is called rubisco."
+},
+{
+"s": 473.35,
+"e": 476.04,
+"text": "It's likely the most abundant enzyme on Earth."
+},
+{
+"s": 476.52,
+"e": 480.97,
+"text": "Building sugar takes energy, so the Calvin cycle spends the ATP and N A D P H from the light reactions."
+},
+{
+"s": 481.11,
+"e": 488.24,
+"text": "It makes a three-carbon sugar, called G three P, which the plant can use to build glucose and other molecules."
+},
+{
+"s": 488.57,
+"e": 492.98,
+"text": "You might hear the Calvin cycle called the light-independent reactions."
+},
+{
+"s": 493.26,
+"e": 496.8,
+"text": "That's a little misleading."
+},
+{
+"s": 497.05,
+"e": 503.94,
+"text": "It doesn't use light directly, but it depends on the ATP and N A D P H from the light reactions."
+},
+{
+"s": 504.13,
+"e": 507.23,
+"text": "So if the lights go off, the Calvin cycle soon stops too."
+},
+{
+"s": 507.48,
+"e": 509.38,
+"text": "One evolution connection."
+},
+{
+"s": 509.51,
+"e": 512.84,
+"text": "Photosynthesis first evolved in prokaryotes, like cyanobacteria."
+},
+{
+"s": 513.06,
+"e": 520.47,
+"text": "Over billions of years, they added so much oxygen to the atmosphere that they changed the whole planet, and made aerobic respiration possible."
+},
+{
+"s": 520.64,
+"e": 524.84,
+"text": "Chloroplasts likely came from an ancient cyanobacterium that was engulfed by another cell."
+},
+{
+"s": 525.17,
+"e": 526.2,
+"text": "That's endosymbiosis."
+},
+{
+"s": 526.58,
+"e": 528.82,
+"text": "Part four: cellular respiration."
+},
+{
+"s": 533.19,
+"e": 536.19,
+"text": "Cellular respiration does the opposite of photosynthesis."
+},
+{
+"s": 536.64,
+"e": 540.25,
+"text": "It breaks down sugar and captures that energy as ATP."
+},
+{
+"s": 540.61,
+"e": 546.86,
+"text": "Here's the equation: glucose plus six oxygen makes six carbon dioxide plus six water, plus ATP."
+},
+{
+"s": 547.36,
+"e": 551.1,
+"text": "Notice it's basically the photosynthesis equation in reverse."
+},
+{
+"s": 551.47,
+"e": 553.51,
+"text": "And remember: plants do cellular respiration too!"
+},
+{
+"s": 553.64,
+"e": 558.88,
+"text": "They make sugar with photosynthesis, then they break it down with respiration, just like you do."
+},
+{
+"s": 559.01,
+"e": 562.99,
+"text": "This is one of the most common misconceptions on the exam."
+},
+{
+"s": 563.49,
+"e": 565.67,
+"text": "Aerobic respiration happens in four steps."
+},
+{
+"s": 566.16,
+"e": 569.02,
+"text": "Step one is glycolysis, in the cytoplasm."
+},
+{
+"s": 569.15,
+"e": 573.12,
+"text": "Glycolysis splits one glucose into two molecules of pyruvate."
+},
+{
+"s": 573.54,
+"e": 575.95,
+"text": "It makes a net of two ATP and two N A D H."
+},
+{
+"s": 576.09,
+"e": 577.03,
+"text": "And it doesn't need oxygen."
+},
+{
+"s": 577.64,
+"e": 580.0,
+"text": "Step two is pyruvate oxidation."
+},
+{
+"s": 580.53,
+"e": 583.4,
+"text": "The pyruvate moves into the mitochondrial matrix."
+},
+{
+"s": 583.96,
+"e": 586.28,
+"text": "There, it's turned into a molecule called acetyl co A."
+},
+{
+"s": 586.69,
+"e": 591.34,
+"text": "A carbon is removed and released as carbon dioxide, and more N A D H is made."
+},
+{
+"s": 591.55,
+"e": 596.41,
+"text": "Step three is the Krebs cycle, also called the citric acid cycle, also in the matrix."
+},
+{
+"s": 596.93,
+"e": 601.36,
+"text": "Acetyl co A enters the cycle, and its carbons are released as carbon dioxide."
+},
+{
+"s": 601.58,
+"e": 605.3,
+"text": "That's where the carbon dioxide you breathe out comes from."
+},
+{
+"s": 605.73,
+"e": 611.26,
+"text": "The Krebs cycle makes a little ATP, but its main products are electron carriers: N A D H and F A D H two."
+},
+{
+"s": 612.01,
+"e": 616.53,
+"text": "So after the first three steps, the cell has only made about four ATP per glucose."
+},
+{
+"s": 617.35,
+"e": 620.38,
+"text": "Most of the energy is now stored in those electron carriers."
+},
+{
+"s": 621.1,
+"e": 625.02,
+"text": "Step four is oxidative phosphorylation, at the inner mitochondrial membrane."
+},
+{
+"s": 625.78,
+"e": 627.95,
+"text": "This includes the electron transport chain and chemiosmosis."
+},
+{
+"s": 629.31,
+"e": 633.67,
+"text": "N A D H and F A D H two drop off their electrons at the electron transport chain."
+},
+{
+"s": 634.66,
+"e": 641.95,
+"text": "As the electrons move from carrier to carrier, they release energy, which is used to pump H plus into the intermembrane space."
+},
+{
+"s": 642.73,
+"e": 643.57,
+"text": "That builds a gradient."
+},
+{
+"s": 644.45,
+"e": 649.14,
+"text": "Then the H plus flows back through ATP synthase, which makes lots of ATP."
+},
+{
+"s": 650.24,
+"e": 653.64,
+"text": "At the very end, oxygen is the final electron acceptor."
+},
+{
+"s": 654.15,
+"e": 657.5,
+"text": "It takes the electrons, picks up H plus, and forms water."
+},
+{
+"s": 658.11,
+"e": 666.33,
+"text": "Altogether, aerobic respiration makes roughly thirty to thirty two ATP per glucose, with most of it coming from oxidative phosphorylation."
+},
+{
+"s": 666.99,
+"e": 673.35,
+"text": "If you want the full story of that last step, I made a whole video on the electron transport chain and chemiosmosis."
+},
+{
+"s": 674.16,
+"e": 676.25,
+"text": "It's linked in the description."
+},
+{
+"s": 676.92,
+"e": 679.18,
+"text": "Quick tip: in prokaryotes, there are no mitochondria."
+},
+{
+"s": 679.78,
+"e": 682.44,
+"text": "Their electron transport chain is in the plasma membrane."
+},
+{
+"s": 682.9,
+"e": 684.67,
+"text": "And here's a related exam favorite."
+},
+{
+"s": 685.14,
+"e": 688.82,
+"text": "Some organisms decouple oxidative phosphorylation on purpose."
+},
+{
+"s": 689.67,
+"e": 695.29,
+"text": "In brown fat, H plus is allowed to leak back across the membrane without going through ATP synthase."
+},
+{
+"s": 696.11,
+"e": 701.23,
+"text": "That energy is released as heat instead of making ATP, which helps keep animals warm."
+},
+{
+"s": 701.93,
+"e": 703.73,
+"text": "That's an example of thermoregulation."
+},
+{
+"s": 704.56,
+"e": 706.33,
+"text": "So what happens when there's no oxygen?"
+},
+{
+"s": 706.79,
+"e": 709.82,
+"text": "Without oxygen, the electron transport chain stops."
+},
+{
+"s": 710.51,
+"e": 716.55,
+"text": "That means N A D H can't drop off its electrons, and the cell runs out of N A D plus."
+},
+{
+"s": 717.29,
+"e": 721.03,
+"text": "And without N A D plus, even glycolysis can't continue."
+},
+{
+"s": 722.19,
+"e": 723.77,
+"text": "The solution is fermentation."
+},
+{
+"s": 724.27,
+"e": 727.05,
+"text": "Fermentation doesn't make any extra ATP."
+},
+{
+"s": 727.48,
+"e": 734.82,
+"text": "Its job is to recycle N A D H back into N A D plus, so glycolysis can keep going and keep making its two ATP."
+},
+{
+"s": 735.21,
+"e": 736.28,
+"text": "There are two main types."
+},
+{
+"s": 736.88,
+"e": 740.02,
+"text": "In lactic acid fermentation, pyruvate becomes lactate."
+},
+{
+"s": 740.31,
+"e": 744.28,
+"text": "This happens in some bacteria, and in your muscle cells when they're short on oxygen."
+},
+{
+"s": 744.42,
+"e": 748.58,
+"text": "In alcohol fermentation, pyruvate becomes ethanol and carbon dioxide."
+},
+{
+"s": 748.8,
+"e": 751.04,
+"text": "This happens in yeast, and it's why bread rises."
+},
+{
+"s": 751.26,
+"e": 754.29,
+"text": "Two ATP is a lot less than thirty, but it's better than nothing."
+},
+{
+"s": 754.84,
+"e": 756.82,
+"text": "Part five: variation and fitness."
+},
+{
+"s": 757.55,
+"e": 760.44,
+"text": "The last idea in this unit connects energy to evolution."
+},
+{
+"s": 761.08,
+"e": 765.14,
+"text": "Variation in molecules can help organisms survive in different environments."
+},
+{
+"s": 765.78,
+"e": 772.77,
+"text": "For example, plants have several kinds of pigments, like chlorophyll a, chlorophyll b, and carotenoids."
+},
+{
+"s": 773.39,
+"e": 776.25,
+"text": "Each pigment absorbs slightly different wavelengths of light."
+},
+{
+"s": 777.19,
+"e": 782.62,
+"text": "Having a variety lets a plant capture more of the light spectrum, and helps protect it from too much light."
+},
+{
+"s": 783.48,
+"e": 788.62,
+"text": "Another example: some organisms can switch between aerobic respiration and fermentation."
+},
+{
+"s": 789.49,
+"e": 793.64,
+"text": "Organisms that can do both can survive whether oxygen is around or not."
+},
+{
+"s": 794.2,
+"e": 799.79,
+"text": "So more variety in molecules and pathways usually means more ways to survive when the environment changes."
+},
+{
+"s": 800.47,
+"e": 801.1,
+"text": "And that's fitness."
+},
+{
+"s": 802.14,
+"e": 803.12,
+"text": "Let's put it all together."
+},
+{
+"s": 803.83,
+"e": 809.62,
+"text": "Photosynthesis takes light energy, carbon dioxide, and water, and makes sugar and oxygen."
+},
+{
+"s": 810.69,
+"e": 816.11,
+"text": "Cellular respiration takes sugar and oxygen, and makes carbon dioxide, water, and ATP."
+},
+{
+"s": 817.72,
+"e": 820.21,
+"text": "The products of one are the starting materials of the other."
+},
+{
+"s": 821.54,
+"e": 828.14,
+"text": "Energy flows in as sunlight, gets stored in sugar, gets transferred to ATP, and is eventually lost as heat."
+},
+{
+"s": 828.56,
+"e": 833.13,
+"text": "Meanwhile, matter, like carbon and oxygen, keeps cycling around."
+},
+{
+"s": 833.57,
+"e": 835.69,
+"text": "And every single step is run by enzymes."
+},
+{
+"s": 836.08,
+"e": 836.87,
+"text": "Energy flows."
+},
+{
+"s": 837.29,
+"e": 838.16,
+"text": "Matter cycles."
+},
+{
+"s": 838.57,
+"e": 839.6,
+"text": "Enzymes make it happen."
+},
+{
+"s": 840.28,
+"e": 841.23,
+"text": "That's Unit 3."
+},
+{
+"s": 841.71,
+"e": 844.38,
+"text": "Now pause the video and try these practice questions."
+},
+{
+"s": 844.96,
+"e": 848.82,
+"text": "Question one: An enzyme is working at its fastest possible rate."
+},
+{
+"s": 849.19,
+"e": 852.61,
+"text": "A competitive inhibitor is added, and the reaction slows down."
+},
+{
+"s": 853.28,
+"e": 855.51,
+"text": "What could you do to bring the reaction rate back up?"
+},
+{
+"s": 856.17,
+"e": 861.19,
+"text": "Question two: A plant is given water containing a special, traceable type of oxygen atom."
+},
+{
+"s": 861.51,
+"e": 866.58,
+"text": "Where will that oxygen show up first: in the sugar, or in the oxygen gas the plant releases?"
+},
+{
+"s": 867.26,
+"e": 869.98,
+"text": "Question three: Fermentation doesn't make any ATP of its own."
+},
+{
+"s": 870.24,
+"e": 872.48,
+"text": "So why do cells bother doing it?"
+},
+{
+"s": 873.22,
+"e": 878.86,
+"text": "Question four: A scientist heats an enzyme far above its optimal temperature, then cools it back down."
+},
+{
+"s": 879.05,
+"e": 880.6,
+"text": "Its activity stays very low."
+},
+{
+"s": 881.0,
+"e": 881.82,
+"text": "Explain why."
+},
+{
+"s": 882.04,
+"e": 883.91,
+"text": "Answer one: Add more substrate."
+},
+{
+"s": 884.42,
+"e": 889.46,
+"text": "Competitive inhibitors compete for the active site, so lots of substrate can outcompete the inhibitor."
+},
+{
+"s": 890.24,
+"e": 892.37,
+"text": "Answer two: In the oxygen gas."
+},
+{
+"s": 892.87,
+"e": 898.94,
+"text": "In photosynthesis, water is split in the light reactions, and its oxygen is released as oxygen gas."
+},
+{
+"s": 899.12,
+"e": 902.53,
+"text": "Answer three: Fermentation regenerates N A D plus."
+},
+{
+"s": 902.73,
+"e": 906.5,
+"text": "Without N A D plus, glycolysis would stop, and the cell couldn't make even its two ATP."
+},
+{
+"s": 906.83,
+"e": 909.48,
+"text": "Answer four: The high temperature denatured the enzyme."
+},
+{
+"s": 910.03,
+"e": 914.96,
+"text": "The bonds holding its shape broke, so the active site no longer fits the substrate."
+},
+{
+"s": 915.08,
+"e": 918.21,
+"text": "Cooling it down doesn't automatically restore that shape."
+},
+{
+"s": 918.71,
+"e": 921.15,
+"text": "If you got all four, you're in great shape for Unit 3."
+},
+{
+"s": 921.62,
+"e": 924.11,
+"text": "If not, go back to that part of the video."
+},
+{
+"s": 924.56,
+"e": 926.84,
+"text": "The chapters are in the description."
+},
+{
+"s": 927.2,
+"e": 931.1,
+"text": "Good luck studying, and keep asking why!"
+}
+]
