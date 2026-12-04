@@ -1,0 +1,63 @@
+My grandma had a trick for sad, floppy celery. She'd cut off the bottom, stand it in a glass of water, and put it in the fridge overnight. By morning, it was crisp again. Snap!
+
+I thought it was magic. It wasn't. It was osmosis.
+
+Today we're talking about osmosis and tonicity: how water moves across cell membranes, and why it can make a cell swell, shrink, or even burst.
+
+First, a quick reminder. A cell membrane is selectively permeable. It lets some things through and blocks others. Water can cross it, slowly through the lipid bilayer, and much faster through channel proteins called aquaporins. But many solutes, like salt and sugar, can't cross easily.
+
+A solute is anything dissolved in a solution. Water is the solvent.
+
+So what is osmosis? Osmosis is the diffusion of water across a selectively permeable membrane. And like all diffusion, it's passive. It doesn't need any ATP.
+
+Here's the part that trips people up. Water moves toward the side with MORE solute. Why? Because more solute means less free water. Water molecules that are busy clustering around solute particles aren't free to move. So water moves from where there's more free water to where there's less. A handy shortcut: water follows solute.
+
+You can also think about it with water potential. Water always moves from higher water potential to lower water potential, and adding solute lowers water potential. So, again, water moves toward the saltier side.
+
+Now let's talk about tonicity. Tonicity describes a solution compared to a cell. There are three words to know.
+
+Hypertonic means the solution has more solute than the inside of the cell. "Hyper" means more. Water leaves the cell, and the cell shrinks.
+
+Hypotonic means the solution has less solute than the cell. "Hypo" means less. Water rushes in, and the cell swells. A trick: in a hypotonic solution, the cell swells up like a hippo.
+
+Isotonic means the solute concentrations are equal. "Iso" means same. Water moves in and out at the same rate, so there's no net change.
+
+And here's an important detail: water molecules never stop moving. In all three situations, water crosses in both directions. Tonicity just tells you which way the net movement goes.
+
+So what actually happens to cells?
+
+Let's start with an animal cell, like a red blood cell. In an isotonic solution, it's happy. That's why I V bags in hospitals are isotonic. In a hypertonic solution, water leaves, and the cell shrivels up. In a hypotonic solution, water rushes in, and with nothing to stop it, the cell can swell until it bursts. That's called lysis.
+
+Plant cells are different, because they have a cell wall. In a hypotonic solution, water rushes in, the central vacuole fills up, and the cell pushes against its wall. But the wall pushes back, so the cell doesn't burst. Instead, it becomes firm, or turgid. That pressure is called turgor pressure, and it's what keeps plants standing up straight. Plant cells actually do best in hypotonic surroundings.
+
+In a hypertonic solution, a plant cell loses water, and its membrane pulls away from the wall. That's called plasmolysis, and it's why plants wilt.
+
+Which brings us back to my grandma's celery. Floppy celery has lost water. Put it in plain water, which is hypotonic to its cells, and water moves in. The cells become turgid, and the celery gets crisp again.
+
+You can run it backwards, too. Sprinkle salt on a slice of cucumber, and in a few minutes, it's sitting in a puddle. The salt made the outside hypertonic, so water left the cells.
+
+Some organisms live in hypotonic water all the time, like a paramecium in a pond. Water keeps rushing in. So why doesn't it burst? It has a contractile vacuole, a little pump that collects the extra water and squeezes it out. And pumping uses ATP. Osmosis itself is passive, but fighting osmosis isn't.
+
+Let's recap.
+
+Osmosis is the passive diffusion of water across a selectively permeable membrane.
+
+Water moves toward the side with more solute, from higher water potential to lower.
+
+In a hypertonic solution, cells lose water. In a hypotonic solution, cells gain water. In an isotonic solution, there's no net change.
+
+Animal cells can burst in a hypotonic solution, but plant cells become turgid, thanks to their cell wall.
+
+Now pause the video and try these.
+
+Question one: A red blood cell is placed in pure water. What happens, and why?
+
+Question two: A plant cell is placed in a very salty solution. What would you expect to see?
+
+Answer one: Pure water is hypotonic to the cell, so water rushes in. Without a cell wall, the cell swells and can burst. That's lysis.
+
+Answer two: The salty solution is hypertonic, so water leaves the cell. The membrane pulls away from the wall, which is plasmolysis, and the plant wilts.
+
+So the next time you see the misters spraying the vegetables at the grocery store, you'll know what they're really doing: keeping all those cells turgid.
+
+That's all for today. Keep asking why!
