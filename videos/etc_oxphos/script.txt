@@ -1,0 +1,65 @@
+Try this. Take a deep breath, and hold it.
+
+Keep holding.
+
+After about a minute, your whole body starts begging you to breathe. But here's the weird part: it isn't really your lungs that need that oxygen. It's trillions of tiny machines inside your cells. And if they stop getting oxygen for just a few minutes, they shut down.
+
+Okay, you can breathe now.
+
+Today we're talking about the electron transport chain and oxidative phosphorylation: the last stage of aerobic cellular respiration, and the reason you need to breathe at all.
+
+First, a quick catch-up. Glycolysis and the Krebs cycle break glucose down, but together they only make about four ATP. Most of the energy from glucose is now stored in electron carriers: N A D H and F A D H two. Think of them as delivery trucks loaded with high-energy electrons.
+
+So where do they make their delivery? In eukaryotic cells, it's the inner mitochondrial membrane. That membrane is folded into cristae, which gives it lots of surface area for electron transport chains. Inside the inner membrane is the matrix. The narrow space between the inner and outer membranes is the intermembrane space.
+
+Quick AP fact: prokaryotes don't have mitochondria, so their electron transport chain sits in their plasma membrane.
+
+Now, the chain itself. The electron transport chain is a series of proteins and molecules in the inner membrane: complexes one, two, three, and four, plus two mobile carriers, ubiquinone and cytochrome c.
+
+N A D H drops off its electrons at complex one. When it loses those electrons, it's oxidized, and becomes N A D plus, which heads back to glycolysis and the Krebs cycle to pick up more. Remember OIL RIG: Oxidation Is Loss, Reduction Is Gain.
+
+The electrons get passed down the chain, from carrier to carrier. Each carrier is more electronegative than the one before it, so it pulls on the electrons a little harder. That means the electrons move downhill in energy, and each step releases a little energy.
+
+That energy is used to pump H plus, also called protons, from the matrix into the intermembrane space. Complexes one, three, and four do the pumping. Since the intermembrane space already has more H plus, this is pumping against the concentration gradient. That's active transport, powered by electrons instead of ATP.
+
+F A D H two drops off its electrons a little later, at complex two, which doesn't pump any H plus. So F A D H two ends up making less ATP than N A D H.
+
+And who's waiting at the very end? Oxygen. Oxygen is the final electron acceptor. It's the most electronegative molecule in the chain, so it pulls the electrons off complex four, picks up some H plus, and forms water.
+
+That's why you were begging to breathe. Without oxygen, electrons have nowhere to go. The chain backs up, the pumping stops, and ATP production crashes. The poison cyanide does the same thing by blocking complex four.
+
+So now we have a lot of H plus crowded into the intermembrane space. That's a concentration gradient, and since H plus is positively charged, it's also a charge difference. Together, that's an electrochemical gradient, also called the proton-motive force. It's stored energy, like a stretched rubber band.
+
+The H plus ions want to flow back into the matrix. But they're charged, so they can't slip through the lipid bilayer. Their main way back is through an enzyme called ATP synthase.
+
+As H plus flows down its gradient through ATP synthase, it makes part of the enzyme spin, like water turning a turbine. That spinning gives ATP synthase the energy to add a phosphate to A D P, making ATP. That's chemiosmosis.
+
+And here's the big vocabulary word. The electron transport chain plus chemiosmosis is called oxidative phosphorylation. "Oxidative," because the electron carriers get oxidized. "Phosphorylation," because a phosphate is added to A D P.
+
+So how much ATP? Estimates are about twenty six to twenty eight ATP from oxidative phosphorylation, or roughly thirty to thirty two per glucose in total. Compare that to the four from earlier. This is where most of your ATP comes from.
+
+One more exam favorite. Some cells let H plus leak back across the membrane without going through ATP synthase. In brown fat, that energy is released as heat instead of ATP, which helps newborns and hibernating animals stay warm.
+
+Let's recap.
+
+N A D H and F A D H two deliver electrons to the electron transport chain in the inner mitochondrial membrane.
+
+As electrons move down the chain, the energy released pumps H plus into the intermembrane space.
+
+Oxygen is the final electron acceptor, and it forms water.
+
+H plus flows back through ATP synthase, and A D P becomes ATP. Together, that's oxidative phosphorylation.
+
+Now pause the video and try these.
+
+Question one: Why does F A D H two produce less ATP than N A D H?
+
+Question two: If a drug made the inner membrane leaky to H plus, what would happen to ATP production?
+
+Answer one: F A D H two drops off its electrons at complex two, which doesn't pump H plus. Fewer H plus get pumped, so less ATP is made.
+
+Answer two: It would drop. H plus would leak back without going through ATP synthase, so the gradient couldn't build up, and the energy would be lost as heat.
+
+So the next time you take a deep breath, remember where that oxygen is headed: to the very end of an electron transport chain, inside one of your trillions of mitochondria.
+
+That's all for today. Keep asking why!
